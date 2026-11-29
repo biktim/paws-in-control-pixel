@@ -416,3 +416,8 @@ body { background: var(--bg); }
 .sec-panel li b{font-weight:500;opacity:.85}
 .sec-panel li em{font-style:normal;opacity:.8;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .sec-panel li.bad em{color:#fb923c;opacity:1}
+
+/* ---------- pixel canvas ---------- */
+.pixel-stage { position: absolute; inset: 0; width: 100%; height: 100%; display: block; image-rendering: pixelated; cursor: pointer; }
+.theme-row { margin: 2px 0; }
+.theme-row .seg { grid-template-columns: repeat(3, 1fr); }

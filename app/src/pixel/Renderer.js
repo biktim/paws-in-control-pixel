@@ -125,7 +125,11 @@ export function createRenderer(canvas, deps) {
     }
     ctx.font = labelFont(lang, labelPx);
     ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
-    for (const l of labels) { ctx.fillStyle = p.label; ctx.fillText(l.text, Math.round(l.cx), Math.round(l.y)); }
+    ctx.lineJoin = 'round'; ctx.lineWidth = Math.max(2, ss * 2); ctx.strokeStyle = p.bubbleBg;
+    for (const l of labels) { // halo keeps names readable on dark floors
+      ctx.strokeText(l.text, Math.round(l.cx), Math.round(l.y));
+      ctx.fillStyle = p.label; ctx.fillText(l.text, Math.round(l.cx), Math.round(l.y));
+    }
     for (const b of bubbles) {
       const lines = wrapBubble(b.text, 24, 3);
       if (!lines.length) continue;
@@ -150,6 +154,7 @@ export function createRenderer(canvas, deps) {
       staticId = '';
     },
     zoomTo(roomId) { zoomRoom = roomId || null; staticId = ''; },
+    scatter() { const L = deps.getState().layout; if (L) scatterAnimals(animals, L); },
     hit(px, py) {
       const x = px * dpr, y = py * dpr;
       for (let i = lastHits.length - 1; i >= 0; i--) {

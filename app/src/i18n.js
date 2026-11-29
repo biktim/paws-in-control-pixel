@@ -39,7 +39,7 @@ const TR = {
   Info: 'Bilgi', Minor: 'Küçük', Moderate: 'Orta', Major: 'Büyük', Critical: 'Kritik',
   minor: 'küçük', moderate: 'orta', major: 'büyük', critical: 'kritik',
   // güneş
-  Auto: 'Oto', Day: 'Gündüz', Night: 'Gece', 'Sun height': 'Güneşin yüksekliği', Location: 'Konum',
+  Auto: 'Oto', Day: 'Gündüz', Night: 'Gece', Light: 'Açık', Dark: 'Koyu', Theme: 'Tema', 'Paws in Control Pixel': 'Paws in Control Pixel', 'Sun height': 'Güneşin yüksekliği', Location: 'Konum',
   'Finding your location…': 'Konum hesaplanıyor…', Now: 'Şimdi', '{n} h': '{n} saat', 'Back to now': 'Şimdiye dön',
   approximate: 'saat diliminden tahmini', saved: 'kayıtlı', settings: 'ayar dosyası', calc: 'yerel hesap',
   'Location not set — estimated from time zone': 'Konum ayarlı değil — saat diliminden tahmin',
