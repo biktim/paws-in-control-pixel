@@ -87,6 +87,8 @@ export const useOffice = create((set, get) => ({
   // gizli oda
   secretPrompt: false, secretOpen: false, secretActive: false, secretEntries: null,
   setSecretPrompt: (secretPrompt) => set({ secretPrompt }),
+  mailPrompt: false,
+  setMailPrompt: (mailPrompt) => set({ mailPrompt }),
   setSecretOpen: (secretOpen, secretEntries = null) => set({ secretOpen, secretEntries: secretOpen ? secretEntries : null }),
   // onay bekleyen işler (toplama işlemiyle iki kez onay)
   approvals: [],

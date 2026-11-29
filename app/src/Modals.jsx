@@ -181,6 +181,49 @@ function AlarmBar() {
   );
 }
 
+// ✉️ Pam — posta izni (katman 13): adres + kapsam; yerel, yalnızca okuma, şifre/token yok
+function MailConsent() {
+  const open = useOffice((s) => s.mailPrompt);
+  const setOpen = useOffice((s) => s.setMailPrompt);
+  const [addr, setAddr] = useState('');
+  const [once, setOnce] = useState(false);
+  const [msg, setMsg] = useState('');
+  const [st, setSt] = useState({ active: false });
+  const refresh = () => fetch('/mail/status').then((r) => r.json()).then(setSt).catch(() => {});
+  useEffect(() => { if (open) { setMsg(''); refresh(); } }, [open]);
+  if (!open) return null;
+  const close = () => { setOpen(false); setAddr(''); setMsg(''); };
+  const give = async (e) => {
+    e.preventDefault();
+    try {
+      const r = await post('/mail/consent', { address: addr.trim(), allow: true, once, minutes: 30 });
+      if (r.ok) { setSt(r); setMsg(`✅ ${tr('Permission given. Now run /pam-posta in Claude Code.')}`); }
+      else setMsg(r.error === 'bad-address' ? tr('That does not look like an email address.') : tr('Not allowed from here.'));
+    } catch { setMsg(tr('The office could not be reached.')); }
+  };
+  const take = async () => { try { await post('/mail/revoke', {}); await refresh(); setMsg(`🚫 ${tr('Permission withdrawn.')}`); } catch { setMsg(tr('The office could not be reached.')); } };
+  return (
+    <div className="modal-veil">
+      <div className="modal" role="dialog" aria-label={tr('Pam — mail permission')}>
+        <form onSubmit={give}>
+          <h2>✉️ {tr('Pam — mail permission')}</h2>
+          <p>{tr('Pam may read this inbox, read-only, for 30 minutes. She only writes drafts; sending always needs your double approval. No password or token is stored.')}</p>
+          <input type="email" value={addr} onChange={(e) => setAddr(e.target.value)} placeholder="you@example.com" autoFocus autoComplete="off" aria-label={tr('Email address')} />
+          <label><input type="checkbox" checked={once} onChange={(e) => setOnce(e.target.checked)} /> {tr('One-time (a single read)')}</label>
+          {st.active && <p className="msg">{tr('Active')}: {st.address} · {st.callsLeft} {tr('reads left')}</p>}
+          <div className="row">
+            <button type="submit" className="primary" disabled={!addr.trim()}>{tr('Allow')}</button>
+            {st.active && <button type="button" className="danger" onClick={take}>{tr('Withdraw')}</button>}
+            <button type="button" onClick={close}>{tr('Close')}</button>
+          </div>
+          {msg && <p className="msg">{msg}</p>}
+          <p className="hint"><code>/pam-posta</code></p>
+        </form>
+      </div>
+    </div>
+  );
+}
+
 export default function Modals() {
-  return (<><AlarmBar /><Morning /><Approval /><Secret /></>);
+  return (<><AlarmBar /><Morning /><Approval /><Secret /><MailConsent /></>);
 }

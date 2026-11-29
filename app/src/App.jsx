@@ -379,6 +379,7 @@ function NavButtons() {
       <div className="cam-row" role="group" aria-label={tr('Overview')}>
         <button onClick={() => pixel.zoomTo(null)}>🗺 {tr('Overview')}</button>
         {hasHall && <button onClick={() => pixel.zoomTo('archive')}>📜 {tr('Archive')}</button>}
+        <button onClick={() => useOffice.getState().setMailPrompt(true)} title={tr('Pam — mail permission')}>✉️ {tr('Mail')}</button>
       </div>
       <div className="cam-row two">
         <button onClick={() => (meeting ? endMeeting() : startMeeting(Date.now() + 120000, true))} title={tr('Weekly meeting')}>{meeting ? `⏹ ${tr('End meeting')}` : `☕ ${tr('Meeting (trial)')}`}</button>

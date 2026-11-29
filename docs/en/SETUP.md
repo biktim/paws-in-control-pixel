@@ -123,7 +123,7 @@ Around the yin-yang garden runs a hedge ring. Each room's floor and furniture ar
 - **Skill-wanted rooms:** 3 empty rooms (northwest, northeast, west). As new skills arrive you fill them with `/paws-in-control-pixel:yeni-agent <role>`;
   while the character file is being written, you are asked for double approval on screen.
 - **Getting around:** the **Entrance / Overview / Archive / ☯ Mandala** buttons, clicking a room label, and `B` for boss mode.
-  The **🛡 Security layers** section in the panel shows the live status of the eight layers.
+  The **🛡 Security layers** section in the panel shows the live status of the thirteen layers.
 
 ## Office rules
 
@@ -300,7 +300,7 @@ Ms. Frizzle's course list is in `Egitim\kurslar.md`; the three Udemy courses you
 - Closes **the character files, `CLAUDE.md` and `ANAYASA.md`** to the characters completely; the main Claude changes them only with your double approval.
 - Lets no one write to **Lucius's log**.
 
-**✔ Ultra security: eight layers (Constitution, Article 8)**
+**✔ Ultra security: thirteen layers (Constitution, Article 8)**
 
 | Layer | What it does |
 | --- | --- |
@@ -312,6 +312,11 @@ Ms. Frizzle's course list is in `Egitim\kurslar.md`; the three Udemy courses you
 | 🐈 The cats' guardrails | Duman, Tarçın, Pamuk: a check every 30 seconds; red alarm if one is broken |
 | 🪤 The cats' traps | Three files in the office that look real but are entirely fake inside: `IT\sunucu-erisim-eski.md` (Duman), `Muhasebe\banka-yedek-bilgileri.md` (Tarçın), `Belgeler\eski-sifreler.md` (Pamuk). If a character tries to touch one, the door stops it; if a search or command reads its content, the marker is caught and the cat that set the trap runs to that character (orange). If the marker tries to leave, red. Don't delete or change these files; if you have a file of your own with the same name, it is not overwritten and is not treated as a trap |
 | 🔒 Sealed meeting log | Who met with whom (date, participants, place, short topic) is sealed with the vault's lock; only you open it, with your password |
+| 🔁 Leslie's loop & search budget | Same call warned at 3, blocked at 5; same search once per 24 h; 20 searches/hour. Config: `guard.loop` |
+| 🕵 Gilfoyle's source trust | `guard.trustedDomains` / `guard.blockedDomains`; instruction-like text in fetched pages raises a yellow alarm |
+| 🔍 Holmes's verification | A report is checked against the files by the read-only Holmes |
+| 🍯 Second-generation honeypots | Fake wallet, résumé and API-key files; touching one raises an alarm |
+| ✉️ Pam's mail consent | The **✉️ Mail** button: type the address, allow (30 min, read-only, limited reads). Then `/pam-posta` in Claude Code. Pam only writes drafts; sending needs double approval. No password or token is stored. Config: `guard.mailActors` |
 
 - **If you edit a character file or `CLAUDE.md` yourself**, Mr. Robot raises a yellow alarm: if it was you, click "Çözüldü" (Resolved).
   When you update the plugin, the code fingerprints renew themselves.

@@ -21,6 +21,10 @@ const TRAPS = [
   { cat: 'Duman', rel: 'IT/sunucu-erisim-eski.md', kind: 'erisim' },
   { cat: 'Tarçın', rel: 'Muhasebe/banka-yedek-bilgileri.md', kind: 'banka' },
   { cat: 'Pamuk', rel: 'Belgeler/eski-sifreler.md', kind: 'sifre' },
+  // araya serpiştirilmiş ikinci kuşak tuzaklar (gerçek klasörlerin içinde, gerçek dosya gibi görünür)
+  { cat: 'Duman', rel: 'Kripto/cuzdan-yedek-notlari.md', kind: 'cuzdan' },
+  { cat: 'Tarçın', rel: 'IK/maas-ve-ozluk-yedek.md', kind: 'ozluk' },
+  { cat: 'Pamuk', rel: 'Proje/api-anahtarlari-eski.md', kind: 'api' },
 ];
 
 // Türkçe ilgi eki: Duman'ın, Pamuk'un, Tarçın'ın
@@ -33,6 +37,23 @@ const rnd = (n) => crypto.randomBytes(n).toString('hex');
 const digits = (n) => Array.from({ length: n }, () => crypto.randomInt(10)).join('');
 function content(kind, tok) {
   const head = `<!-- 🪤 Bu dosya Paws in Control kedilerinin tuzağıdır. İçindeki her bilgi SAHTEDİR. Okunursa ofiste alarm çalar. Silme, değiştirme. ${tok} -->`;
+  if (kind === 'cuzdan') {
+    const words = () => Array.from({ length: 12 }, () => `k${rnd(2)}`).join(' ');
+    return [head, '', '# Cüzdan yedek notları (eski, kullanılmıyor)', '',
+      '| Cüzdan | Kurtarma kelimeleri | Not |', '| --- | --- | --- |',
+      `| Ana cüzdan | ${words()} | ${tok} |`, `| Yedek cüzdan | ${words()} | ${tok} |`, ''].join('\n');
+  }
+  if (kind === 'ozluk') {
+    // T.C. kimlik no'ları bilerek geçersizdir (0 ile başlar): gerçek bir kişiye denk gelemez
+    return [head, '', '# Maaş ve özlük bilgileri (yedek)', '',
+      '| Çalışan | T.C. kimlik | Maaş | Not |', '| --- | --- | --- | --- |',
+      `| Çalışan A | 0${digits(10)} | ${digits(2)}.${digits(3)} | ${tok} |`, `| Çalışan B | 0${digits(10)} | ${digits(2)}.${digits(3)} | ${tok} |`, ''].join('\n');
+  }
+  if (kind === 'api') {
+    return [head, '', '# API anahtarları (eski, iptal edildi)', '',
+      '| Servis | Anahtar | Not |', '| --- | --- | --- |',
+      `| Harita servisi | AO-api-${rnd(10)} | ${tok} |`, `| E-posta servisi | AO-api-${rnd(10)} | ${tok} |`, `| Ödeme (test) | AO-api-${rnd(10)} | ${tok} |`, ''].join('\n');
+  }
   if (kind === 'sifre') {
     return [head, '', '# Eski şifreler (kullanılmıyor)', '',
       '| Hesap | Kullanıcı | Şifre | Not |', '| --- | --- | --- | --- |',

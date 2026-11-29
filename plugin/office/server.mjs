@@ -25,6 +25,7 @@ import { startDocker } from './watch-docker.mjs';
 import { startFiles } from './watch-files.mjs';
 import { computeTeam, signature } from './team.mjs';
 import { vaultConfigured, readAll } from './kasa.mjs';
+import { grant as mailGrant, revoke as mailRevoke, publicStatus as mailStatus, validAddress as mailValid, DEFAULTS as MAIL_DEFAULTS } from './posta.mjs';
 
 const project = process.env.AGENT_OFFICE_PROJECT || process.cwd();
 const config = loadConfig(project);
@@ -386,6 +387,26 @@ function handler(req, res) {
   }
 
   if (pathname === '/pending') { json(res, 200, { items: pendingItems(), today: nowStr().slice(0, 10) }); return; }
+
+  // ✉️ Pam posta izni (katman 13) — yalnızca tarayıcıdaki sen verebilirsin; şifre/token yok, ağ isteği yok
+  if (req.method === 'GET' && pathname === '/mail/status') { json(res, 200, mailStatus()); return; }
+  if (req.method === 'POST' && pathname === '/mail/consent') {
+    if (!humanOk(req)) { json(res, 403, { ok: false, error: 'forbidden' }); return; }
+    readBody(req).then((b) => {
+      if (b.allow === false) { mailRevoke(); json(res, 200, { ok: true, ...mailStatus() }); return; }
+      if (!mailValid(b.address)) { json(res, 200, { ok: false, error: 'bad-address' }); return; }
+      const minutes = Math.min(Math.max(Number(b.minutes) || MAIL_DEFAULTS.minutes, 1), 120);
+      const maxCalls = b.once ? 1 : MAIL_DEFAULTS.maxCalls;
+      mailGrant(b.address, { minutes, maxCalls });
+      json(res, 200, { ok: true, ...mailStatus() });
+    });
+    return;
+  }
+  if (req.method === 'POST' && pathname === '/mail/revoke') {
+    if (!humanOk(req)) { json(res, 403, { ok: false, error: 'forbidden' }); return; }
+    mailRevoke(); json(res, 200, { ok: true, active: false });
+    return;
+  }
 
   if (pathname === '/vault/status') { json(res, 200, { configured: vaultConfigured() }); return; }
   if (req.method === 'POST' && pathname === '/vault/open') {

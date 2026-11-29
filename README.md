@@ -8,7 +8,7 @@
 
 🇹🇷 [Türkçe README](README.tr.md) · 📖 [10 real scenarios](EXAMPLES.md) · 🛠 [Setup guide](docs/en/SETUP.md) · 🔒 [Security](SECURITY.md)
 
-> **Same office, drawn in pixels.** The cast, the eight security layers and the office rules are the same as in the 3D original. The only difference is the picture: 2D pixel art on a single canvas, drawn at most 4 frames a second when idle and 12 when busy, so it is much lighter on your computer.
+> **Same office, drawn in pixels.** The cast, the thirteen security layers and the office rules are the same as in the 3D original. The only difference is the picture: 2D pixel art on a single canvas, drawn at most 4 frames a second when idle and 12 when busy, so it is much lighter on your computer.
 >
 > **Side by side.** It has its own port (`4797`), its own folder (`~/.paws-in-control-pixel`) and its own variables (`PAWS_PIXEL_HOME`, `PAWS_PIXEL_PORT`), so both plugins can be installed together. In one office folder, run **one at a time**.
 
@@ -20,10 +20,10 @@ It is a Claude Code plugin. Each character is a subagent; a gate hook checks eve
 
 - **Local only.** The server listens on `127.0.0.1`. The page makes zero external requests. Nothing is uploaded anywhere.
 - **You approve actions.** Deleting, network commands, email changes and character files need two simple sums typed by you. A wrong answer keeps the action as a draft.
-- **Eight security layers** that are code, not promises. See them fire in [EXAMPLES.md](EXAMPLES.md).
+- **Thirteen security layers** that are code, not promises. See them fire in [EXAMPLES.md](EXAMPLES.md).
 - **It is pleasant to watch.** Characters walk to their desks, meet in the canteen, gather when an alarm sounds. Three cats and two dogs keep an eye on everything.
 
-## The eight layers
+## The thirteen layers
 
 | # | Layer | What it does |
 |---|---|---|
@@ -35,6 +35,11 @@ It is a Claude Code plugin. Each character is a subagent; a gate hook checks eve
 | 6 | 🐈 The cats' guardrails | Touching the gate, the secret-file rules or the office lock is a red alarm |
 | 7 | 🪤 The cats' traps | Three bait files with fake contents catch anyone looking where they shouldn't |
 | 8 | 🔒 Sealed meeting log | Who met whom is sealed with the owner's vault key |
+| 9 | 🔁 Leslie's loop & search budget | Repeating the same call, or the same search twice in 24 h, is warned then blocked; hourly search budget saves tokens |
+| 10 | 🕵 Gilfoyle's source trust | Fetched pages are rated by domain; blocked domains are refused and text that tries to give the agent orders is flagged |
+| 11 | 🔍 Holmes's verification | Reports are checked against the files by a read-only inspector before you rely on them |
+| 12 | 🍯 Second-generation honeypots | Fake wallet, résumé and API-key bait; touching them is an alarm |
+| 13 | ✉️ Pam's mail consent | Pam reads mail only after you type the address in the window: read-only, 30 minutes, limited reads, drafts only |
 
 ## The cast
 

@@ -2,7 +2,7 @@
 
 Claude Code için, **yalnızca senin bilgisayarında çalışan**, Türkçe bir 2D pixel-art ajan ofisi.
 
-> **Pixel sürümü (v1.0.0).** Paws in Control'ün 2D pixel-art kardeşi: aynı kadro, aynı sekiz güvenlik katmanı, aynı ofis kuralları; tek fark çizimin 2D pixel-art olması, bu yüzden bilgisayarı çok daha az yorar (boştayken saniyede en çok 4, hareketliyken 12 kare).
+> **Pixel sürümü (v1.0.0).** Paws in Control'ün 2D pixel-art kardeşi: aynı kadro, aynı on üç güvenlik katmanı, aynı ofis kuralları; tek fark çizimin 2D pixel-art olması, bu yüzden bilgisayarı çok daha az yorar (boştayken saniyede en çok 4, hareketliyken 12 kare).
 > Orijinal (3D) eklentiyle **yan yana kurulabilir**: kendi portu `4797`, kendi klasörü `~/.paws-in-control-pixel`, kendi ortam değişkenleri `PAWS_PIXEL_PORT` ve `PAWS_PIXEL_HOME`. Bir ofis klasöründe iki eklentiden **aynı anda yalnızca biri** çalıştırılır.
 [GENERAL009/Agent-Office](https://github.com/GENERAL009/Agent-Office) (MIT) üzerine kurulmuş, güvenlik için baştan elden geçirilmiş bir uyarlamadır.
 
@@ -121,7 +121,7 @@ Ofisin ortasında **yin-yang bahçesi** ve etrafında çit halkası var. Her oda
 - **Skill aranıyor odaları:** 3 boş oda (kuzeybatı, kuzeydoğu, batı). Yeni skill geldikçe `/paws-in-control-pixel:yeni-agent <rol>` ile
   doldurursun; karakter dosyası yazılırken ekranda iki kez onay sorulur.
 - **Gezinme:** **Giriş / Genel bakış / Arşiv / ☯ Mandala** düğmeleri, oda etiketine tıklama, `B` ile patron modu.
-  Paneldeki **🛡 Güvenlik katmanları** bölümü sekiz katmanın anlık durumunu gösterir.
+  Paneldeki **🛡 Güvenlik katmanları** bölümü on üç katmanın anlık durumunu gösterir.
 
 ## Ofis kuralları
 
@@ -298,7 +298,7 @@ Ms. Frizzle'ın kurs listesi `Egitim\kurslar.md` dosyasında; aldığın üç Ud
 - **Karakter dosyalarını, `CLAUDE.md`'yi ve `ANAYASA.md`'yi** karakterlere tamamen kapatır; ana Claude bunları yalnızca iki kez onayınla değiştirir.
 - **Lucius'un kaydına** kimsenin yazmasına izin vermez.
 
-**✔ Ultra güvenlik: sekiz katman (Anayasa madde 8)**
+**✔ Ultra güvenlik: on üç katman (Anayasa madde 8)**
 
 | Katman | Ne yapar |
 | --- | --- |
@@ -310,6 +310,11 @@ Ms. Frizzle'ın kurs listesi `Egitim\kurslar.md` dosyasında; aldığın üç Ud
 | 🐈 Kedilerin korkulukları | Duman, Tarçın, Pamuk: 30 saniyede bir kontrol; bozulursa kırmızı alarm |
 | 🪤 Kedilerin tuzakları | Ofiste gerçek gibi görünen ama içi tamamen sahte üç dosya: `IT\sunucu-erisim-eski.md` (Duman), `Muhasebe\banka-yedek-bilgileri.md` (Tarçın), `Belgeler\eski-sifreler.md` (Pamuk). Bir karakter dokunmaya kalkarsa kapı durdurur; bir arama ya da komut içeriğini okursa iz yakalanır ve tuzağı kuran kedi o karaktere koşar (turuncu). İz dışarı çıkmaya kalkarsa kırmızı. Bu dosyaları silme ve değiştirme; aynı adda bir dosyan varsa ezilmez, tuzak sayılmaz |
 | 🔒 Mühürlü görüşme kaydı | Kim kiminle görüştü (tarih, katılanlar, yer, kısa konu) kasanın kilidiyle mühürlenir; yalnızca sen şifrenle açarsın |
+| 🔁 Leslie'nin döngü ve arama bütçesi | Aynı çağrı 3 kez uyarı, 5 kez engel; aynı arama 24 saatte bir kez; saatte 20 arama. Ayarlar: `guard.loop` |
+| 🕵 Gilfoyle'un kaynak güveni | `guard.trustedDomains` / `guard.blockedDomains`; çekilen sayfadaki emir cümleleri sarı alarm |
+| 🔍 Holmes'un doğrulaması | Rapor, salt-okunur Holmes tarafından dosyalara karşı kontrol edilir |
+| 🍯 İkinci nesil tuzaklar | Sahte cüzdan, özgeçmiş ve API anahtarı dosyaları; dokunan alarm çaldırır |
+| ✉️ Pam'in posta izni | Ofiste **✉️ Posta** düğmesi: adresi yaz, izin ver (30 dk, salt-okunur, sınırlı okuma). Sonra Claude Code'da `/pam-posta`. Pam sadece taslak yazar; gönderme çift onay ister. Şifre ya da token saklanmaz. Ayar: `guard.mailActors` |
 
 - **Kendin bir karakter dosyasını ya da `CLAUDE.md`'yi düzenlersen** Mr. Robot sarı alarm çalar: sen yaptıysan "Çözüldü" de.
   Eklentiyi güncellediğinde kodun parmak izleri kendiliğinden yenilenir.

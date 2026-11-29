@@ -8,7 +8,7 @@
 
 🇬🇧 [English README](README.md) · 📖 [10 gerçek senaryo](ORNEKLER.md) · 🛠 [Kurulum ve kullanım](KURULUM.md) · 🔒 [Güvenlik](SECURITY.md)
 
-> **Aynı ofis, pixel olarak çizilmiş.** Kadro, sekiz güvenlik katmanı ve ofis kuralları 3D orijinaliyle aynı. Tek fark çizim: tek bir canvas üzerinde 2D pixel-art; boştayken saniyede en çok 4, hareketliyken 12 kare çizilir, bu yüzden bilgisayarı çok daha az yorar.
+> **Aynı ofis, pixel olarak çizilmiş.** Kadro, on üç güvenlik katmanı ve ofis kuralları 3D orijinaliyle aynı. Tek fark çizim: tek bir canvas üzerinde 2D pixel-art; boştayken saniyede en çok 4, hareketliyken 12 kare çizilir, bu yüzden bilgisayarı çok daha az yorar.
 >
 > **Yan yana.** Kendi portu (`4797`), kendi klasörü (`~/.paws-in-control-pixel`) ve kendi değişkenleri (`PAWS_PIXEL_HOME`, `PAWS_PIXEL_PORT`) var; iki eklenti birlikte kurulabilir. Bir ofis klasöründe **aynı anda yalnızca biri** çalıştırılır.
 
@@ -20,10 +20,10 @@ Bu bir Claude Code eklentisi. Her karakter bir alt agent; bir kapı nöbetçisi 
 
 - **Yalnızca local.** Sunucu `127.0.0.1`'i dinler. Sayfa dışarıya sıfır istek atar. Hiçbir şey hiçbir yere yüklenmez.
 - **Aksiyonları sen onaylarsın.** Silme, ağ komutu, e-posta değişikliği ve karakter dosyaları, senin yazdığın iki kolay toplama ister. Yanlış cevap aksiyonu taslağa düşürür.
-- **Sekiz güvenlik katmanı** söz değil, çalışan kod. Nasıl devreye girdiklerini [ORNEKLER.md](ORNEKLER.md)'de gör.
+- **On üç güvenlik katmanı** söz değil, çalışan kod. Nasıl devreye girdiklerini [ORNEKLER.md](ORNEKLER.md)'de gör.
 - **İzlemesi keyifli.** Karakterler masalarına yürür, kantinde buluşur, alarm çalınca toplanır. Üç kedi ve iki köpek her şeye göz kulak olur.
 
-## Sekiz katman
+## On üç katman
 
 | # | Katman | Ne yapar |
 |---|---|---|
@@ -35,6 +35,11 @@ Bu bir Claude Code eklentisi. Her karakter bir alt agent; bir kapı nöbetçisi 
 | 6 | 🐈 Kedilerin korkulukları | Kapıya, gizli dosya kurallarına ya da ofis kilidine dokunmak kırmızı alarmdır |
 | 7 | 🪤 Kedilerin tuzakları | İçi sahte üç yem dosya, bakmaması gereken yere bakanı yakalar |
 | 8 | 🔒 Mühürlü görüşme kaydı | Kimin kiminle görüştüğü, sahibinin kasa anahtarıyla mühürlenir |
+| 9 | 🔁 Leslie'nin döngü ve arama bütçesi | Aynı çağrıyı tekrarlamak ya da aynı aramayı 24 saatte iki kez yapmak uyarılır, sonra engellenir; saatlik arama bütçesi token tasarrufu sağlar |
+| 10 | 🕵 Gilfoyle'un kaynak güveni | Çekilen sayfalar alan adına göre derecelenir; engelli alan adları reddedilir, ajana emir vermeye çalışan metin işaretlenir |
+| 11 | 🔍 Holmes'un doğrulaması | Raporlar sana güvenilmeden önce salt-okunur müfettiş tarafından dosyalarla karşılaştırılır |
+| 12 | 🍯 İkinci nesil tuzaklar | Sahte cüzdan, özgeçmiş ve API anahtarı yemleri; dokunmak alarmdır |
+| 13 | ✉️ Pam'in posta izni | Pam postayı yalnızca adresi pencereye yazıp izin verdikten sonra okur: salt-okunur, 30 dakika, sınırlı okuma, sadece taslak |
 
 ## Kadro
 
