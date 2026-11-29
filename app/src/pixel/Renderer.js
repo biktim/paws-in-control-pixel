@@ -8,7 +8,7 @@ import { overviewView, roomView, spriteScale, roomIdAt } from './camera.js';
 import { drawStatic, staticKey } from './tiles.js';
 import { drawPortal } from './portal.js';
 import { createAnimals, stepAnimals, scatterAnimals } from './animals.js';
-import { labelFont, wrapBubble } from './text.js';
+import { labelFont, wrapBubble, fitText } from './text.js';
 
 // forward = (sin rot, cos rot) in (x, z); z grows downward on screen, so rot = π walks north (up)
 export function dirFromRot(rot) {
@@ -109,10 +109,11 @@ export function createRenderer(canvas, deps) {
       const dir = dirFromRot(pos.rot);
       const frame = frameFor(!!ag.path?.length, now);
       const look = ag.look ?? crewFor(id);
-      const img = spriteFor(`${id}|${dir}|${frame}|${theme}`, () => spritePixels(look, dir, frame));
+      const img = spriteFor(`${id}|${JSON.stringify(look)}|${dir}|${frame}|${theme}`, () => spritePixels(look, dir, frame));
       const [cx, cy] = at(pos.x + 0.5, pos.z + 1);
       const dw = SPRITE_W * ss, dh = SPRITE_H * ss;
       const x0 = Math.round(cx - dw / 2), y0 = Math.round(cy - dh);
+      if (x0 + dw < 0 || x0 > W || y0 + dh < 0 || y0 > H) continue; // outside the zoomed view: no sprite, label, bubble or hit box
       ctx.drawImage(img, x0, y0, dw, dh);
       lastHits.push({ id, x: x0, y: y0, w: dw, h: dh });
       const ringColor = colorOf(ag.sev, state.settings ?? {});
@@ -134,7 +135,9 @@ export function createRenderer(canvas, deps) {
     ctx.font = labelFont(lang, labelPx);
     ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
     ctx.lineJoin = 'round'; ctx.lineWidth = Math.max(2, ss * 2); ctx.strokeStyle = p.bubbleBg;
+    const maxLabel = Math.max(40, ss * 22);
     for (const l of labels) { // halo keeps names readable on dark floors
+      l.text = fitText(ctx, l.text, maxLabel);
       ctx.strokeText(l.text, Math.round(l.cx), Math.round(l.y));
       ctx.fillStyle = p.label; ctx.fillText(l.text, Math.round(l.cx), Math.round(l.y));
     }
@@ -160,6 +163,7 @@ export function createRenderer(canvas, deps) {
       W = Math.max(0, Math.round(cssW * dpr)); H = Math.max(0, Math.round(cssH * dpr));
       canvas.width = W; canvas.height = H;
       staticId = '';
+      if (W > 0 && H > 0) { try { draw(0); } catch { /* first paint happens on the next tick */ } } // setting width clears the bitmap; repaint in the same task so it never flashes
     },
     zoomTo(roomId) { zoomRoom = roomId || null; staticId = ''; },
     scatter() { const L = deps.getState().layout; if (L) scatterAnimals(animals, L); },

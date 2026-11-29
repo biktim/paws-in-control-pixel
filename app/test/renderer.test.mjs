@@ -124,3 +124,54 @@ test('hidden agents (through the portal) are not drawn or clickable; open portal
   assert.ok(before >= 0 && a1 >= 0);
   rr.destroy();
 });
+
+test('resize repaints in the same task so the cleared bitmap never flashes', () => {
+  globalThis.ImageData = class { constructor(d, w, h) { this.data = d; this.width = w; this.height = h; } };
+  globalThis.document = { createElement: () => fakeCanvas().cv };
+  const { cv, calls } = fakeCanvas();
+  const rr = R.createRenderer(cv, { getState: () => useOffice.getState(), positions, getTheme: () => 'light', getLang: () => 'en' });
+  rr.resize(800, 600, 1);
+  assert.ok(calls.some((c) => c[0] === 'drawImage'), 'resize painted without waiting for the loop');
+  rr.destroy();
+});
+
+test('changing a look repaints the sprite (cache key includes the look)', () => {
+  globalThis.ImageData = class { constructor(d, w, h) { this.data = d; this.width = w; this.height = h; } };
+  const made = [];
+  globalThis.document = { createElement: () => { const f = fakeCanvas(); made.push(f); return f.cv; } };
+  const { cv } = fakeCanvas();
+  const rr = R.createRenderer(cv, { getState: () => useOffice.getState(), positions, getTheme: () => 'light', getLang: () => 'en' });
+  const realNow = Date.now; Date.now = () => 1_000_000; // freeze time: same frame, same animal poses
+  try {
+  rr.resize(1280, 900, 1);
+  rr.draw(0);
+  rr.draw(0);
+  const before = made.length;
+  rr.draw(0);
+  assert.equal(made.length, before, 'same look reuses the cached sprite');
+  const st = useOffice.getState();
+  const ag = st.agents.manager;
+  const orig = ag.look;
+  ag.look = { ...(orig ?? {}), top: '#123456', shirt: '#abcdef' };
+  rr.draw(0);
+  assert.ok(made.length > before, 'a new look builds a new sprite');
+  ag.look = orig;
+  } finally { Date.now = realNow; }
+  rr.destroy();
+});
+
+test('agents outside the zoomed view get no bubble or hit box', () => {
+  globalThis.ImageData = class { constructor(d, w, h) { this.data = d; this.width = w; this.height = h; } };
+  globalThis.document = { createElement: () => fakeCanvas().cv };
+  const { cv, calls } = fakeCanvas();
+  const rr = R.createRenderer(cv, { getState: () => useOffice.getState(), positions, getTheme: () => 'light', getLang: () => 'en' });
+  rr.resize(1280, 900, 1);
+  const L = useOffice.getState().layout;
+  const far = L.rooms.find((r) => r.id !== 'manager');
+  useOffice.getState().say('manager', 'Hidden speech bubble', 5000);
+  rr.zoomTo(far.id);
+  calls.length = 0;
+  rr.draw(0);
+  assert.ok(!calls.some((c) => c[0] === 'fillText' && /Hidden speech/.test(c[1])), 'no bubble for an agent that is out of view');
+  rr.destroy();
+});

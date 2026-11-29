@@ -174,6 +174,7 @@ const DEMO_SECURITY = {
   traps: [{ cat: 'Duman' }, { cat: 'Tarçın' }, { cat: 'Pamuk' }],
   integrity: { files: 61, changes: [] }, chain: { ok: true, lines: 128 },
   cats: [{ cat: 'Duman', ok: true }, { cat: 'Tarçın', ok: true }, { cat: 'Pamuk', ok: true }],
+  guard: { blocks: 3, traps: 0, injections: 0, loops: 0, cats: 0, allowed: 41, search: { used: 6, budget: 20 }, loopEnabled: true, mail: { active: false } },
 };
 function SecurityPanel() {
   const live = useOffice((s) => s.security);
@@ -182,6 +183,7 @@ function SecurityPanel() {
   const ok = (v) => (v ? '✓' : '✗');
   const trapAlarms = alarms.filter((a) => a.trap).length;
   const last = s.integrity?.changes?.[0];
+  const g = s.guard;
   const rows = [
     ['🚪', tr('Gate (Dwight)'), s.gate ? tr('on') : tr('OFF'), s.gate],
     ['🌐', tr('Internet'), (s.internet || []).join(', ') || tr('nobody'), true],
@@ -191,6 +193,13 @@ function SecurityPanel() {
     ['🐈', tr('Cats'), (s.cats || []).map((c) => `${c.cat} ${ok(c.ok)}`).join(' · '), (s.cats || []).every((c) => c.ok)],
     ['🪤', tr('Traps'), tr('{n} set', { n: (s.traps || []).length }) + (trapAlarms ? ` · ${tr('{n} caught', { n: trapAlarms })}` : ''), !trapAlarms],
     ['🔒', tr('Meeting log'), s.vault === false ? tr('vault not set up') : tr('sealed'), s.vault !== false],
+    ...(g ? [
+      ['🔁', tr("Leslie's loop & search budget"), g.loopEnabled ? `${tr('searches')} ${g.search.used}/${g.search.budget} · ${tr('loop warnings')} ${g.loops}` : tr('OFF'), g.loopEnabled && g.search.used < g.search.budget],
+      ['🕵', tr("Gilfoyle's source trust"), `${tr('blocked today')} ${g.blocks} · ${tr('injection flags')} ${g.injections}`, g.injections === 0],
+      ['🔍', tr("Holmes's verification"), tr('on call (John Wick or Leslie)'), true],
+      ['🍯', tr('Second-generation honeypots'), g.traps ? tr('{n} caught', { n: g.traps }) : tr('quiet'), !g.traps],
+      ['✉️', tr("Pam's mail consent"), g.mail?.active ? `${g.mail.address} · ${g.mail.callsLeft} ${tr('reads left')}` : tr('closed'), true],
+    ] : []),
   ];
   const allOk = rows.every((r) => r[3]);
   return (

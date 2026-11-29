@@ -9,13 +9,26 @@ export function labelFont(lang, px) {
   return `${px}px ${zh ? CJK_STACK : PIXEL_STACK}`;
 }
 
+// Whole user-perceived characters: a ZWJ family emoji, a flag or a skin-tone emoji stays in one piece.
+const seg = typeof Intl !== 'undefined' && Intl.Segmenter ? new Intl.Segmenter(undefined, { granularity: 'grapheme' }) : null;
+export function graphemes(str) { return seg ? Array.from(seg.segment(str), (x) => x.segment) : Array.from(str); }
+
+// Shortens a one-line label with an ellipsis so it never exceeds maxPx (needs ctx.measureText).
+export function fitText(ctx, text, maxPx) {
+  const t = String(text ?? '');
+  if (ctx.measureText(t).width <= maxPx) return t;
+  const g = graphemes(t);
+  while (g.length > 1 && ctx.measureText(g.join('') + '…').width > maxPx) g.pop();
+  return g.join('').trimEnd() + '…';
+}
+
 const WIDE = /[ᄀ-ᅟ⺀-꓏가-힣豈-﫿︰-﹯＀-｠￠-￦\u{1f300}-\u{1faff}]/u;
-const width = (ch) => (WIDE.test(ch) ? 2 : 1);
+const width = (ch) => (WIDE.test(ch) || /\u200d|\ufe0f/.test(ch) ? 2 : 1);
 const textWidth = (chars) => chars.reduce((n, c) => n + width(c), 0);
 
 // Splits by code point (never inside a surrogate pair). Prefers breaking at spaces.
 export function wrapBubble(text, maxCols, maxLines) {
-  const chars = Array.from(String(text ?? '').replace(/\s+/g, ' ').trim());
+  const chars = graphemes(String(text ?? '').replace(/\s+/g, ' ').trim());
   if (!chars.length || maxCols < 2 || maxLines < 1) return [];
   const lines = [];
   let cur = [], w = 0;

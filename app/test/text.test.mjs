@@ -46,3 +46,24 @@ test('wrapBubble never splits a surrogate pair', () => {
   assert.ok(out.length > 0);
   for (const l of out) assert.ok(!/[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(?<![\uD800-\uDBFF])[\uDC00-\uDFFF]/.test(l), l);
 });
+
+const { graphemes, fitText } = await import('../src/pixel/text.js');
+
+test('graphemes keeps ZWJ family, flag and skin-tone emoji in one piece', () => {
+  assert.equal(graphemes('a👨‍👩‍👧b').length, 3);
+  assert.equal(graphemes('🇲🇹').length, 1);
+  assert.equal(graphemes('👍🏽').length, 1);
+});
+
+test('wrapBubble never splits a ZWJ emoji across lines', () => {
+  const fam = '👨‍👩‍👧';
+  const lines = wrapBubble(`xx ${fam}${fam}${fam}${fam}${fam}${fam}${fam}${fam}`, 6, 5);
+  for (const l of lines) assert.equal(l.replace(new RegExp(fam, 'gu'), '').replace(/[x…]|\s/g, ''), '', l);
+});
+
+test('fitText shortens long labels with an ellipsis and leaves short ones alone', () => {
+  const ctx = { measureText: (s) => ({ width: Array.from(s).length * 4 }) };
+  assert.equal(fitText(ctx, 'Ada', 40), 'Ada');
+  const out = fitText(ctx, 'A very long character name indeed', 40);
+  assert.ok(out.endsWith('…') && ctx.measureText(out).width <= 40, out);
+});

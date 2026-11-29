@@ -25,6 +25,7 @@ import { startDocker } from './watch-docker.mjs';
 import { startFiles } from './watch-files.mjs';
 import { computeTeam, signature } from './team.mjs';
 import { vaultConfigured, readAll } from './kasa.mjs';
+import { liveCounters } from './guardmap.mjs';
 import { grant as mailGrant, revoke as mailRevoke, publicStatus as mailStatus, validAddress as mailValid, DEFAULTS as MAIL_DEFAULTS } from './posta.mjs';
 
 const project = process.env.AGENT_OFFICE_PROJECT || process.cwd();
@@ -94,6 +95,7 @@ function securityStatus() {
     integrity: integrity.status(),
     chain: { ok: chain.ok, lines: chain.lines, chained: chain.chained, bad: chain.bad ?? null },
     cats,
+    guard: liveCounters(config), // katman 9–13 canlı sayaçları
   };
 }
 const status = { docker: 'off', logs: 0 };

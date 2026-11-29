@@ -11,6 +11,7 @@ export const pixel = { zoomTo: () => {}, scatter: () => {} };
 
 export default function PixelCanvas() {
   const ref = useRef(null);
+  const api = useRef(null);
 
   useEffect(() => {
     const canvas = ref.current;
@@ -36,13 +37,17 @@ export default function PixelCanvas() {
     pixel.zoomTo = zoomTo;
     pixel.scatter = () => { renderer.scatter(); loop.poke(); };
 
-    const fit = () => {
+    // At fractional zoom levels CSS size * dpr is not whole; use the browser's exact device-pixel box when it offers one, so the bitmap maps 1:1 and stays crisp.
+    const fit = (entry) => {
       const r = canvas.getBoundingClientRect();
-      renderer.resize(r.width, r.height, window.devicePixelRatio || 1);
+      let ratio = window.devicePixelRatio || 1;
+      const dp = entry?.devicePixelContentBoxSize?.[0];
+      if (dp && r.width > 0) ratio = dp.inlineSize / r.width;
+      renderer.resize(r.width, r.height, ratio);
       loop.poke();
     };
-    const ro = new ResizeObserver(fit);
-    ro.observe(canvas);
+    const ro = new ResizeObserver((entries) => fit(entries[0]));
+    try { ro.observe(canvas, { box: 'device-pixel-content-box' }); } catch { ro.observe(canvas); }
     fit();
     const onVis = () => loop.poke();
     document.addEventListener('visibilitychange', onVis);
@@ -52,8 +57,13 @@ export default function PixelCanvas() {
       if (s.themeMode !== prev.themeMode || s.layout !== prev.layout || s.selected !== prev.selected || s.alarms !== prev.alarms) loop.poke();
     });
 
-    window.__office = { renderer, loop, zoomTo, scatter: pixel.scatter, useOffice, positions };
-    Object.defineProperty(window, '__pixelStats', { get: () => loop.stats(), configurable: true });
+    api.current = { renderer, zoomTo };
+    // test/debug handles exist only when the page is opened with ?debug
+    const debug = typeof location !== 'undefined' && new URLSearchParams(location.search).has('debug');
+    if (debug) {
+      window.__office = { renderer, loop, zoomTo, scatter: pixel.scatter, useOffice, positions };
+      Object.defineProperty(window, '__pixelStats', { get: () => loop.stats(), configurable: true });
+    }
     loop.start();
     loop.poke();
 
@@ -63,16 +73,17 @@ export default function PixelCanvas() {
       mq?.removeEventListener?.('change', onVis);
       pixel.zoomTo = () => {}; pixel.scatter = () => {};
       renderer.destroy();
-      delete window.__office;
+      delete window.__office; delete window.__pixelStats; api.current = null;
     };
   }, []);
 
   const onClick = (e) => {
     const r = ref.current.getBoundingClientRect();
-    const hit = window.__office.renderer.hit(e.clientX - r.left, e.clientY - r.top);
+    const a = api.current; if (!a) return;
+    const hit = a.renderer.hit(e.clientX - r.left, e.clientY - r.top);
     if (hit.agentId) useOffice.getState().select(hit.agentId);
-    else if (hit.roomId) window.__office.zoomTo(hit.roomId);
-    else window.__office.zoomTo(null);
+    else if (hit.roomId) a.zoomTo(hit.roomId);
+    else a.zoomTo(null);
   };
 
   return <canvas ref={ref} className="pixel-stage" onClick={onClick} role="img" aria-label="Paws in Control Pixel office" />;
