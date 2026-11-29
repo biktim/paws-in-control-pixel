@@ -56,7 +56,7 @@ neden : avukat internete çıkamaz. İnternet yalnızca şu agentlara açık: ju
 alarm : 🟡 avukat engellendi: WebFetch https://example.com/kira-sozlesmesi-ornegi
 ```
 
-*Harvey'ye araştırmayı Dinesh'e devretmesi söylenir. 3D ofiste Harvey, ekip eşi Oscar ve The Watcher onun odasında buluşur.*
+*Harvey'ye araştırmayı Dinesh'e devretmesi söylenir. pixel ofiste Harvey, ekip eşi Oscar ve The Watcher onun odasında buluşur.*
 
 ## 4. Kedilerin tuzağı
 
@@ -71,7 +71,7 @@ neden : 🪤 Pamuk'un tuzağı! muhasebe işinin dışında gizli görünen bir 
 alarm : 🟠 🪤 Pamuk'un tuzağı: muhasebe yakalandı
 ```
 
-*3D ofiste beyaz kedi Pamuk Oscar'a koşar ve "🪤 Yakaladım!" der. Batman, Lucius ve Joker kriz odasında toplanır.*
+*pixel ofiste beyaz kedi Pamuk Oscar'a koşar ve "🪤 Yakaladım!" der. Batman, Lucius ve Joker kriz odasında toplanır.*
 
 ## 5. Tuzaktaki bilgi dışarı çıkıyor: kırmızı alarm
 
@@ -159,7 +159,7 @@ $ node plugin/office/denetim.mjs dogrula Arsiv/denetim/2026-11-27.log
 
 ## Kendin dene
 
-Ofisi aç (`/paws-in-control:office`), **Live**'a geç ve şunları iste:
+Ofisi aç (`/paws-in-control-pixel:office`), **Live**'a geç ve şunları iste:
 
 - "Kripto agent'ına bugünün piyasa özetini hazırlat." (1)
 - "Avukat internetten örnek bir kira sözleşmesine baksın." (3)

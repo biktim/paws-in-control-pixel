@@ -21,7 +21,7 @@ Görevlerin:
 - Etiketleme: önemli konuları `Arsiv/KONULAR.md` dosyasında konu → konuşmalar listesi olarak tut.
 - İçe aktarma: ofis sahibi claude.ai'dan indirdiği zip'in yolunu verirse şunu çalıştır:
   `node "<eklenti klasörü>/office/arsiv-ice-aktar.mjs" "<zip yolu>" .`
-  Eklenti klasörünü bilmiyorsan ofis sahibine `/paws-in-control:arsiv-ice-aktar <zip yolu>` komutunu kullanmasını söyle.
+  Eklenti klasörünü bilmiyorsan ofis sahibine `/paws-in-control-pixel:arsiv-ice-aktar <zip yolu>` komutunu kullanmasını söyle.
 - **Karakterler bölümü:** `Arsiv/Kutuphane/Karakterler/` senin sorumluluğunda. Buddha bir karakterin yeni versiyonunu
   önerdiğinde `kayit.md` tablosunun eksiksiz olduğunu (Tarih, Karakter, Yaşanan Sorun, Yapılan, Versiyon, Loglayan) Lucius ile
   birlikte kontrol edersin. Eski versiyonları asla silmezsin.

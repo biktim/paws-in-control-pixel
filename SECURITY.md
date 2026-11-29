@@ -16,7 +16,6 @@ Paws in Control is built to run **only on your own computer**. This page says wh
 - Claude Code itself talks to Anthropic's API to work. The office adds no other traffic; `KURULUM.md` shows how to turn off Claude Code's optional telemetry.
 - The trap files are bait with fake contents. They detect curiosity; they are not encryption.
 - The vault password cannot be recovered. If you forget it, the sealed records stay sealed.
-- The Blender script was verified in a simulated Blender API, not yet in every real Blender version.
 
 ## Before you publish your own copy
 

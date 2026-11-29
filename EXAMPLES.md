@@ -56,7 +56,7 @@ reason   : avukat internete çıkamaz. İnternet yalnızca şu agentlara açık:
 alarm    : 🟡 avukat engellendi: WebFetch https://example.com/kira-sozlesmesi-ornegi
 ```
 
-*Harvey is told to hand the research to Dinesh. In the 3D office, Harvey, his teammate Oscar and The Watcher walk to his room.*
+*Harvey is told to hand the research to Dinesh. In the pixel office, Harvey, his teammate Oscar and The Watcher walk to his room.*
 
 ## 4. The cats' trap
 
@@ -71,7 +71,7 @@ reason   : 🪤 Pamuk'un tuzağı! muhasebe işinin dışında gizli görünen b
 alarm    : 🟠 🪤 Pamuk'un tuzağı: muhasebe yakalandı
 ```
 
-*In the 3D office Pamuk, the white cat, runs to Oscar and says "🪤 Yakaladım!" ("Caught you!"). Batman, Lucius and Joker gather in the crisis room.*
+*In the pixel office Pamuk, the white cat, runs to Oscar and says "🪤 Yakaladım!" ("Caught you!"). Batman, Lucius and Joker gather in the crisis room.*
 
 ## 5. Trap data heading out: red alarm
 
@@ -159,7 +159,7 @@ Change one word in line 2 (or delete the line) and verify again:
 
 ## Try them yourself
 
-Open the office (`/paws-in-control:office`), switch to **Live**, and ask for things like:
+Open the office (`/paws-in-control-pixel:office`), switch to **Live**, and ask for things like:
 
 - "Have the crypto agent prepare today's market summary." (1)
 - "Ask the lawyer to look up a sample rental contract online." (3)

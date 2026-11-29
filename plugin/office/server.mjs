@@ -254,7 +254,7 @@ function send(res, code, body, type = 'text/plain; charset=utf-8', extra = {}) {
 const LOCKED = `<!doctype html><html lang="tr"><meta charset="utf-8"><title>Paws in Control — kilitli</title>
 <body style="font:16px system-ui;background:#11141b;color:#eef1f6;display:grid;place-items:center;height:100vh;margin:0">
 <div style="max-width:520px;line-height:1.6"><h1 style="font-size:22px">🔒 Paws in Control kilitli</h1>
-<p>Bu ofis yalnızca sahibine açılır. Claude Code içinde <code>/paws-in-control:office</code> komutunu çalıştır
+<p>Bu ofis yalnızca sahibine açılır. Claude Code içinde <code>/paws-in-control-pixel:office</code> komutunu çalıştır
 ya da terminalde <code>node ctl.mjs open</code> yaz; ofis anahtarla birlikte açılır.</p></div></body></html>`;
 
 function serveStatic(req, res, url) {

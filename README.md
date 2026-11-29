@@ -1,18 +1,20 @@
-# 🐾 Paws in Control
+# 🐾 Paws in Control Pixel
 
-**A 3D office for your Claude Code agents that runs only on your own computer.**
+**A 2D pixel-art office for your Claude Code agents that runs only on your own computer. Lighter than the 3D original.**
 
 *Dedicated to my cats Voon, Batman and Maya.* 🐾
 
-**Version 1.0.1.** This is the first public release. Fork it, change it, make it yours.
+**Version 1.0.0.** The pixel edition of [Paws in Control](https://github.com/biktim/paws-in-control). Fork it, change it, make it yours.
 
 🇹🇷 [Türkçe README](README.tr.md) · 📖 [10 real scenarios](EXAMPLES.md) · 🛠 [Setup guide](docs/en/SETUP.md) · 🔒 [Security](SECURITY.md)
 
-![Paws in Control preview](docs/img/preview.jpg)
+> **Same office, drawn in pixels.** The cast, the eight security layers and the office rules are the same as in the 3D original. The only difference is the picture: 2D pixel art on a single canvas, drawn at most 4 frames a second when idle and 12 when busy, so it is much lighter on your computer.
+>
+> **Side by side.** It has its own port (`4797`), its own folder (`~/.paws-in-control-pixel`) and its own variables (`PAWS_PIXEL_HOME`, `PAWS_PIXEL_PORT`), so both plugins can be installed together. In one office folder, run **one at a time**.
 
 Seen from above, the office is a mandala with a yin-yang garden at its heart: the west half belongs to Batman, the east half to Joker. 29 characters each have a room, a job, a teammate and a weakness. There is no hierarchy; peace comes first, and the owner approves every action.
 
-It is a Claude Code plugin. Each character is a subagent; a gate hook checks every tool call before it runs; a local page draws the office in 3D and shows who is doing what, live.
+It is a Claude Code plugin. Each character is a subagent; a gate hook checks every tool call before it runs; a local page draws the office as pixel art and shows who is doing what, live.
 
 ## Why it exists
 
@@ -36,35 +38,31 @@ It is a Claude Code plugin. Each character is a subagent; a gate hook checks eve
 
 ## The cast
 
-| | |
-|---|---|
-| ![Overview](docs/img/overview.jpg) | ![Cast](docs/img/cast.jpg) |
-
 Management: Atatürk (principles), John Wick (manager), Leslie Knope (projects), Pam Beesly (inbox drafts), Rupert Giles (archive).
 Security and tech: Batman, Lucius Fox, Mr. Robot, Dwight Schrute, The Watcher, Gilfoyle, Dinesh.
 Specialists: Harvey Specter (legal), Oscar Martinez (accounting), Gordon Gekko (crypto, paper only), Toby (HR), Kelly (social), Dalí (art), Ms. Frizzle (courses), Rick and Morty (R&D).
 Care and cheer: Molly Weasley (listens only), Freud, Buddha, Ted Lasso, Randy Marsh, Scott Pilgrim, Samwise, Joker, the cats Duman, Tarçın and Pamuk, the dogs Max and Duke.
 
-The full table with rooms, teammates and weaknesses is in the [guide site](docs/index.html) (TR/EN switch in the top left).
+The full table with rooms, teammates and weaknesses is in [KARAKTERLER.md](KARAKTERLER.md).
 
 ## Quick start
 
 You need [Claude Code](https://claude.com/claude-code) and Node.js 18+. Nothing is installed from a store; the plugin is read straight from this folder.
 
 ```bash
-git clone https://github.com/biktim/paws-in-control.git ~/AgentOfisPaket
+git clone https://github.com/biktim/paws-in-control-pixel.git ~/AgentOfisPaket
 cp -r ~/AgentOfisPaket/ofis-sablonu ~/AgentOfis          # your office folder
 
 claude plugin marketplace add ~/AgentOfisPaket
-claude plugin install paws-in-control@paws-in-control
+claude plugin install paws-in-control-pixel@paws-in-control-pixel
 
 bash ~/AgentOfis/araclar/kasa.sh kur                     # set the vault password (in your own terminal)
 
 cd ~/AgentOfis && claude
-# then type:  /paws-in-control:office
+# then type:  /paws-in-control-pixel:office
 ```
 
-The office opens in your browser. Switch to **Live** in the right panel. Add `?lang=en` to the address for English labels (the interface is Turkish first).
+The office opens in your browser (at `127.0.0.1:4797`). Switch to **Live** in the right panel. Add `?lang=en` to the address for English labels (the interface is Turkish first).
 
 Windows steps (PowerShell), optional settings and everyday use are in the [setup guide](docs/en/SETUP.md) (Turkish original: [KURULUM.md](KURULUM.md)).
 
@@ -77,26 +75,21 @@ Windows steps (PowerShell), optional settings and everyday use are in the [setup
 
 Ten scenarios with real output: [EXAMPLES.md](EXAMPLES.md).
 
-## 3D extras
+## Pixel edition notes
 
-| | |
-|---|---|
-| ![Garden](docs/img/garden.jpg) | ![Guide](docs/img/guide.jpg) |
-
-- A Mediterranean garden around the office: 640 trees (olive, cypress, stone pine, cherry blossom, palm), benches and lanterns.
-- Every room is furnished for its owner's job, and every character dresses for the part (inspired, never a costume).
-- **📦 Export 3D (.glb)** downloads the whole office as one file that opens in Blender, Unity or Unreal.
-- [`blender/`](blender/README.md) has a script that builds a maquette, the tree set and the cast inside Blender, with `.glb`, `.stl` (3D print) and `.blend` output.
+- The office is always seen from above; click a room to zoom in, **🗺 Overview** to go back. The theme follows your system (Auto) or you can pick Light or Dark.
+- Every room is coloured for its owner's job, and every character is a small pixel figure dressed for the part (inspired, never a costume). Furniture is plain coloured blocks in this edition.
+- There is no 3D export, no `blender/` folder, no sun or day/night simulation.
+- In one office folder only one of the two plugins runs; stop it before you start the other.
 
 ## What's in the repository
 
 | Folder | Contents |
 |---|---|
-| `plugin/` | The Claude Code plugin: hooks, the gate, the local server, commands and the built 3D page (`plugin/ui`) |
+| `plugin/` | The Claude Code plugin: hooks, the gate, the local server, commands and the built pixel page (`plugin/ui`) |
 | `ofis-sablonu/` | The office template: 28 agent files, `CLAUDE.md`, the constitution (`ANAYASA.md`), helper scripts |
-| `app/` | Source of the 3D page (React + react-three-fiber). `npm install && npm run build` rebuilds `plugin/ui` |
-| `blender/` | Blender script and its guide |
-| `docs/` | The guide site (works as GitHub Pages: Settings → Pages → `main` / `docs`) |
+| `app/` | Source of the pixel page (React + Canvas 2D). `npm install && npm run build` rebuilds `plugin/ui` |
+| `docs/` | English documents and the performance notes (`docs/PERF.md`) |
 
 ## Documents in both languages
 
@@ -105,24 +98,24 @@ Ten scenarios with real output: [EXAMPLES.md](EXAMPLES.md).
 | [README.tr.md](README.tr.md) | [README.md](README.md) |
 | [KURULUM.md](KURULUM.md) | [docs/en/SETUP.md](docs/en/SETUP.md) |
 | [ORNEKLER.md](ORNEKLER.md) | [EXAMPLES.md](EXAMPLES.md) |
-| [KARAKTERLER.md](KARAKTERLER.md) (TR + EN, v1.0.1) · [characters.json](characters.json) | [KARAKTERLER.md](KARAKTERLER.md#english) |
+| [KARAKTERLER.md](KARAKTERLER.md) (TR + EN) · [characters.json](characters.json) | [KARAKTERLER.md](KARAKTERLER.md#english) |
 | [ofis-sablonu/ANAYASA.md](ofis-sablonu/ANAYASA.md) | [docs/en/CONSTITUTION.md](docs/en/CONSTITUTION.md) |
 | [ofis-sablonu/CLAUDE.md](ofis-sablonu/CLAUDE.md) | [docs/en/CLAUDE.md](docs/en/CLAUDE.md) |
-| [blender/README.md](blender/README.md) | [docs/en/BLENDER.md](docs/en/BLENDER.md) |
 
 The office itself runs on the Turkish files; the English ones are faithful translations for reading.
 
 ## Tests
 
-Each release is checked on a clean install: plugin validation, 52 gate cases, 42 alarm-severity cases, vault tests, room reachability for all 29 desks, the ten scenarios in [EXAMPLES.md](EXAMPLES.md) through the real hook, and a headless-browser run that must show 0 external requests and 0 page errors.
+Each release is checked on a clean install: plugin validation, 52 gate cases, 42 alarm-severity cases, vault tests, room reachability for all 29 desks, the ten scenarios in [EXAMPLES.md](EXAMPLES.md) through the real hook, and a headless-browser run on the pixel page that must show 0 external requests and 0 page errors.
 
 ## Contributing
 
-Version 1.0.1 is a starting point. Anyone who wants to take it further is welcome: new rooms and skills, more languages, real-Blender testing, better figures. Open an issue or a pull request.
+Version 1.0.0 is a starting point. Anyone who wants to take it further is welcome: new rooms and skills, more languages, better sprites. Open an issue or a pull request.
 
 ## Credits and notes
 
 - 🐾 This project is dedicated to my cats **Voon, Batman and Maya**.
+- The 2D pixel edition of [Paws in Control](https://github.com/biktim/paws-in-control).
 - Built on [GENERAL009/Agent-Office](https://github.com/GENERAL009/Agent-Office) (MIT). The original license is in [`LICENSE`](LICENSE).
 - Adaptation, concept and office design: **Bıktım**.
 - This is a fan-made, non-commercial project. Character names belong to their respective owners; the office's figures are original, costume-free designs that are only *inspired by* those characters. No affiliation or endorsement is implied, and no quotes are attributed to real people.

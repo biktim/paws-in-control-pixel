@@ -16,7 +16,7 @@ const CONN = {
   connecting: [tr('Connecting…'), '#e0a03a'],
   on: [tr('Server connected'), '#4cc38a'],
   replay: [tr('Replaying a recording'), '#7c9cff'],
-  error: [tr('Server not found — run /paws-in-control:office or /paws-in-control:doctor in Claude'), '#ff5a5f'],
+  error: [tr('Server not found — run /paws-in-control-pixel:office or /paws-in-control-pixel:doctor in Claude'), '#ff5a5f'],
 };
 const KIND_ICON = { docker: '🐳', terminal: '⌨', file: '📄' };
 const hm = (d) => (d ? new Date(d).toLocaleTimeString(LOCALE, { hour: '2-digit', minute: '2-digit' }) : '—');

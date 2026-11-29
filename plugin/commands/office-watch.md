@@ -1,5 +1,5 @@
 ---
-description: Run a terminal command and stream its output to an agent in the 3D office
+description: Run a terminal command and stream its output to an agent in the pixel office
 argument-hint: <agent> <command...>
 allowed-tools: Bash(node:*)
 ---

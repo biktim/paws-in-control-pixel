@@ -29,7 +29,7 @@ const TR = {
   'Connecting…': 'Bağlanıyor…',
   'Server connected': 'Sunucuya bağlı',
   'Replaying a recording': 'Kayıt oynatılıyor',
-  'Server not found — run /paws-in-control:office or /paws-in-control:doctor in Claude': 'Sunucu bulunamadı — Claude’da /paws-in-control:office ya da /paws-in-control:doctor çalıştır',
+  'Server not found — run /paws-in-control-pixel:office or /paws-in-control-pixel:doctor in Claude': 'Sunucu bulunamadı — Claude’da /paws-in-control-pixel:office ya da /paws-in-control-pixel:doctor çalıştır',
   // agent durumları
   idle: 'boşta', walking: 'yürüyor', working: 'çalışıyor', talking: 'konuşuyor', thinking: 'düşünüyor',
   'ERROR!': 'HATA!', offline: 'devre dışı', panic: 'HATA!', down: 'devre dışı',

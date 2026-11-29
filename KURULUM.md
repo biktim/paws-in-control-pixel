@@ -1,18 +1,20 @@
-# 🐾 Paws in Control — Kurulum ve Kullanım (v1.0.1)
+# 🐾 Paws in Control — Kurulum ve Kullanım (v1.0.0)
 
-Claude Code için, **yalnızca senin bilgisayarında çalışan**, Türkçe bir 3D ajan ofisi.
+Claude Code için, **yalnızca senin bilgisayarında çalışan**, Türkçe bir 2D pixel-art ajan ofisi.
+
+> **Pixel sürümü (v1.0.0).** Paws in Control'ün 2D pixel-art kardeşi: aynı kadro, aynı sekiz güvenlik katmanı, aynı ofis kuralları; tek fark çizimin 2D pixel-art olması, bu yüzden bilgisayarı çok daha az yorar (boştayken saniyede en çok 4, hareketliyken 12 kare).
+> Orijinal (3D) eklentiyle **yan yana kurulabilir**: kendi portu `4797`, kendi klasörü `~/.paws-in-control-pixel`, kendi ortam değişkenleri `PAWS_PIXEL_PORT` ve `PAWS_PIXEL_HOME`. Bir ofis klasöründe iki eklentiden **aynı anda yalnızca biri** çalıştırılır.
 [GENERAL009/Agent-Office](https://github.com/GENERAL009/Agent-Office) (MIT) üzerine kurulmuş, güvenlik için baştan elden geçirilmiş bir uyarlamadır.
 
 ## Pakette ne var?
 
 | Klasör | Ne işe yarar |
 | --- | --- |
-| `plugin/` | Claude Code eklentisi: yerel sunucu, kapı nöbetçisi, onay sistemi, şifreli kasa, arşiv, hazır derlenmiş 3D arayüz |
+| `plugin/` | Claude Code eklentisi: yerel sunucu, kapı nöbetçisi, onay sistemi, şifreli kasa, arşiv, hazır derlenmiş pixel arayüz |
 | `ofis-sablonu/` | Senin ofis klasörün: 28 karakter agent'ı (+ ana Claude), ayarlar, `CLAUDE.md`, `ANAYASA.md` (Huzur Anayasası), `ArGe/`, `araclar/` (terapi, divan, gizli oda, kasa), `zamanlayici/` (kripto, haftalık toplantı) |
-| `app/` | 3D arayüzün kaynak kodu (incelemek ya da yeniden derlemek istersen) |
+| `app/` | Pixel arayüzün kaynak kodu (incelemek ya da yeniden derlemek istersen) |
 | `ORNEKLER.md` · `EXAMPLES.md` | Gerçek çıktılarıyla 10 senaryo (Türkçe ve İngilizce) |
 | `README.md` · `README.tr.md` · `SECURITY.md` · `docs/` | GitHub için tanıtım, güvenlik notları ve rehber sitesi; `docs/en/` Türkçe belgelerin İngilizce çevirileri |
-| `blender/` | Ofisi Blender'da sıfırdan kuran betik: maket, ağaç seti, kadro figürleri; `.glb`, `.stl` (3D baskı), `.blend` çıktısı. Ayrıntı: `blender/README.md` |
 
 **Gerekenler:** Claude Code ve Node.js 18 veya üstü. Kurulumda internetten hiçbir paket indirilmez.
 
@@ -35,7 +37,7 @@ Copy-Item -Recurse "$HOME\AgentOfisPaket\ofis-sablonu" "$HOME\AgentOfis"
 **3. Eklentiyi yerelden kur.** Hiçbir mağazaya bağlanmaz; dosyalar doğrudan bu klasörden okunur.
 ```powershell
 claude plugin marketplace add "$HOME\AgentOfisPaket"
-claude plugin install paws-in-control@paws-in-control
+claude plugin install paws-in-control-pixel@paws-in-control-pixel
 ```
 
 **4. (Önerilir) Claude Code'un ek trafiğini her yerde kapat.** `C:\Users\<sen>\.claude\settings.json` dosyasına şunu ekle (dosya varsa `env` bölümünü birleştir):
@@ -61,7 +63,7 @@ powershell -ExecutionPolicy Bypass -File "$HOME\AgentOfis\araclar\kasa.ps1" kur
 cd $HOME\AgentOfis
 claude
 ```
-Claude Code klasöre güvenip güvenmediğini sorarsa onayla, sonra şunu yaz: `/paws-in-control:office`
+Claude Code klasöre güvenip güvenmediğini sorarsa onayla, sonra şunu yaz: `/paws-in-control-pixel:office`
 Tarayıcıda ofis açılır. Sağdaki panelde **Live**'a geç.
 
 **7. İlk işler için örnekler:**
@@ -79,18 +81,9 @@ Ofis yukarıdan bakınca daireye yakın bir **mandala**, içinde bir **yin-yang*
 (arşiv salonu), güneyinde yeni nesil kantin; çevresinde herkesin kendi odası ve dört yanında birer uç: kuzeyde **Makam Odası**,
 batıda **kriz odası**, doğuda maceraya açılan **Portal**, güneyde giriş holü. Güneybatıda açık ve kapalı alanı olan bir **balkon** var.
 **Batı yarısı Batman'in** (gece, düzen, güvenlik), **doğu yarısı Joker'in** (gündüz, kaos, neşe); koridorların zemini de dev bir
-yin-yang çizer. Paneldeki **☯ Mandala** düğmesi ofisi tepeden gösterir; bir oda etiketine tıklarsan kamera o odaya yakınlaşır.
+yin-yang çizer. Ofis hep tepeden görünür; bir odaya tıklarsan o odaya yakınlaşır, **🗺 Genel bakış** düğmesi geri döndürür.
 
-Ofisin çevresi bir **Akdeniz bahçesi**: mandala ile altın yürüyüş halkası arasında korular, dışta bir orman kuşağı (zeytin, selvi,
-fıstık çamı, yuvarlak ağaç, sakura, palmiye), çalılar, çiçek öbekleri, kayalar; halkada banklar ve gece yanan fenerler, dört
-kapıdan dışarı açılan yollar. Ağaçlar rüzgârda hafifçe salınır. Her oda sahibinin işine göre döşeli (avukatta plaklar ve
-diplomalar, muhasebede kumbara ve abaküs, kriptoda boğa heykeli ve madencilik rafı, terapide şömine, serada arı kovanı ve
-el arabası, garajda kimya masası, sunucu odasında akvaryum...). Karakterler de işlerine göre giyinik: takım, önlük, cüppe,
-hırka, kapüşon, hasır şapka, bere; ellerinde çanta, pano, şişe, kupa, kumanda gibi eşyalar. Hepsi kostüm değil, esinlenen
-genel giysiler.
-
-**📦 3D dışa aktar (.glb)** düğmesi ofisin o anki halini Blender'da (ve Unity/Unreal/web'de) açılan tek bir dosya olarak indirir;
-dosya tarayıcıda hazırlanır, yalnızca bu bilgisayara iner. Bütün kadroyu yan yana görmek için adresin sonuna `?lineup` ekle.
+Ofisin ortasında **yin-yang bahçesi** ve etrafında çit halkası var. Her odanın zemini ve eşyaları sahibinin işine göre renklenir; eşyalar bu sürümde sade renkli bloklar, karakterler ise işlerine göre giyinmiş küçük pixel figürlerdir (hepsi kostüm değil, esinlenen genel giysiler). Ofisin üç kedisi ve iki köpeği dolaşır. Işık sürümünde bahçe 640 ağaçlı değildir; bu 3D sürümüne özgüydü.
 
 | Sıra | Odalar (batıdan doğuya) |
 | --- | --- |
@@ -115,7 +108,7 @@ dosya tarayıcıda hazırlanır, yalnızca bu bilgisayara iner. Bütün kadroyu 
   bütünlüğünü korur. Ayrıntısı aşağıda, "Ultra güvenlik"te.
 - **Buddha** sorun yaşayan bir karakterin yeni versiyonunu **önerir**; kütüphanenin `Karakterler` bölümüne yazar
   (`Arsiv\Kutuphane\Karakterler\kayit.md`). Uygulamak senin onayınla olur; yetkiler asla genişletilmez.
-- **Rick ve Morty (Ar-Ge)** haftada bir gün ofiste (varsayılan Cuma, `arge.officeDay`), kalan günler macerada: 3D ofiste o
+- **Rick ve Morty (Ar-Ge)** haftada bir gün ofiste (varsayılan Cuma, `arge.officeDay`), kalan günler macerada: pixel ofiste o
   günlerde görünmezler. Bulgular `ArGe\rapor-<gün>.md` dosyasına günlük yazılır; hiçbiri kendiliğinden uygulanmaz.
 - **Ted Lasso ve Randy Marsh** ofisin neşesidir; vakitlerinin çoğu kantinde ve balkonda geçer. Onay yetkileri yoktur.
 - **Psikanalist** (Freud'un yaklaşımından esinlenir) sadece çağrılınca gelir; konuşulan Divan Odası'nda kalır (`araclar\divan.ps1`).
@@ -125,7 +118,7 @@ dosya tarayıcıda hazırlanır, yalnızca bu bilgisayara iner. Bütün kadroyu 
 - **Tek soru, tek oda:** John Wick bir soruyu bütün ekibe dağıtmaz, en uygun tek karaktere verir.
 - **Karakterler** dizi, film, kitap, sanat, tarih ve manevi dünyadan esinlenir; replik ya da alıntı tekrarlamaz, kendilerini gerçek
   o kişi olarak tanıtmazlar. Ofisteki figürler kostümsüz, sade çalışanlardır; köpekler de sade, genel köpeklerdir.
-- **Skill aranıyor odaları:** 3 boş oda (kuzeybatı, kuzeydoğu, batı). Yeni skill geldikçe `/paws-in-control:yeni-agent <rol>` ile
+- **Skill aranıyor odaları:** 3 boş oda (kuzeybatı, kuzeydoğu, batı). Yeni skill geldikçe `/paws-in-control-pixel:yeni-agent <rol>` ile
   doldurursun; karakter dosyası yazılırken ekranda iki kez onay sorulur.
 - **Gezinme:** **Giriş / Genel bakış / Arşiv / ☯ Mandala** düğmeleri, oda etiketine tıklama, `B` ile patron modu.
   Paneldeki **🛡 Güvenlik katmanları** bölümü sekiz katmanın anlık durumunu gösterir.
@@ -236,7 +229,7 @@ powershell -ExecutionPolicy Bypass -File "$HOME\AgentOfis\araclar\bodrum.ps1"
 
 Ofiste her hafta (varsayılan: Cuma 16:00, `.agent-office.json` → `weeklyMeeting`) bütün ekip ve kediler kantinde bir saatliğine buluşur. Tutanağı proje yöneticisi Leslie Knope yazar: her ekip üyesi için 1–2 cümle, kararlar, gelecek haftanın 3 önceliği, açık işler ve haftanın en komik anı → `Arsiv\toplantilar\<yıl>-H<hafta>.md`. Terapi ve gizli oda içeriği tutanağa girmez.
 
-Elle: Claude Code'da `/paws-in-control:haftalik-toplanti`. Otomatik (Windows, her Cuma 16:00):
+Elle: Claude Code'da `/paws-in-control-pixel:haftalik-toplanti`. Otomatik (Windows, her Cuma 16:00):
 ```powershell
 $a = New-ScheduledTaskAction -Execute "powershell.exe" -Argument "-NoProfile -ExecutionPolicy Bypass -File `"$HOME\AgentOfis\zamanlayici\haftalik-toplanti.ps1`""
 $t = New-ScheduledTaskTrigger -Weekly -DaysOfWeek Friday -At 16:00
@@ -267,7 +260,7 @@ Ms. Frizzle'ın kurs listesi `Egitim\kurslar.md` dosyasında; aldığın üç Ud
 ## 📜 Arşiv ve günlük denetim kaydı
 
 - **Claude Code oturumları:** her oturum bittiğinde `Arsiv\claude-code\` klasörüne kendiliğinden kaldırılır (terapi ve gizli oda hariç).
-- **claude.ai sohbetleri:** claude.ai → Ayarlar → Gizlilik → Verileri dışa aktar. Gelen zip'i Claude Code'da `/paws-in-control:arsiv-ice-aktar <zip yolu>` ile arşive al.
+- **claude.ai sohbetleri:** claude.ai → Ayarlar → Gizlilik → Verileri dışa aktar. Gelen zip'i Claude Code'da `/paws-in-control-pixel:arsiv-ice-aktar <zip yolu>` ile arşive al.
 - **Denetim kaydı (Lucius'un zinciri):** her araç çağrısı günde tek dosyada, tek satır olarak `Arsiv\denetim\<tarih>.log` dosyasına
   yazılır; her satırın sonundaki `⟐…` bir öncekine bağlıdır:
   `✓` izinli · `🌐` internet · `⛔` engellendi · `⛔🪤` tuzak · `🪤` tuzak içeriği okundu · `🛡` Mr. Robot · `✋→✅` onaylandı ·
@@ -284,8 +277,8 @@ Ms. Frizzle'ın kurs listesi `Egitim\kurslar.md` dosyasında; aldığın üç Ud
 ## 🔒 Güvenlik: neyi garanti ediyor, neyi etmiyor?
 
 **✔ Ofisin kendisi dışarıya hiçbir şey göndermez.**
-- 3D arayüz yalnızca kendi sunucusuyla konuşabilir (CSP `connect-src 'self'`).
-- Yazı tipleri pakete gömülüdür, güneşin konumu bilgisayarında hesaplanır.
+- Pixel arayüz yalnızca kendi sunucusuyla konuşabilir (CSP `connect-src 'self'`).
+- Yazı tipleri pakete gömülüdür; pixel sürümünde güneş hesabı yoktur.
 - Test sonucu: v2 ofis gerçek bir tarayıcıda simülasyon ve canlı modda, onay ve kasa akışlarıyla birlikte açıldı; kaydedilen dış istek sayısı **0**.
 
 **✔ Ofise sadece sen erişebilirsin.**
@@ -341,7 +334,7 @@ Ms. Frizzle'ın kurs listesi `Egitim\kurslar.md` dosyasında; aldığın üç Ud
 | Alan | Ne işe yarar |
 | --- | --- |
 | `title`, `owner` | Ofisin adı ve sahibi |
-| `location` | `city`, `lat`, `lng`: güneşin konumu ve bahçıvanın iklim takvimi için. Hiçbir yere gönderilmez |
+| `location` | `city`, `lat`, `lng`: bahçıvanın iklim takvimi için. Hiçbir yere gönderilmez |
 | `rooms` | Sabit odaların hücreleri: `manager`, `lobby`, `crisis` → `[satır, sütun]` (7x7 çekirdek 0–6; uçlar −1 ve 7) |
 | `team` | Ekip. `cell: [satır, sütun]` odası, `kind` oda türü, `person` kişi adı, `room` başka bir odaya oturtur, `post: "entrance"` kapıya, `desk: "reception"` resepsiyona, `stay: true` masasından ayrılmaz, `pair` ekip eşi (kimlik listesi), `zaaf` |
 | `managerName`, `managerPair` | Yöneticinin adı (John Wick) ve ekip eşi |
@@ -361,13 +354,13 @@ Oda türleri: `law, accounting, project, hr, social, art, it, research, soc, gua
 
 | Komut | Ne yapar |
 | --- | --- |
-| `/paws-in-control:office` | Sunucuyu başlatır ve ofisi tarayıcıda açar |
-| `/paws-in-control:doctor` | Ofisin neden açılmadığını bulur |
-| `/paws-in-control:office-stop` | Sunucuyu durdurur |
-| `/paws-in-control:haftalik-toplanti` | Haftalık toplantıyı yapar, tutanağı arşive yazar |
-| `/paws-in-control:yeni-agent <rol>` | "Skill aranıyor" odalarından birine yeni bir agent yerleştirir |
-| `/paws-in-control:arsiv-ice-aktar <zip>` | claude.ai dışa aktarımını arşive alır |
-| `/paws-in-control:office-watch <agent> <komut>` | Bir terminal komutunun çıktısını bir agent'ın ekranına bağlar |
+| `/paws-in-control-pixel:office` | Sunucuyu başlatır ve ofisi tarayıcıda açar |
+| `/paws-in-control-pixel:doctor` | Ofisin neden açılmadığını bulur |
+| `/paws-in-control-pixel:office-stop` | Sunucuyu durdurur |
+| `/paws-in-control-pixel:haftalik-toplanti` | Haftalık toplantıyı yapar, tutanağı arşive yazar |
+| `/paws-in-control-pixel:yeni-agent <rol>` | "Skill aranıyor" odalarından birine yeni bir agent yerleştirir |
+| `/paws-in-control-pixel:arsiv-ice-aktar <zip>` | claude.ai dışa aktarımını arşive alır |
+| `/paws-in-control-pixel:office-watch <agent> <komut>` | Bir terminal komutunun çıktısını bir agent'ın ekranına bağlar |
 
 Kendi terminalinden çalıştırılanlar (`AgentOfis\araclar\`): `terapi`, `bodrum`, `kasa kur | ac | durum`. Paketi başka bir yere açtıysan `AGENT_OFIS_EKLENTI` ortam değişkenine `...\AgentOfisPaket\plugin` yolunu ver.
 
@@ -376,15 +369,16 @@ Kendi terminalinden çalıştırılanlar (`AgentOfis\araclar\`): `terapi`, `bodr
 ## Kaldırmak
 
 ```powershell
-claude plugin uninstall paws-in-control@paws-in-control
+claude plugin uninstall paws-in-control-pixel@paws-in-control-pixel
 claude plugin marketplace remove paws-in-control
 ```
-İstersen `~/.agent-office` klasörünü de silebilirsin (kasa anahtarı da oradadır; silersen gizli kayıtlar açılamaz). `AgentOfis` klasörün ve arşivin sende kalır.
+İstersen `~/.paws-in-control-pixel` klasörünü de silebilirsin (kasa anahtarı da oradadır; silersen gizli kayıtlar açılamaz). `AgentOfis` klasörün ve arşivin sende kalır.
 
 ---
 
 ## Orijinal projeye göre neler değişti?
 
+- **Pixel sürümü (v1.0.0):** çizim 2D pixel-art oldu (React Three Fiber yok), güneş ve gün/gece simülasyonu yerine Otomatik/Açık/Koyu tema, 3D dışa aktarma ve `blender/` yok; port `4797`, klasör `~/.paws-in-control-pixel`. Aşağıdaki geliştirme geçmişi 3D sürümüne aittir.
 - **Güvenlik:** CORS kaldırıldı; erişim anahtarı, HttpOnly çerez, Host/Origin kontrolü, sıkı CSP; Docker izleme kapalı; sunucu yalnızca ofis klasöründe kendiliğinden açılıyor.
 - **Dış istekler:** Google Fonts, konum servisleri ve sunrise-sunset.org çıkarıldı; premium ofis kaldırıldı.
 - **Türkçe:** Türkçe varsayılan dil (İngilizce düğmesi duruyor).

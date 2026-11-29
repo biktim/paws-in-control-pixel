@@ -1,18 +1,20 @@
-# 🐾 Paws in Control
+# 🐾 Paws in Control Pixel
 
-**Claude Code agent'ların için, yalnızca senin bilgisayarında çalışan 3D bir ofis.**
+**Claude Code agent'ların için, yalnızca senin bilgisayarında çalışan 2D pixel-art bir ofis. 3D orijinalinden daha hafif.**
 
 *Kedilerim Voon, Batman ve Maya'ya ithafen.* 🐾
 
-**Sürüm 1.0.1.** İlk açık sürüm. Çatalla, değiştir, kendine göre geliştir.
+**Sürüm 1.0.0.** [Paws in Control](https://github.com/biktim/paws-in-control)'ün pixel sürümü. Çatalla, değiştir, kendine göre geliştir.
 
 🇬🇧 [English README](README.md) · 📖 [10 gerçek senaryo](ORNEKLER.md) · 🛠 [Kurulum ve kullanım](KURULUM.md) · 🔒 [Güvenlik](SECURITY.md)
 
-![Paws in Control önizleme](docs/img/preview.jpg)
+> **Aynı ofis, pixel olarak çizilmiş.** Kadro, sekiz güvenlik katmanı ve ofis kuralları 3D orijinaliyle aynı. Tek fark çizim: tek bir canvas üzerinde 2D pixel-art; boştayken saniyede en çok 4, hareketliyken 12 kare çizilir, bu yüzden bilgisayarı çok daha az yorar.
+>
+> **Yan yana.** Kendi portu (`4797`), kendi klasörü (`~/.paws-in-control-pixel`) ve kendi değişkenleri (`PAWS_PIXEL_HOME`, `PAWS_PIXEL_PORT`) var; iki eklenti birlikte kurulabilir. Bir ofis klasöründe **aynı anda yalnızca biri** çalıştırılır.
 
 Yukarıdan bakınca ofis bir mandala, kalbinde bir yin-yang bahçesi: batı yarısı Batman'in, doğu yarısı Joker'in. 29 karakterin her birinin bir odası, bir işi, bir ekip eşi ve bir zaafı var. Hiyerarşi yok; önce huzur gelir ve her aksiyonu ofis sahibi onaylar.
 
-Bu bir Claude Code eklentisi. Her karakter bir alt agent; bir kapı nöbetçisi her araç çağrısını çalışmadan önce kontrol eder; yerel bir sayfa ofisi 3D çizer ve kimin ne yaptığını canlı gösterir.
+Bu bir Claude Code eklentisi. Her karakter bir alt agent; bir kapı nöbetçisi her araç çağrısını çalışmadan önce kontrol eder; yerel bir sayfa ofisi pixel-art olarak çizer ve kimin ne yaptığını canlı gösterir.
 
 ## Neden var
 
@@ -36,35 +38,31 @@ Bu bir Claude Code eklentisi. Her karakter bir alt agent; bir kapı nöbetçisi 
 
 ## Kadro
 
-| | |
-|---|---|
-| ![Genel bakış](docs/img/overview.jpg) | ![Kadro](docs/img/cast.jpg) |
-
 Yönetim: Atatürk (ilkeler), John Wick (yönetici), Leslie Knope (proje), Pam Beesly (e-posta taslakları), Rupert Giles (arşiv).
 Güvenlik ve teknik: Batman, Lucius Fox, Mr. Robot, Dwight Schrute, The Watcher, Gilfoyle, Dinesh.
 Uzmanlar: Harvey Specter (hukuk), Oscar Martinez (muhasebe), Gordon Gekko (kripto, yalnızca kâğıt üzerinde), Toby (İK), Kelly (sosyal medya), Dalí (sanat), Ms. Frizzle (kurslar), Rick ve Morty (Ar-Ge).
 Bakım ve neşe: Molly Weasley (sadece dinler), Freud, Buddha, Ted Lasso, Randy Marsh, Scott Pilgrim, Samwise, Joker, kediler Duman, Tarçın ve Pamuk, köpekler Max ve Duke.
 
-Oda, ekip eşi ve zaaflarıyla tam tablo [rehber sitesinde](docs/index.html) (sol üstte TR/EN düğmesi).
+Oda, ekip eşi ve zaaflarıyla tam tablo [KARAKTERLER.md](KARAKTERLER.md)'de.
 
 ## Hızlı başlangıç
 
 [Claude Code](https://claude.com/claude-code) ve Node.js 18+ gerekir. Hiçbir mağazadan bir şey kurulmaz; eklenti doğrudan bu klasörden okunur.
 
 ```bash
-git clone https://github.com/biktim/paws-in-control.git ~/AgentOfisPaket
+git clone https://github.com/biktim/paws-in-control-pixel.git ~/AgentOfisPaket
 cp -r ~/AgentOfisPaket/ofis-sablonu ~/AgentOfis          # senin ofis klasörün
 
 claude plugin marketplace add ~/AgentOfisPaket
-claude plugin install paws-in-control@paws-in-control
+claude plugin install paws-in-control-pixel@paws-in-control-pixel
 
 bash ~/AgentOfis/araclar/kasa.sh kur                     # kasa şifresini belirle (kendi terminalinde)
 
 cd ~/AgentOfis && claude
-# sonra şunu yaz:  /paws-in-control:office
+# sonra şunu yaz:  /paws-in-control-pixel:office
 ```
 
-Ofis tarayıcıda açılır. Sağdaki panelde **Live**'a geç.
+Ofis tarayıcıda açılır (`127.0.0.1:4797`). Sağdaki panelde **Live**'a geç.
 
 Windows adımları (PowerShell), isteğe bağlı ayarlar ve günlük kullanım [KURULUM.md](KURULUM.md)'de.
 
@@ -77,26 +75,21 @@ Windows adımları (PowerShell), isteğe bağlı ayarlar ve günlük kullanım [
 
 Gerçek çıktılarıyla on senaryo: [ORNEKLER.md](ORNEKLER.md).
 
-## 3D ekstralar
+## Pixel sürümü notları
 
-| | |
-|---|---|
-| ![Bahçe](docs/img/garden.jpg) | ![Rehber](docs/img/guide.jpg) |
-
-- Ofisin çevresinde bir Akdeniz bahçesi: 640 ağaç (zeytin, selvi, fıstık çamı, sakura, palmiye), banklar ve fenerler.
-- Her oda sahibinin işine göre döşeli, her karakter işine göre giyinik (esinlenen giysiler, kostüm değil).
-- **📦 3D dışa aktar (.glb)** ofisin tamamını Blender, Unity ya da Unreal'da açılan tek dosya olarak indirir.
-- [`blender/`](blender/README.md) klasöründeki betik maketi, ağaç setini ve kadroyu Blender'ın içinde kurar; `.glb`, `.stl` (3D baskı) ve `.blend` çıktısı verir.
+- Ofis hep tepeden görünür; bir odaya tıklayınca yakınlaşır, **🗺 Genel bakış** geri döndürür. Tema sisteme uyar (Otomatik) ya da Açık / Koyu seçersin.
+- Her oda sahibinin işine göre renklidir, her karakter işine göre giyinmiş küçük bir pixel figürdür (esinlenen giysiler, kostüm değil). Eşyalar bu sürümde sade renkli bloklardır.
+- 3D dışa aktarma, `blender/` klasörü, güneş ve gün/gece simülasyonu yoktur.
+- İki eklentiden bir ofis klasöründe **aynı anda yalnızca biri** çalışır; diğeri sen durdurana kadar bekler.
 
 ## Depoda ne var
 
 | Klasör | İçinde |
 |---|---|
-| `plugin/` | Claude Code eklentisi: kancalar, kapı, yerel sunucu, komutlar ve derlenmiş 3D sayfa (`plugin/ui`) |
+| `plugin/` | Claude Code eklentisi: kancalar, kapı, yerel sunucu, komutlar ve derlenmiş pixel sayfa (`plugin/ui`) |
 | `ofis-sablonu/` | Ofis şablonu: 28 agent dosyası, `CLAUDE.md`, anayasa (`ANAYASA.md`), yardımcı betikler |
-| `app/` | 3D sayfanın kaynağı (React + react-three-fiber). `npm install && npm run build` ile `plugin/ui` yeniden derlenir |
-| `blender/` | Blender betiği ve kılavuzu |
-| `docs/` | Rehber sitesi (GitHub Pages olarak çalışır: Settings → Pages → `main` / `docs`) |
+| `app/` | Pixel sayfanın kaynağı (React + Canvas 2D). `npm install && npm run build` ile `plugin/ui` yeniden derlenir |
+| `docs/` | İngilizce belgeler ve performans notları (`docs/PERF.md`) |
 
 ## İki dilde belgeler
 
@@ -105,24 +98,24 @@ Gerçek çıktılarıyla on senaryo: [ORNEKLER.md](ORNEKLER.md).
 | [README.tr.md](README.tr.md) | [README.md](README.md) |
 | [KURULUM.md](KURULUM.md) | [docs/en/SETUP.md](docs/en/SETUP.md) |
 | [ORNEKLER.md](ORNEKLER.md) | [EXAMPLES.md](EXAMPLES.md) |
-| [KARAKTERLER.md](KARAKTERLER.md) (TR + EN, v1.0.1) · [characters.json](characters.json) | [KARAKTERLER.md](KARAKTERLER.md#english) |
+| [KARAKTERLER.md](KARAKTERLER.md) (TR + EN) · [characters.json](characters.json) | [KARAKTERLER.md](KARAKTERLER.md#english) |
 | [ofis-sablonu/ANAYASA.md](ofis-sablonu/ANAYASA.md) | [docs/en/CONSTITUTION.md](docs/en/CONSTITUTION.md) |
 | [ofis-sablonu/CLAUDE.md](ofis-sablonu/CLAUDE.md) | [docs/en/CLAUDE.md](docs/en/CLAUDE.md) |
-| [blender/README.md](blender/README.md) | [docs/en/BLENDER.md](docs/en/BLENDER.md) |
 
 Ofis Türkçe dosyalarla çalışır; İngilizceler okumak için birebir çevirilerdir.
 
 ## Testler
 
-Her sürüm temiz bir kurulumda kontrol edilir: eklenti doğrulaması, 52 kapı senaryosu, 42 alarm seviyesi senaryosu, kasa testleri, 29 masanın hepsine ulaşılabilirlik, [ORNEKLER.md](ORNEKLER.md)'deki on senaryonun gerçek kancadan geçirilmesi ve dışarıya 0 istek, sayfada 0 hata göstermesi gereken tarayıcı testi.
+Her sürüm temiz bir kurulumda kontrol edilir: eklenti doğrulaması, 52 kapı senaryosu, 42 alarm seviyesi senaryosu, kasa testleri, 29 masanın hepsine ulaşılabilirlik, [ORNEKLER.md](ORNEKLER.md)'deki on senaryonun gerçek kancadan geçirilmesi ve dışarıya 0 istek, sayfada 0 hata göstermesi gereken pixel sayfada çalışan tarayıcı testi.
 
 ## Katkı
 
-Sürüm 1.0.1 bir başlangıç noktası. İsteyen geliştirir: yeni odalar ve skill'ler, başka diller, gerçek Blender testi, daha iyi figürler. Bir issue ya da pull request aç.
+Sürüm 1.0.0 bir başlangıç noktası. İsteyen geliştirir: yeni odalar ve skill'ler, başka diller, daha iyi sprite'lar. Bir issue ya da pull request aç.
 
 ## Emeği geçenler ve notlar
 
 - 🐾 Bu projeyi kedilerim **Voon, Batman ve Maya**'ya ithafen hazırladım.
+- [Paws in Control](https://github.com/biktim/paws-in-control)'ün 2D pixel sürümü.
 - [GENERAL009/Agent-Office](https://github.com/GENERAL009/Agent-Office) (MIT) üzerine kuruldu. Orijinal lisans [`LICENSE`](LICENSE) dosyasında.
 - Uyarlama, konsept ve ofis tasarımı: **Bıktım**.
 - Bu, hayran yapımı ve ticari olmayan bir projedir. Karakter adları kendi sahiplerine aittir; ofisteki figürler, o karakterlerden yalnızca *esinlenen* özgün, kostümsüz tasarımlardır. Herhangi bir bağlantı ya da onay ima edilmez; gerçek kişilere söz ya da alıntı yakıştırılmaz.

@@ -6,7 +6,7 @@ allowed-tools: Bash(node:*)
 Kullanıcı claude.ai sohbetlerini arşive almak istiyor. Dosya: $ARGUMENTS
 
 Yol boşsa: claude.ai → Ayarlar → Gizlilik → "Verileri dışa aktar" ile gelen e-postadaki zip'i indirmesini
-ve komutu `/paws-in-control:arsiv-ice-aktar <zip yolu>` şeklinde tekrar çalıştırmasını söyle; başka bir şey yapma.
+ve komutu `/paws-in-control-pixel:arsiv-ice-aktar <zip yolu>` şeklinde tekrar çalıştırmasını söyle; başka bir şey yapma.
 
 Yol verildiyse tam olarak şunu çalıştır (proje klasöründe):
 

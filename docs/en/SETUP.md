@@ -1,20 +1,22 @@
-# 🐾 Paws in Control — Setup and Use (v1.0.1)
+# 🐾 Paws in Control — Setup and Use (v1.0.0)
 
 > English translation of [`KURULUM.md`](../../KURULUM.md). File, folder and command names are kept exactly as they are in the project (Turkish).
 
-A Turkish-first 3D agent office for Claude Code that **runs only on your own computer**.
+A Turkish-first 2D pixel-art agent office for Claude Code that **runs only on your own computer**.
+
+> **Pixel edition (v1.0.0).** The 2D pixel-art sibling of Paws in Control: the same cast, the same eight security layers, the same office rules. The only difference is that it is drawn as 2D pixel art, so it is much lighter on your computer (at most 4 frames a second when idle, 12 when busy).
+> It can be installed **side by side** with the original (3D) plugin: its own port `4797`, its own folder `~/.paws-in-control-pixel`, its own environment variables `PAWS_PIXEL_PORT` and `PAWS_PIXEL_HOME`. In one office folder, run only one of the two plugins **at a time**.
 It is an adaptation built on [GENERAL009/Agent-Office](https://github.com/GENERAL009/Agent-Office) (MIT), reworked from the ground up for security.
 
 ## What's in the package?
 
 | Folder | What it's for |
 | --- | --- |
-| `plugin/` | The Claude Code plugin: local server, door guard, approval system, encrypted vault, archive, pre-built 3D interface |
+| `plugin/` | The Claude Code plugin: local server, door guard, approval system, encrypted vault, archive, pre-built pixel interface |
 | `ofis-sablonu/` | Your office folder: 28 character agents (+ the main Claude), settings, `CLAUDE.md`, `ANAYASA.md` (the Peace Constitution), `ArGe/`, `araclar/` (therapy, divan, secret room, vault), `zamanlayici/` (crypto, weekly meeting) |
-| `app/` | Source code of the 3D interface (if you want to inspect or rebuild it) |
+| `app/` | Source code of the pixel interface (if you want to inspect or rebuild it) |
 | `ORNEKLER.md` · `EXAMPLES.md` | 10 scenarios with real output (Turkish and English) |
 | `README.md` · `README.tr.md` · `SECURITY.md` · `docs/` | Introduction for GitHub, security notes and the guide site |
-| `blender/` | A script that builds the office from scratch in Blender: maquette, tree set, cast figures; `.glb`, `.stl` (3D print), `.blend` output. Details: `blender/README.md` |
 
 **Requirements:** Claude Code and Node.js 18 or newer. Setup downloads no packages from the internet.
 
@@ -37,7 +39,7 @@ Copy-Item -Recurse "$HOME\AgentOfisPaket\ofis-sablonu" "$HOME\AgentOfis"
 **3. Install the plugin locally.** It connects to no store; the files are read straight from this folder.
 ```powershell
 claude plugin marketplace add "$HOME\AgentOfisPaket"
-claude plugin install paws-in-control@paws-in-control
+claude plugin install paws-in-control-pixel@paws-in-control-pixel
 ```
 
 **4. (Recommended) Turn off Claude Code's extra traffic everywhere.** Add this to `C:\Users\<you>\.claude\settings.json` (if the file exists, merge the `env` section):
@@ -63,7 +65,7 @@ The password is at least 6 characters. **If you forget it, the records in the se
 cd $HOME\AgentOfis
 claude
 ```
-If Claude Code asks whether you trust the folder, confirm, then type: `/paws-in-control:office`
+If Claude Code asks whether you trust the folder, confirm, then type: `/paws-in-control-pixel:office`
 The office opens in your browser. Switch to **Live** in the right panel.
 
 **7. Examples for your first tasks:**
@@ -81,18 +83,9 @@ Seen from above, the office is a near-circular **mandala** with a **yin-yang** i
 (archive hall), south of it the new-generation canteen; around them everyone's own room, and a tip on each of the four sides: the **Office of the President** (*Makam Odası*) in the north,
 the **crisis room** in the west, the **Portal** that opens onto adventure in the east, and the entrance hall in the south. In the southwest there is a **balcony** with indoor and outdoor areas.
 **The west half is Batman's** (night, order, security), **the east half is Joker's** (day, chaos, joy); the corridor floors also draw a giant
-yin-yang. The **☯ Mandala** button in the panel shows the office from above; if you click a room label, the camera zooms in on that room.
+yin-yang. The office is always seen from above; click a room to zoom in on it, and the **🗺 Overview** button takes you back.
 
-Around the office is a **Mediterranean garden**: groves between the mandala and the golden walking ring, a forest belt on the outside (olive, cypress,
-stone pine, round tree, cherry blossom, palm), bushes, flower clusters, rocks; benches and lanterns that light up at night on the ring, and paths leading out from
-the four gates. The trees sway gently in the wind. Every room is furnished for its owner's job (records and
-diplomas in the lawyer's, a piggy bank and an abacus in accounting, a bull statue and a mining rig in crypto, a fireplace in therapy, a beehive and
-a wheelbarrow in the greenhouse, a chemistry table in the garage, an aquarium in the server room...). The characters are dressed for their jobs too: suit, lab coat, robe,
-cardigan, hoodie, straw hat, beret; and they carry things such as a briefcase, a clipboard, a flask, a mug, a controller. None of it is a costume; these are
-general clothes inspired by the characters.
-
-The **📦 Export 3D (.glb)** button downloads the office as it is at that moment as a single file that opens in Blender (and Unity/Unreal/web);
-the file is prepared in the browser and is saved only to this computer. To see the whole cast side by side, add `?lineup` to the end of the address.
+Around the yin-yang garden runs a hedge ring. Each room's floor and furniture are coloured for its owner's job; furniture is plain coloured blocks in this edition, and the characters are small pixel figures dressed for their jobs (none of it is a costume; these are general clothes inspired by the characters). The office's three cats and two dogs wander around. The pixel garden does not have the 640 trees of the 3D edition.
 
 | Row | Rooms (west to east) |
 | --- | --- |
@@ -118,7 +111,7 @@ the file is prepared in the browser and is saved only to this computer. To see t
 - **Buddha** **proposes** a new version of a character who is struggling; he writes it into the library's `Karakterler` section
   (`Arsiv\Kutuphane\Karakterler\kayit.md`). Applying it needs your approval; permissions are never widened.
 - **Rick and Morty (R&D)** are in the office one day a week (Friday by default, `arge.officeDay`) and on adventures the rest of the time: on those
-  days they are not visible in the 3D office. Findings are written daily to `ArGe\rapor-<day>.md`; none is applied on its own.
+  days they are not visible in the pixel office. Findings are written daily to `ArGe\rapor-<day>.md`; none is applied on its own.
 - **Ted Lasso and Randy Marsh** are the office's cheer; they spend most of their time in the canteen and on the balcony. They have no approval rights.
 - **The psychoanalyst** (inspired by Freud's approach) comes only when called; what is said stays in the Divan Room (`araclar\divan.ps1`).
 - **Teammates and weaknesses:** everyone has a teammate and a weakness; the weaknesses are open to everyone in the table in `CLAUDE.md`.
@@ -127,7 +120,7 @@ the file is prepared in the browser and is saved only to this computer. To see t
 - **One question, one room:** John Wick does not spread a question across the whole team; he gives it to the single best-suited character.
 - **The characters** are inspired by series, films, books, art, history and the spiritual world; they do not repeat lines or quotes, and they do not present themselves as the real
   person. The figures in the office are plain, costume-free employees; the dogs are plain, generic dogs too.
-- **Skill-wanted rooms:** 3 empty rooms (northwest, northeast, west). As new skills arrive you fill them with `/paws-in-control:yeni-agent <role>`;
+- **Skill-wanted rooms:** 3 empty rooms (northwest, northeast, west). As new skills arrive you fill them with `/paws-in-control-pixel:yeni-agent <role>`;
   while the character file is being written, you are asked for double approval on screen.
 - **Getting around:** the **Entrance / Overview / Archive / ☯ Mandala** buttons, clicking a room label, and `B` for boss mode.
   The **🛡 Security layers** section in the panel shows the live status of the eight layers.
@@ -238,7 +231,7 @@ powershell -ExecutionPolicy Bypass -File "$HOME\AgentOfis\araclar\bodrum.ps1"
 
 Every week (default: Friday 16:00, `.agent-office.json` → `weeklyMeeting`) the whole team and the cats meet in the canteen for an hour. The minutes are written by the project manager, Leslie Knope: 1–2 sentences for each team member, decisions, next week's 3 priorities, open items and the funniest moment of the week → `Arsiv\toplantilar\<year>-H<week>.md`. Therapy and secret-room content does not go into the minutes.
 
-By hand: `/paws-in-control:haftalik-toplanti` in Claude Code. Automatically (Windows, every Friday 16:00):
+By hand: `/paws-in-control-pixel:haftalik-toplanti` in Claude Code. Automatically (Windows, every Friday 16:00):
 ```powershell
 $a = New-ScheduledTaskAction -Execute "powershell.exe" -Argument "-NoProfile -ExecutionPolicy Bypass -File `"$HOME\AgentOfis\zamanlayici\haftalik-toplanti.ps1`""
 $t = New-ScheduledTaskTrigger -Weekly -DaysOfWeek Friday -At 16:00
@@ -269,7 +262,7 @@ Ms. Frizzle's course list is in `Egitim\kurslar.md`; the three Udemy courses you
 ## 📜 The archive and the daily audit log
 
 - **Claude Code sessions:** when each session ends, it is filed automatically into `Arsiv\claude-code\` (except therapy and the secret room).
-- **claude.ai chats:** claude.ai → Settings → Privacy → Export data. Bring the resulting zip into the archive in Claude Code with `/paws-in-control:arsiv-ice-aktar <zip path>`.
+- **claude.ai chats:** claude.ai → Settings → Privacy → Export data. Bring the resulting zip into the archive in Claude Code with `/paws-in-control-pixel:arsiv-ice-aktar <zip path>`.
 - **The audit log (Lucius's chain):** every tool call is written as a single line, one file per day, to `Arsiv\denetim\<date>.log`;
   the `⟐…` at the end of each line is linked to the one before it:
   `✓` allowed · `🌐` internet · `⛔` blocked · `⛔🪤` trap · `🪤` trap content was read · `🛡` Mr. Robot · `✋→✅` approved ·
@@ -286,8 +279,8 @@ Ms. Frizzle's course list is in `Egitim\kurslar.md`; the three Udemy courses you
 ## 🔒 Security: what it guarantees and what it doesn't
 
 **✔ The office itself sends nothing out.**
-- The 3D interface can talk only to its own server (CSP `connect-src 'self'`).
-- The fonts are embedded in the package, and the sun's position is calculated on your computer.
+- The pixel interface can talk only to its own server (CSP `connect-src 'self'`).
+- The fonts are embedded in the package; the pixel edition has no sun calculation.
 - Test result: the v2 office was opened in a real browser in simulation and live mode, together with the approval and vault flows; the number of external requests recorded was **0**.
 
 **✔ Only you can reach the office.**
@@ -343,7 +336,7 @@ Ms. Frizzle's course list is in `Egitim\kurslar.md`; the three Udemy courses you
 | Field | What it's for |
 | --- | --- |
 | `title`, `owner` | The office's name and owner |
-| `location` | `city`, `lat`, `lng`: for the sun's position and the gardener's climate calendar. Sent nowhere |
+| `location` | `city`, `lat`, `lng`: for the gardener's climate calendar. Sent nowhere |
 | `rooms` | Cells of the fixed rooms: `manager`, `lobby`, `crisis` → `[row, column]` (7x7 core 0–6; tips −1 and 7) |
 | `team` | The team. `cell: [row, column]` is the room, `kind` the room type, `person` the person's name, `room` seats them in another room, `post: "entrance"` at the door, `desk: "reception"` at reception, `stay: true` never leaves the desk, `pair` teammate (list of ids), `zaaf` weakness |
 | `managerName`, `managerPair` | The manager's name (John Wick) and teammate |
@@ -363,13 +356,13 @@ Room types: `law, accounting, project, hr, social, art, it, research, soc, guard
 
 | Command | What it does |
 | --- | --- |
-| `/paws-in-control:office` | Starts the server and opens the office in the browser |
-| `/paws-in-control:doctor` | Finds out why the office won't open |
-| `/paws-in-control:office-stop` | Stops the server |
-| `/paws-in-control:haftalik-toplanti` | Holds the weekly meeting and writes the minutes to the archive |
-| `/paws-in-control:yeni-agent <role>` | Places a new agent in one of the "Skill wanted" rooms |
-| `/paws-in-control:arsiv-ice-aktar <zip>` | Brings a claude.ai export into the archive |
-| `/paws-in-control:office-watch <agent> <command>` | Connects the output of a terminal command to an agent's screen |
+| `/paws-in-control-pixel:office` | Starts the server and opens the office in the browser |
+| `/paws-in-control-pixel:doctor` | Finds out why the office won't open |
+| `/paws-in-control-pixel:office-stop` | Stops the server |
+| `/paws-in-control-pixel:haftalik-toplanti` | Holds the weekly meeting and writes the minutes to the archive |
+| `/paws-in-control-pixel:yeni-agent <role>` | Places a new agent in one of the "Skill wanted" rooms |
+| `/paws-in-control-pixel:arsiv-ice-aktar <zip>` | Brings a claude.ai export into the archive |
+| `/paws-in-control-pixel:office-watch <agent> <command>` | Connects the output of a terminal command to an agent's screen |
 
 Run from your own terminal (`AgentOfis\araclar\`): `terapi`, `bodrum`, `kasa kur | ac | durum`. If you unpacked the package somewhere else, set the `AGENT_OFIS_EKLENTI` environment variable to the `...\AgentOfisPaket\plugin` path.
 
@@ -378,15 +371,16 @@ Run from your own terminal (`AgentOfis\araclar\`): `terapi`, `bodrum`, `kasa kur
 ## Uninstalling
 
 ```powershell
-claude plugin uninstall paws-in-control@paws-in-control
-claude plugin marketplace remove paws-in-control
+claude plugin uninstall paws-in-control-pixel@paws-in-control-pixel
+claude plugin marketplace remove paws-in-control-pixel
 ```
-If you like, you can also delete the `~/.agent-office` folder (the vault key is there too; if you delete it, the secret records cannot be opened). Your `AgentOfis` folder and your archive stay with you.
+If you like, you can also delete the `~/.paws-in-control-pixel` folder (the vault key is there too; if you delete it, the secret records cannot be opened). Your `AgentOfis` folder and your archive stay with you.
 
 ---
 
 ## What changed compared with the original project?
 
+- **Pixel edition (v1.0.0):** drawing is now 2D pixel art (no React Three Fiber); an Auto/Light/Dark theme replaces the sun and day/night simulation; there is no 3D export and no `blender/` folder; port `4797`, folder `~/.paws-in-control-pixel`. The development history below belongs to the 3D edition.
 - **Security:** CORS removed; access key, HttpOnly cookie, Host/Origin check, strict CSP; Docker watching off; the server starts on its own only in the office folder.
 - **External requests:** Google Fonts, location services and sunrise-sunset.org removed; the premium office removed.
 - **Turkish:** Turkish is the default language (the English button is still there).

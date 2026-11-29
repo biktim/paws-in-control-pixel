@@ -184,4 +184,4 @@ These are not written requests; they are rules that run in the office's code. Do
 ## Empty rooms — "Skill wanted"
 
 There are three empty rooms on the mandala with "Skill aranıyor" (Skill wanted) on the door (in the northwest, northeast and west corners). To add a new character,
-use the `/paws-in-control:yeni-agent <role>` command; while the character file is being written, the door asks for double approval.
+use the `/paws-in-control-pixel:yeni-agent <role>` command; while the character file is being written, the door asks for double approval.

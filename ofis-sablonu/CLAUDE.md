@@ -182,4 +182,4 @@ Bunlar yazılı rica değil, ofisin kodunda çalışan kurallardır. Hiçbirini 
 ## Boş odalar — "Skill aranıyor"
 
 Mandalada kapısında "Skill aranıyor" yazan üç boş oda var (kuzeybatı, kuzeydoğu ve batı köşelerinde). Yeni bir karakter eklemek
-için `/paws-in-control:yeni-agent <rol>` komutunu kullan; karakter dosyasını yazarken kapı iki kez onay sorar.
+için `/paws-in-control-pixel:yeni-agent <rol>` komutunu kullan; karakter dosyasını yazarken kapı iki kez onay sorar.
