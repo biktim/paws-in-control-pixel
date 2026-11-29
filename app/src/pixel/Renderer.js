@@ -6,6 +6,7 @@ import { paletteFor } from './palette.js';
 import { SPRITE_W, SPRITE_H, ANIMAL_W, ANIMAL_H, spritePixels, animalPixels, frameFor, toCanvas } from './sprites.js';
 import { overviewView, roomView, spriteScale, roomIdAt } from './camera.js';
 import { drawStatic, staticKey } from './tiles.js';
+import { drawPortal } from './portal.js';
 import { createAnimals, stepAnimals, scatterAnimals } from './animals.js';
 import { labelFont, wrapBubble } from './text.js';
 
@@ -121,19 +122,9 @@ export function createRenderer(canvas, deps) {
       if (ag.bubble && ag.bubbleUntil > now) bubbles.push({ text: ag.bubble, cx, y: y0 });
     }
 
-    // Rick'in yeşil portalı açıkken dönen ışık halkaları
+    // Rick'in yeşil portalı açıkken dönen girdap (kapalı hâli statik katmanda)
     if (state.portal?.until > now && L.portal) {
-      const pulse = Math.floor(now / 140) % 4;
-      for (const [x, z] of L.portal.ring) {
-        const [px, py] = at(x, z);
-        for (let k = 0; k < 3; k++) {
-          const grow = ((k + pulse) % 4) * Math.max(1, Math.floor(view.scale / 6));
-          ctx.fillStyle = k % 2 ? '#b9ffd0' : '#39ff7a';
-          ctx.globalAlpha = 0.85 - k * 0.2;
-          ctx.fillRect(Math.round(px - grow), Math.round(py - grow), Math.round(view.scale + 2 * grow), Math.round(view.scale + 2 * grow));
-        }
-      }
-      ctx.globalAlpha = 1;
+      drawPortal({ rect: (x, y, w, h, c) => { ctx.fillStyle = c; ctx.fillRect(x, y, w, h); } }, L, view, now);
     }
 
     for (const r of rings) {

@@ -2,6 +2,7 @@
 // Pure: no DOM. The renderer draws this once into an offscreen canvas and reuses it until staticKey changes.
 import { yinYang } from '../layout.js';
 import { paletteFor, floorColors, themed } from './palette.js';
+import { drawPortal } from './portal.js';
 
 // decor type → base color (about 70 hand-picked; everything else uses FALLBACK)
 const WOOD = '#9a6b3f', DARKWOOD = '#6b4a2e', METAL = '#8b93a1', LEAF = '#4d9e4a', FABRIC = '#b4746b', GLASS = '#9ccfd8', STONE = '#9a958a';
@@ -21,7 +22,7 @@ const DECOR = {
 };
 const FALLBACK = '#a08c70';
 // types that are walls-mounted/overhead or drawn specially elsewhere
-const SKIP = new Set(['__block', 'yinYang', 'hedgeRing', 'castleTop', 'mandalaGate', 'entrance', 'archGate', 'chandelier', 'pendantLights', 'neonSign', 'menuBoard', 'clock', 'tallClock', 'pendulumClock']);
+const SKIP = new Set(['greenPortal', '__block', 'yinYang', 'hedgeRing', 'castleTop', 'mandalaGate', 'entrance', 'archGate', 'chandelier', 'pendantLights', 'neonSign', 'menuBoard', 'clock', 'tallClock', 'pendulumClock']);
 
 export const decorStyle = (type, theme) => ({ color: themed(DECOR[type] ?? FALLBACK, theme) });
 
@@ -90,6 +91,7 @@ export function drawStatic(s, L, theme, v) {
   };
   for (const d of L.decor) if (d.type === 'rug') draw(d, themed(d.colors?.[0] ?? DECOR.rug, theme));
   for (const d of L.decor) if (d.type !== 'rug' && !SKIP.has(d.type)) draw(d, decorStyle(d.type, theme).color);
+  drawPortal(s, L, v, null);
   for (const [x, z] of L.walls) {
     const sx = v.ox + x * v.scale, sy = v.oy + z * v.scale;
     s.rect(sx, sy, v.scale, v.scale, p.wall);
