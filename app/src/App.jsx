@@ -1,3 +1,4 @@
+import { loadDemoTeam } from './demo.js';
 import { useEffect, useState } from 'react';
 import PixelCanvas, { pixel } from './pixel/PixelCanvas.jsx';
 import { resolveTheme, paletteFor } from './pixel/palette.js';
@@ -397,7 +398,7 @@ export default function App() {
         if (j.project) useOffice.setState({ project: j.project });
         if (j.severity) useOffice.getState().setServerSeverity(j.severity); // .agent-office.json standartlari
       })
-      .catch(() => {});
+      .catch(() => { loadDemoTeam(); });
   }, []);
   const replay = replayUrl();
   useEffect(() => {
