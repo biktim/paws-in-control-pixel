@@ -71,3 +71,18 @@ test('no dev-run bait files are committed', () => {
   }
   assert.ok(fs.readFileSync(path.join(ROOT, '.gitignore'), 'utf8').includes('.paws-in-control-pixel/'));
 });
+
+test('probe accepts only the pixel server, never the 3D one (same machine, port clash)', async () => {
+  const http = await import('node:http');
+  const net = await import(pathToFileURL(path.join(HERE, 'net.mjs')).href);
+  const serve = (name) => new Promise((res) => {
+    const s = http.createServer((q, r) => { r.setHeader('content-type', 'application/json'); r.end(JSON.stringify({ name, ok: true, authed: false })); });
+    s.listen(0, '127.0.0.1', () => res(s));
+  });
+  const old3d = await serve('agent-office'), pixel = await serve('paws-in-control-pixel');
+  try {
+    assert.equal(await net.probe(`http://127.0.0.1:${old3d.address().port}`), null);
+    const ok = await net.probe(`http://127.0.0.1:${pixel.address().port}`);
+    assert.equal(ok?.name, 'paws-in-control-pixel');
+  } finally { old3d.close(); pixel.close(); }
+});

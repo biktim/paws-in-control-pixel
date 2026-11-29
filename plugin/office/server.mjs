@@ -275,7 +275,7 @@ function handler(req, res) {
 
   // anahtarsız tek uç: "burada bir Paws in Control var mı?"
   if (pathname === '/health' && !authed(req)) {
-    send(res, 200, JSON.stringify({ name: 'agent-office', ok: true, authed: false }), 'application/json');
+    send(res, 200, JSON.stringify({ name: 'paws-in-control-pixel', ok: true, authed: false }), 'application/json');
     return;
   }
 
@@ -421,7 +421,7 @@ function handler(req, res) {
 
   if (pathname === '/health') {
     send(res, 200, JSON.stringify({
-      name: 'agent-office', ok: true, authed: true, pid: process.pid, project, clients: clients.size, docker: status.docker,
+      name: 'paws-in-control-pixel', ok: true, authed: true, pid: process.pid, project, clients: clients.size, docker: status.docker,
       logs: status.logs, config: config.file, services: services.size, port: listening.port, urls: listening.urls, tried: listening.tried,
     }), 'application/json');
     return;

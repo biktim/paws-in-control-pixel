@@ -49,7 +49,7 @@ export async function probe(base, timeout = 400) {
     const r = await fetch(`${base}/health`, { headers: keyHeaders(), signal: AbortSignal.timeout(timeout) });
     if (!r.ok) return null;
     const j = await r.json();
-    return j && j.name === 'agent-office' ? { ...j, base } : null;
+    return j && j.name === 'paws-in-control-pixel' ? { ...j, base } : null;
   } catch {
     return null;
   }
