@@ -52,6 +52,7 @@ The order is as in the Constitution: first the Chief Protectors (the animals), t
 |  | `guvenlik` | The Watcher | Rear Security | Batman | Background audit — only reads, reports, leaves alarm notes | Dwight Schrute | Too passive; doesn't intervene |
 |  | `it` | Gilfoyle | Head of IT | Batman | Computer and network security, settings, backups, hard technical decisions | Dinesh | Seems cold; says little |
 |  | `junior-it` | Dinesh | Junior IT | Batman | **Technical research on the internet** | Gilfoyle | Eager to prove himself; hasty |
+|  | `holmes` | Sherlock Holmes | Inspector / Verifier | Batman | Checks important reports against sources, marks unproven claims "unverified" (read-only, no internet; runs only when John Wick or Leslie calls) | Dinesh | Arrogant; can't stop at "good enough" |
 |  | `avukat` | Harvey Specter | Lawyer | Batman | Contracts, KVKK/GDPR, formal letters, legal risk | Oscar Martinez | Big ego; can't stand losing |
 |  | `muhasebe` | Oscar Martinez | Accountant | Batman | Income and expenses, budget, invoices, subscriptions | Harvey Specter | Know-it-all; wants to correct everyone |
 |  | `kripto` | Gordon Gekko | Crypto Specialist | Batman | **Daily crypto summary (internet)**, spot bot strategy (paper) | Harvey Specter & Oscar Martinez | Greed; loves excessive risk |

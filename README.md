@@ -12,7 +12,7 @@
 >
 > **Side by side.** It has its own port (`4797`), its own folder (`~/.paws-in-control-pixel`) and its own variables (`PAWS_PIXEL_HOME`, `PAWS_PIXEL_PORT`), so both plugins can be installed together. In one office folder, run **one at a time**.
 
-Seen from above, the office is a mandala with a yin-yang garden at its heart: the west half belongs to Batman, the east half to Joker. 29 characters each have a room, a job, a teammate and a weakness. There is no hierarchy; peace comes first, and the owner approves every action.
+Seen from above, the office is a mandala with a yin-yang garden at its heart: the west half belongs to Batman, the east half to Joker. 30 characters each have a room, a job, a teammate and a weakness. There is no hierarchy; peace comes first, and the owner approves every action.
 
 It is a Claude Code plugin. Each character is a subagent; a gate hook checks every tool call before it runs; a local page draws the office as pixel art and shows who is doing what, live.
 
@@ -39,7 +39,7 @@ It is a Claude Code plugin. Each character is a subagent; a gate hook checks eve
 ## The cast
 
 Management: Atatürk (principles), John Wick (manager), Leslie Knope (projects), Pam Beesly (inbox drafts), Rupert Giles (archive).
-Security and tech: Batman, Lucius Fox, Mr. Robot, Dwight Schrute, The Watcher, Gilfoyle, Dinesh.
+Security and tech: Batman, Lucius Fox, Mr. Robot, Dwight Schrute, The Watcher, Gilfoyle, Dinesh, Sherlock Holmes (verifies reports).
 Specialists: Harvey Specter (legal), Oscar Martinez (accounting), Gordon Gekko (crypto, paper only), Toby (HR), Kelly (social), Dalí (art), Ms. Frizzle (courses), Rick and Morty (R&D).
 Care and cheer: Molly Weasley (listens only), Freud, Buddha, Ted Lasso, Randy Marsh, Scott Pilgrim, Samwise, Joker, the cats Duman, Tarçın and Pamuk, the dogs Max and Duke.
 
@@ -88,7 +88,7 @@ Ten scenarios with real output: [EXAMPLES.md](EXAMPLES.md).
 | Folder | Contents |
 |---|---|
 | `plugin/` | The Claude Code plugin: hooks, the gate, the local server, commands and the built pixel page (`plugin/ui`) |
-| `ofis-sablonu/` | The office template: 28 agent files, `CLAUDE.md`, the constitution (`ANAYASA.md`), helper scripts |
+| `ofis-sablonu/` | The office template: 29 agent files, `CLAUDE.md`, the constitution (`ANAYASA.md`), helper scripts |
 | `app/` | Source of the pixel page (React + Canvas 2D). `npm install && npm run build` rebuilds `plugin/ui` |
 | `docs/` | English documents and the performance notes (`docs/PERF.md`) |
 
@@ -107,7 +107,7 @@ The office itself runs on the Turkish files; the English ones are faithful trans
 
 ## Tests
 
-Each release is checked on a clean install: plugin validation, 52 gate cases, 42 alarm-severity cases, vault tests, room reachability for all 29 desks, the ten scenarios in [EXAMPLES.md](EXAMPLES.md) through the real hook, and a headless-browser run on the pixel page that must show 0 external requests and 0 page errors.
+Each release is checked on a clean install: plugin validation, 52 gate cases, 42 alarm-severity cases, vault tests, room reachability for all 30 desks, the ten scenarios in [EXAMPLES.md](EXAMPLES.md) through the real hook, and a headless-browser run on the pixel page that must show 0 external requests and 0 page errors.
 
 ## Contributing
 

@@ -61,6 +61,7 @@ export function kindOf(id = '') {
   if (/^ik$|insan|hr\b|recruit/.test(n)) return 'hr';
   if (/sosyal|social|content/.test(n)) return 'social';
   if (/sanat|artist|design/.test(n)) return 'art';
+  if (/holmes|sherlock|sorusturma|inspector|detective/.test(n)) return 'detective';
   if (/junior/.test(n)) return 'research';
   if (/^it$|devops|infra|sistem/.test(n)) return 'it';
   if (/kapi|guard/.test(n)) return 'guard';
@@ -78,7 +79,7 @@ export const KIND_COLOR = {
   law: '#8b5a2b', accounting: '#3b82c4', project: '#14b8a6', hr: '#f59e0b', social: '#ec4899', art: '#a855f7',
   it: '#1f2329', soc: '#d9534f', trading: '#22c55e', therapy: '#e8a598', gamer: '#7c4dff', greenhouse: '#4d9e4a',
   classroom: '#0ea5e9', reception: '#c084fc', guard: '#b91c1c', archive: '#9a6b2f', skill: '#94a3b8', generic: '#14b8a6',
-  batman: '#3a3f4b', joker: '#8e44ad', research: '#475569', crisis: '#dc2626', makam: '#b91c1c', divan: '#8a5a44',
+  batman: '#3a3f4b', joker: '#8e44ad', research: '#475569', detective: '#7c4a21', crisis: '#dc2626', makam: '#b91c1c', divan: '#8a5a44',
   audit: '#0f766e', server: '#16a34a', light: '#f5c542', garage: '#9ca3af', portal: '#7c3aed', morale: '#2563eb', party: '#db2777', balcony: '#a3e635',
   backend: '#3b82c4', frontend: '#b05cc2', devops: '#2f9e64', data: '#7c4dff', design: '#ec4899', docs: '#a0784a', security: '#d9534f',
 };
@@ -87,7 +88,7 @@ const FLOOR = {
   law: 'parquet', accounting: 'carpet:#9aa8b6', project: 'carpet:#9fc9c2', hr: 'carpet:#e6c89a', social: 'carpet:#f5c6d8',
   art: 'checker', it: 'dark', soc: 'dark-blue', trading: 'dark-green', therapy: 'carpet:#e9c9b8', gamer: 'neon',
   greenhouse: 'soil', classroom: 'carpet:#b9d3e6', skill: 'carpet:#d6d3cc', generic: 'carpet:#93b8b0',
-  batman: 'dark', joker: 'confetti', research: 'carpet:#aeb8c6', guard: 'dark-blue', makam: 'parquet', divan: 'parquet', foyer: 'marble',
+  batman: 'dark', joker: 'confetti', research: 'carpet:#aeb8c6', detective: 'parquet', guard: 'dark-blue', makam: 'parquet', divan: 'parquet', foyer: 'marble',
   audit: 'dark-blue', server: 'server', light: 'tatami', garage: 'concrete', portal: 'concrete', morale: 'carpet:#cfe3c6', party: 'disco', balcony: 'deck',
 };
 export const KIND_LABEL = { archive: tr('Archive'), skill: tr('Skill wanted') };
@@ -612,6 +613,15 @@ function furnish(g, ctx) {
       add('miniFridge', [P(9, 0)]);
       add('globe', [P(0, 5)]);
       wallItem('motivationPoster', 3.0, { text: 'Önce araştır', sub: 'kaynak · tarih · kısa özet', bg: '#e0e7ff', fg: '#3730a3' });
+      break;
+    case 'detective':
+      work(3, 3);
+      wallItem('whiteboard', 6.5);
+      add('bookshelf', [P(0, 0), P(1, 0)]);
+      add('standBoard', [P(9, 2)], { chart: true });
+      plant(...P(0, 9));
+      add('globe', [P(0, 5)]);
+      wallItem('motivationPoster', 3.0, { text: 'Kanıt, iddia değil', sub: 'doğrula · karşılaştır · işaretle', bg: '#fef3c7', fg: '#78350f' });
       break;
     case 'guard':
       work(4, 4, { style: 'dark' });

@@ -101,6 +101,17 @@
       "zaaf": "Kendini kanıtlama telaşındadır, acelecidir"
     },
     {
+      "id": "holmes",
+      "name": "Müfettiş / Doğrulayıcı",
+      "person": "Sherlock Holmes",
+      "kind": "detective",
+      "roomName": "Soruşturma Odası",
+      "pair": [
+        "junior-it"
+      ],
+      "zaaf": "Kibirli; \"yeterince iyi\"de duramaz, vakasız kalınca sıkılır"
+    },
+    {
       "id": "it",
       "name": "Head of IT · Least Privilege",
       "person": "Gilfoyle",

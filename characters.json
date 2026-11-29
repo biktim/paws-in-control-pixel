@@ -8,7 +8,7 @@
   },
   "skill_slots": {
     "defined": 2,
-    "empty": 3
+    "empty": 2
   },
   "note": {
     "en": "No hierarchy: everyone is equal. ★ (key) only marks who coordinates approvals when needed. Weaknesses are visible to all and must never be mocked.",
@@ -1034,6 +1034,49 @@
             {
               "en": "bringing results to Gilfoyle",
               "tr": "Gilfoyle’a sonuç getiriyor"
+            }
+          ]
+        },
+        {
+          "name": {
+            "en": "Sherlock Holmes",
+            "tr": "Sherlock Holmes"
+          },
+          "key_role": false,
+          "icon": "🔍",
+          "role": {
+            "en": "Inspector / Verifier",
+            "tr": "Müfettiş / Doğrulayıcı"
+          },
+          "room": {
+            "en": "Investigation Room",
+            "tr": "Soruşturma Odası"
+          },
+          "duty": {
+            "en": "Checks important reports against sources and local files; marks unproven claims as \"unverified\" (read-only, no internet; runs only when John Wick or Leslie calls)",
+            "tr": "Önemli raporları kaynaklar ve yerel dosyalarla karşılaştırır; kanıtsız iddiaları \"doğrulanmadı\" diye işaretler (salt okunur, internetsiz; yalnızca John Wick veya Leslie çağırınca çalışır)"
+          },
+          "pair": "Dinesh",
+          "works_with": {
+            "en": "Dinesh (sources), John Wick & Leslie (call him), Harvey (legal notes), Lucius (log)",
+            "tr": "Dinesh (kaynak), John Wick & Leslie (çağırır), Harvey (hukuki not), Lucius (log)"
+          },
+          "weakness": {
+            "tr": "Kibirli; \"yeterince iyi\"de duramaz, vakasız kalınca sıkılır",
+            "en": "Arrogant; can't stop at \"good enough\"; gets bored without a case"
+          },
+          "status_lines": [
+            {
+              "en": "checking a report against its sources",
+              "tr": "bir raporu kaynaklarıyla karşılaştırıyor"
+            },
+            {
+              "en": "marking an unverified claim",
+              "tr": "doğrulanmamış bir iddiayı işaretliyor"
+            },
+            {
+              "en": "observing the details",
+              "tr": "ayrıntıları gözlemliyor"
             }
           ]
         },

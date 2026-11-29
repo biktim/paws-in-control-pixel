@@ -12,7 +12,7 @@
 >
 > **Yan yana.** Kendi portu (`4797`), kendi klasörü (`~/.paws-in-control-pixel`) ve kendi değişkenleri (`PAWS_PIXEL_HOME`, `PAWS_PIXEL_PORT`) var; iki eklenti birlikte kurulabilir. Bir ofis klasöründe **aynı anda yalnızca biri** çalıştırılır.
 
-Yukarıdan bakınca ofis bir mandala, kalbinde bir yin-yang bahçesi: batı yarısı Batman'in, doğu yarısı Joker'in. 29 karakterin her birinin bir odası, bir işi, bir ekip eşi ve bir zaafı var. Hiyerarşi yok; önce huzur gelir ve her aksiyonu ofis sahibi onaylar.
+Yukarıdan bakınca ofis bir mandala, kalbinde bir yin-yang bahçesi: batı yarısı Batman'in, doğu yarısı Joker'in. 30 karakterin her birinin bir odası, bir işi, bir ekip eşi ve bir zaafı var. Hiyerarşi yok; önce huzur gelir ve her aksiyonu ofis sahibi onaylar.
 
 Bu bir Claude Code eklentisi. Her karakter bir alt agent; bir kapı nöbetçisi her araç çağrısını çalışmadan önce kontrol eder; yerel bir sayfa ofisi pixel-art olarak çizer ve kimin ne yaptığını canlı gösterir.
 
@@ -88,7 +88,7 @@ Gerçek çıktılarıyla on senaryo: [ORNEKLER.md](ORNEKLER.md).
 | Klasör | İçinde |
 |---|---|
 | `plugin/` | Claude Code eklentisi: kancalar, kapı, yerel sunucu, komutlar ve derlenmiş pixel sayfa (`plugin/ui`) |
-| `ofis-sablonu/` | Ofis şablonu: 28 agent dosyası, `CLAUDE.md`, anayasa (`ANAYASA.md`), yardımcı betikler |
+| `ofis-sablonu/` | Ofis şablonu: 29 agent dosyası, `CLAUDE.md`, anayasa (`ANAYASA.md`), yardımcı betikler |
 | `app/` | Pixel sayfanın kaynağı (React + Canvas 2D). `npm install && npm run build` ile `plugin/ui` yeniden derlenir |
 | `docs/` | İngilizce belgeler ve performans notları (`docs/PERF.md`) |
 
@@ -107,7 +107,7 @@ Ofis Türkçe dosyalarla çalışır; İngilizceler okumak için birebir çeviri
 
 ## Testler
 
-Her sürüm temiz bir kurulumda kontrol edilir: eklenti doğrulaması, 52 kapı senaryosu, 42 alarm seviyesi senaryosu, kasa testleri, 29 masanın hepsine ulaşılabilirlik, [ORNEKLER.md](ORNEKLER.md)'deki on senaryonun gerçek kancadan geçirilmesi ve dışarıya 0 istek, sayfada 0 hata göstermesi gereken pixel sayfada çalışan tarayıcı testi.
+Her sürüm temiz bir kurulumda kontrol edilir: eklenti doğrulaması, 52 kapı senaryosu, 42 alarm seviyesi senaryosu, kasa testleri, 30 masanın hepsine ulaşılabilirlik, [ORNEKLER.md](ORNEKLER.md)'deki on senaryonun gerçek kancadan geçirilmesi ve dışarıya 0 istek, sayfada 0 hata göstermesi gereken pixel sayfada çalışan tarayıcı testi.
 
 ## Katkı
 

@@ -1,6 +1,6 @@
 # Paws in Control — Karakterler / Characters (v1.0.1)
 
-> 🇹🇷 **Sürüm 1.0.1** · Bu dosya ana referans dosyasından (`characters.json`) oluşturulmuştur. İsteyen geliştirebilir: **3 boş Skill yeri daha** vardır, karakterlere istenirse skill eklenebilir (geliştiricilere kalmış) ve dileyen, dilediği yardımcı karakteri ekleyerek kadroyu genişletebilir.
+> 🇹🇷 **Sürüm 1.0.1** · Bu dosya ana referans dosyasından (`characters.json`) oluşturulmuştur. İsteyen geliştirebilir: **2 boş Skill yeri daha** vardır, karakterlere istenirse skill eklenebilir (geliştiricilere kalmış) ve dileyen, dilediği yardımcı karakteri ekleyerek kadroyu genişletebilir.
 >
 > 🇬🇧 **Version 1.0.1** · This file is generated from the main reference file (`characters.json`). Anyone may build on it: there are **3 more empty Skill slots**, skills can be added to the characters if wanted (up to the developers), and anyone can extend the cast by adding whatever helper character they like.
 
@@ -67,6 +67,7 @@ Makine tarafından okunabilir sürüm / Machine-readable version: `characters.js
 |---|---|---|---|---|---|
 | 🖥️ **Gilfoyle** | Head of IT · Least Privilege | Head of IT | Sistemi sağlamlaştırır; skill: Least Privilege — her MCP server’a ayrı kimlik ve yalnızca ihtiyacı olan tool’ları verir (IA-9/AC-6) — **Skill:** `least-privilege` (IA-9 / AC-6) | Dwight (gateway kuralları), Lucius (güvenlik & log), Harvey (vetleme), Dinesh (araştırma), Mr. Robot (sistem) | Soğuk görünür, az konuşur |
 | 💻 **Dinesh** | Junior IT | Head of IT (2. masa) | İnternetten teknik araştırma yapar | Gilfoyle (karar), Rick & Morty (Ar-Ge), Gekko (veri), Scott (test) | Kendini kanıtlama telaşındadır, acelecidir |
+| 🔍 **Sherlock Holmes** | Müfettiş / Doğrulayıcı | Soruşturma Odası | Önemli raporları kaynaklarla karşılaştırır; kanıtsız iddiaları "doğrulanmadı" diye işaretler (salt okunur, internetsiz) | Dinesh (kaynak), John Wick & Leslie (çağırır), Harvey, Lucius | Kibirli; "yeterince iyi"de duramaz, vakasız kalınca sıkılır |
 | 🎮 **Scott Pilgrim** | Gamer | Oyun odası | Oyun, performans, sorun giderme | Gilfoyle & Dinesh (performans), Rick (deney), Max & Duke (mola) | Oyuna dalıp zamanı unutur |
 | ⚗️ **Rick Sanchez** | Ar-Ge | Garaj / Portal | Gelişme fikirleri getirir, günlük rapor sunar | Morty (saha), Dinesh (araştırma), Leslie (planlama), Gilfoyle (altyapı) | Dâhidir ama umursamaz, disipline gelmez |
 | 🎒 **Morty Smith** | Ar-Ge | Garaj / Portal | Bulguları toplar, raporu anlaşılır yazar | Rick (saha), Giles (rapor arşivi), Leslie (planlama), Ted (moral) | Tedirgin ve kararsızdır, Rick'e fazla bağlıdır |

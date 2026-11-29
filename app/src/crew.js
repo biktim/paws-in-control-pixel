@@ -20,6 +20,7 @@ const FIXED = {
   sanatci: { name: 'Salvador Dalí', skin: SKIN.tan, hair: HAIR.black, style: 'side', mustache: true, pants: '#3c4436', shoes: '#f2f2f2', outfit: 'smock', top: '#f5efe0', hat: 'beret', hatColor: '#7f1d1d', prop: 'brush' },
   it: { name: 'Gilfoyle', skin: SKIN.light, hair: HAIR.black, style: 'side', beard: true, pants: '#111214', shoes: '#0b0b0c', outfit: 'jacket', top: '#111113', shirt: '#3f3f46', prop: 'mug' },
   'junior-it': { name: 'Dinesh', skin: SKIN.fair, hair: HAIR.brown, style: 'short', pants: '#34405a', shoes: '#f2f2f2', outfit: 'polo', top: '#0ea5e9', prop: 'laptop' },
+  holmes: { name: 'Sherlock Holmes', skin: SKIN.fair, hair: HAIR.dark, style: 'side', pants: '#2b2d33', shoes: '#1c1c20', outfit: 'coat', top: '#4b4a44', shirt: '#f1f5f9', tieColor: '#7f1d1d', prop: 'magnifier' },
   guvenlik: { name: 'The Watcher', skin: SKIN.olive, hair: HAIR.black, style: 'buzz', beard: true, pants: '#1f2329', shoes: '#1c1c20', outfit: 'coat', top: '#334155', shirt: '#1e293b', prop: 'tablet' },
   kapi: { name: 'Dwight Schrute', skin: SKIN.brown, hair: HAIR.black, style: 'buzz', pants: '#1f2329', shoes: '#1c1c20', outfit: 'shirtTie', top: '#bfdbfe', tieColor: '#1e3a8a', glasses: true, prop: 'walkie' },
   kripto: { name: 'Gordon Gekko', skin: SKIN.light, hair: HAIR.blond, style: 'curly', pants: '#2c2f38', shoes: '#f2f2f2', outfit: 'suit', top: '#334155', shirt: '#dbeafe', tieColor: '#ca8a04', prop: 'phone' },
