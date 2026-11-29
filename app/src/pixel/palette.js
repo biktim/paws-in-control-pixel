@@ -59,3 +59,6 @@ export function contrast(fg, bg) {
   const a = relLum(fg), b = relLum(bg);
   return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
 }
+
+// Any base color → its theme variant (the dark theme darkens and desaturates it).
+export const themed = (hexColor, theme) => (theme === 'dark' ? nightly(hexColor) : hexColor);
