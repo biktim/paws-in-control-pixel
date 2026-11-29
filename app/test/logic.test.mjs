@@ -51,3 +51,44 @@ test('every staffed team member has an agent', () => {
   const want = ['manager', ...staffed(DEFAULT_TEAM).map((r) => r.id)].sort();
   assert.deepEqual(keys, want);
 });
+
+test('live mode: everyone starts idle at their own desk, not in the lounge', async () => {
+  const { useOffice, positions } = await import('../src/store.js');
+  const fs = await import('node:fs');
+  const team = JSON.parse(fs.readFileSync(new URL('./fixtures/team.json', import.meta.url), 'utf8')).team;
+  useOffice.getState().setTeam(team, { replace: true });
+  useOffice.getState().setMode('live');
+  const s = useOffice.getState();
+  let checked = 0;
+  for (const a of Object.values(s.agents)) {
+    const d = s.layout.desks[a.deskId];
+    if (!d || a.id === 'manager') continue;
+    assert.deepEqual([positions[a.id].x, positions[a.id].z], d.seat, `${a.id} starts at its desk`);
+    assert.equal(a.state, 'idle');
+    checked++;
+  }
+  assert.ok(checked > 20, `checked ${checked}`);
+});
+
+test('live mode: goToLounge sends a finished agent back to its desk', async () => {
+  const { useOffice } = await import('../src/store.js');
+  const s = useOffice.getState();
+  s.setMode('live');
+  const id = 'proje';
+  const lounge = useOffice.getState().layout.lounge.spots[0];
+  useOffice.getState().goTo(id, lounge, { state: 'idle' }, true);
+  useOffice.getState().goToLounge(id);
+  const a = useOffice.getState().agents[id];
+  const seat = useOffice.getState().layout.desks[a.deskId].seat;
+  assert.deepEqual(a.path[a.path.length - 1], seat);
+});
+
+test('social level is stored, validated and defaults to calm', async () => {
+  const { useOffice } = await import('../src/store.js');
+  assert.equal(useOffice.getState().social, 'calm');
+  useOffice.getState().setSocial('busy');
+  assert.equal(useOffice.getState().social, 'busy');
+  useOffice.getState().setSocial('nonsense');
+  assert.equal(useOffice.getState().social, 'busy');
+  useOffice.getState().setSocial('calm');
+});

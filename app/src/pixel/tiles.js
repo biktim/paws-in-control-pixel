@@ -16,7 +16,7 @@ const DECOR = {
   globe: '#4a7aa8', telescope: '#6a6f7a', abacus: '#a0784a', scales: '#c9a23a', easel: '#c9b48a', paintBuckets: '#d65a4a', knittingBasket: '#c98a7a', catTree: '#b89a6a', catBowls: '#e58aa0', dogBowl: '#6a8ab0', dogBed: '#a07a5a',
   goldBars: '#d4a72c', coinHolo: '#e0c24a', piggyBank: '#e8a0b0', planetHolo: '#6a7aff', chainHolo: '#8aa0ff', integrityBoard: '#3a5a4a', standBoard: '#d8d4c8', suggestionBox: '#c0443a', skillSign: '#94a3b8',
   displayCase: GLASS, archiveBoxes: '#b99a6a', boxes: '#b99a6a', oilDrum: '#4a5a6a', cableReel: '#8a6a4a', clothesRack: '#8a8f9a', coatRack: '#6b4a2e', vanityMirror: '#cfd8e0', fireplace: '#8a4a3a', candleStand: '#d9c06a',
-  fireExtinguisher: '#c0392b', flagStand: '#c0443a', bullStatue: '#8aa07a', gargoyle: '#6a6f7a', abstractSculpture: '#a07ac0', stairsNowhere: STONE, secretCloset: '#4a3a30', loneDoor: '#7a5a3a', portalRing: '#7c3aed', giantEye: '#e8e0d0', wobblyBooks: '#8a5a3a', cardHouse: '#e8e0d0', phoneTripod: '#3a3f4b', ringLight: '#f2f2f2', turnstile: '#6a7a8a', lectern: '#8a6a4a',
+  fireExtinguisher: '#c0392b', flagStand: '#c0443a', bullStatue: '#8aa07a', gargoyle: '#6a6f7a', abstractSculpture: '#a07ac0', stairsNowhere: STONE, secretCloset: '#4a3a30', loneDoor: '#7a5a3a', portalRing: '#7c3aed', greenPortal: '#1f9d55', giantEye: '#e8e0d0', wobblyBooks: '#8a5a3a', cardHouse: '#e8e0d0', phoneTripod: '#3a3f4b', ringLight: '#f2f2f2', turnstile: '#6a7a8a', lectern: '#8a6a4a',
   rug: '#8a5a3a',
 };
 const FALLBACK = '#a08c70';

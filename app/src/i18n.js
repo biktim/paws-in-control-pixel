@@ -120,6 +120,7 @@ const TR = {
   'Offline cache': 'Çevrimdışı önbellek', 'E2E tests': 'E2E testler', Regression: 'Regresyon', 'Login test': 'Giriş testi', 'Load test': 'Yük testi',
   'Model training': 'Model eğitimi', 'Data cleaning': 'Veri temizliği', Refactoring: 'Yeniden düzenleme', 'Code review': 'Kod incelemesi',
   'Writing docs': 'Belge yazımı', 'Working on {task}': '{task} üzerinde çalışıyorum', 'Task: {task}': 'Görev: {task}', '✓ {task} done': '✓ {task} bitti',
+  'Activity': 'Hareketlilik', 'Calm': 'Sakin', 'Lively': 'Normal', 'Crowded': 'Kalabalık', 'Short meeting': 'Kısa toplantı', 'Portal trip': 'Portal gezisi',
   'Coffee break': 'Kahve molası', Meeting: 'Toplantı', 'When do we ship?': 'Ne zaman teslim ediyoruz?', 'Did we agree on the API schema?': 'Plan üzerinde anlaştık mı?',
   'Tests passed': 'Kontroller tamam', Planning: 'Planlama', 'Splitting up the work': 'İşleri paylaştırıyor', 'Talking to {name}': '{name} ile konuşuyor',
   '{name}, how is it going?': '{name}, durum ne?', '{task} — almost done': '{task} — neredeyse bitti', 'Starting now': 'Hemen başlıyorum',

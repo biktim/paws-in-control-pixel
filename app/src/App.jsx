@@ -1,4 +1,5 @@
 import { loadDemoTeam } from './demo.js';
+import { startSocial } from './social.js';
 import { useEffect, useState } from 'react';
 import PixelCanvas, { pixel } from './pixel/PixelCanvas.jsx';
 import { resolveTheme, paletteFor } from './pixel/palette.js';
@@ -248,6 +249,7 @@ function Panel() {
         <SecurityPanel />
         <ErrorSettings />
         <ThemeRow />
+        <SocialRow />
       </div>
 
       <div className="scroll">
@@ -342,6 +344,20 @@ function usePrefersDark() {
   return dark;
 }
 
+function SocialRow() {
+  const { social, setSocial, mode } = useOffice();
+  if (mode !== 'live') return null; // simülasyonun kendi molaları var
+  return (
+    <div className="theme-row" role="group" aria-label={tr('Activity')}>
+      <div className="seg seg3">
+        {[['calm', tr('Calm')], ['normal', tr('Lively')], ['busy', tr('Crowded')]].map(([k, l]) => (
+          <button key={k} className={social === k ? 'on' : ''} aria-pressed={social === k} onClick={() => setSocial(k)} title={tr('Activity')}>{l}</button>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 function ThemeRow() {
   const { themeMode, setThemeMode } = useOffice();
   return (
@@ -388,6 +404,7 @@ export default function App() {
 
   useEffect(() => {
     startRoutines();
+    startSocial();
     if (replayUrl()) return;
     // jamoa: loyiha sozlamasi yoki .claude/agents (server ishlayotgan bo'lsa)
     resolveServer().then((base) => fetch(`${base}/team`, { signal: AbortSignal.timeout(1500) }))

@@ -80,6 +80,7 @@ Ten scenarios with real output: [EXAMPLES.md](EXAMPLES.md).
 - The office is always seen from above; click a room to zoom in, **🗺 Overview** to go back. The theme follows your system (Auto) or you can pick Light or Dark.
 - Every room is coloured for its owner's job, and every character is a small pixel figure dressed for the part (inspired, never a costume). Furniture is plain coloured blocks in this edition.
 - There is no 3D export, no `blender/` folder, no sun or day/night simulation.
+- In Live mode everyone sits at their own desk. Now and then a group goes for coffee or a short meeting (friends and pairs move together, the dogs follow John Wick), and Rick and Morty sometimes step through the green portal in Rick's garage. The **Calm / Lively / Crowded** switch in the panel sets how often.
 - In one office folder only one of the two plugins runs; stop it before you start the other.
 
 ## What's in the repository

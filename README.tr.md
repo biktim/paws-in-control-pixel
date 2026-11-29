@@ -80,6 +80,7 @@ Gerçek çıktılarıyla on senaryo: [ORNEKLER.md](ORNEKLER.md).
 - Ofis hep tepeden görünür; bir odaya tıklayınca yakınlaşır, **🗺 Genel bakış** geri döndürür. Tema sisteme uyar (Otomatik) ya da Açık / Koyu seçersin.
 - Her oda sahibinin işine göre renklidir, her karakter işine göre giyinmiş küçük bir pixel figürdür (esinlenen giysiler, kostüm değil). Eşyalar bu sürümde sade renkli bloklardır.
 - 3D dışa aktarma, `blender/` klasörü, güneş ve gün/gece simülasyonu yoktur.
+- Live modda herkes kendi masasında oturur. Ara sıra bir grup kahveye ya da kısa bir toplantıya gider (dostlar ve çiftler birlikte hareket eder, köpekler John Wick'i takip eder); Rick ile Morty de bazen Rick'in garajındaki yeşil portaldan girip çıkar. Paneldeki **Sakin / Normal / Kalabalık** düğmesi sıklığı ayarlar.
 - İki eklentiden bir ofis klasöründe **aynı anda yalnızca biri** çalışır; diğeri sen durdurana kadar bekler.
 
 ## Depoda ne var

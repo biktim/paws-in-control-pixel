@@ -19,6 +19,7 @@ export function dirFromRot(rot) {
 
 export function isBusy(state, now) {
   if (state.alarms?.length) return true;
+  if (state.portal?.until > now) return true; // portal animasyonu
   for (const a of Object.values(state.agents ?? {})) {
     if (a.path?.length || a.bubbleUntil > now) return true;
   }
@@ -78,7 +79,7 @@ export function createRenderer(canvas, deps) {
     if (L.key !== animalsKey) { animals = createAnimals(L); animalsKey = L.key; sprites.clear(); }
     if ((state.alarms?.length ?? 0) > alarmCount) scatterAnimals(animals, L);
     alarmCount = state.alarms?.length ?? 0;
-    stepAnimals(animals, dtMs, L);
+    stepAnimals(animals, dtMs, L, Math.random, deps.positions?.manager ?? null);
 
     const ss = spriteScale(view.scale);
     const at = (x, z) => [view.ox + x * view.scale, view.oy + z * view.scale];
@@ -86,7 +87,7 @@ export function createRenderer(canvas, deps) {
     for (const a of animals) items.push({ z: a.z, animal: a });
     for (const [id, ag] of Object.entries(state.agents)) {
       const pos = deps.positions[id];
-      if (pos) items.push({ z: pos.z, id, ag, pos });
+      if (pos && !ag.hidden) items.push({ z: pos.z, id, ag, pos });
     }
     items.sort((a, b) => a.z - b.z);
 
@@ -118,6 +119,21 @@ export function createRenderer(canvas, deps) {
       if (state.selected === id) rings.push({ x0, y0, dw, dh, color: p.text });
       if (view.scale >= 4) labels.push({ text: ag.name ?? id, cx, y: y0 + dh + labelPx });
       if (ag.bubble && ag.bubbleUntil > now) bubbles.push({ text: ag.bubble, cx, y: y0 });
+    }
+
+    // Rick'in yeşil portalı açıkken dönen ışık halkaları
+    if (state.portal?.until > now && L.portal) {
+      const pulse = Math.floor(now / 140) % 4;
+      for (const [x, z] of L.portal.ring) {
+        const [px, py] = at(x, z);
+        for (let k = 0; k < 3; k++) {
+          const grow = ((k + pulse) % 4) * Math.max(1, Math.floor(view.scale / 6));
+          ctx.fillStyle = k % 2 ? '#b9ffd0' : '#39ff7a';
+          ctx.globalAlpha = 0.85 - k * 0.2;
+          ctx.fillRect(Math.round(px - grow), Math.round(py - grow), Math.round(view.scale + 2 * grow), Math.round(view.scale + 2 * grow));
+        }
+      }
+      ctx.globalAlpha = 1;
     }
 
     for (const r of rings) {

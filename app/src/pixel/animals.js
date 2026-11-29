@@ -39,7 +39,23 @@ export function createAnimals(L, rand = Math.random) {
   return [...CATS.map((c) => mk(c, 'cat')), ...DOGS.map((d) => mk(d, 'dog'))];
 }
 
-function chooseTarget(a, L, rand) {
+// Köpekler lideri (John Wick) 1-3 hücre çevresinde takip eder.
+function followTarget(a, L, leader, rand) {
+  const lx = Math.round(leader.x), lz = Math.round(leader.z);
+  const cells = [];
+  for (let dz = -3; dz <= 3; dz++) for (let dx = -3; dx <= 3; dx++) {
+    const d = Math.max(Math.abs(dx), Math.abs(dz));
+    if (d >= 1 && d <= 3 && L.isFree(lx + dx, lz + dz)) cells.push([lx + dx, lz + dz]);
+  }
+  for (let tries = 0; tries < 6 && cells.length; tries++) {
+    const path = findPath(L, cellOf(a), pick(cells, rand));
+    if (path.length) { a.path = path; return true; }
+  }
+  return false;
+}
+
+function chooseTarget(a, L, rand, leader) {
+  if (a.kind === 'dog' && leader && followTarget(a, L, leader, rand)) return;
   for (let tries = 0; tries < 8; tries++) {
     let target;
     if (a.kind === 'cat') {
@@ -53,13 +69,14 @@ function chooseTarget(a, L, rand) {
   }
 }
 
-export function stepAnimals(animals, dtMs, L, rand = Math.random) {
+export function stepAnimals(animals, dtMs, L, rand = Math.random, leader = null) {
   const dt = Math.min(Math.max(dtMs, 0), MAX_DT);
   for (const a of animals) {
     a.scared = Math.max(0, a.scared - dt);
     if (!a.path.length) {
       a.pause -= dt;
-      if (a.pause <= 0) { chooseTarget(a, L, rand); a.pause = 800 + rand() * 2500; }
+      const far = a.kind === 'dog' && leader && Math.hypot(a.x - leader.x, a.z - leader.z) > 4;
+      if (a.pause <= 0 || far) { chooseTarget(a, L, rand, leader); a.pause = a.kind === 'dog' && leader ? 600 + rand() * 1500 : 800 + rand() * 2500; }
       continue;
     }
     let left = ((a.scared > 0 ? SCARED_SPEED : SPEED) * dt) / 1000;

@@ -69,3 +69,27 @@ test('without a joker room the cats still get a home (default layout)', () => {
   assert.equal(an.length, 5);
   for (const a of an) assert.ok(D.isFree(...cell(a)), a.name);
 });
+
+test('dogs follow their leader (John Wick) when one is given, cats ignore him', () => {
+  const an = A.createAnimals(L, mulberry32(7));
+  const leader = { x: L.desks.manager.seat[0], z: L.desks.manager.seat[1] };
+  const rand = mulberry32(8);
+  const dist = (a) => Math.hypot(a.x - leader.x, a.z - leader.z);
+  for (let t = 0; t < 900; t++) A.stepAnimals(an, 100, L, rand, leader); // 90 s
+  for (const d of an.filter((a) => a.kind === 'dog')) assert.ok(dist(d) <= 5, `${d.name} is ${dist(d).toFixed(1)} cells away`);
+  // the leader walks to the meeting room: the dogs come along
+  const seat = L.meeting.seats[0];
+  leader.x = seat[0]; leader.z = seat[1];
+  for (let t = 0; t < 1200; t++) A.stepAnimals(an, 100, L, rand, leader);
+  for (const d of an.filter((a) => a.kind === 'dog')) assert.ok(dist(d) <= 5, `${d.name} follows to the meeting: ${dist(d).toFixed(1)}`);
+  assert.ok(an.filter((a) => a.kind === 'cat').every((c) => inside(c.home, cell(c))), 'cats stay home');
+});
+
+test('without a leader dogs still roam like before', () => {
+  const an = A.createAnimals(L, mulberry32(3));
+  const start = an.filter((a) => a.kind === 'dog').map((d) => [d.x, d.z]);
+  const rand = mulberry32(4);
+  for (let t = 0; t < 300; t++) A.stepAnimals(an, 100, L, rand);
+  const moved = an.filter((a) => a.kind === 'dog').some((d, i) => Math.hypot(d.x - start[i][0], d.z - start[i][1]) > 3);
+  assert.ok(moved);
+});

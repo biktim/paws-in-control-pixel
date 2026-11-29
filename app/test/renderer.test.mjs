@@ -1,6 +1,7 @@
 import './setup.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
 
 const { useOffice, positions } = await import('../src/store.js');
 const R = await import('../src/pixel/Renderer.js');
@@ -91,5 +92,35 @@ test('renderer rebuilds the static layer when the layout object changes but its 
   const staticCalls = made.find((f) => f.calls.some((c) => c[0] === 'fillRect'));
   assert.ok(total() - before > 200, 'static layer was repainted for the new layout object');
   assert.ok(staticCalls);
+  rr.destroy();
+});
+
+test('hidden agents (through the portal) are not drawn or clickable; open portal adds a swirl and keeps the loop busy', () => {
+  globalThis.ImageData = class { constructor(d, w, h) { this.data = d; this.width = w; this.height = h; } };
+  globalThis.document = { createElement: () => fakeCanvas().cv };
+  const { cv, calls } = fakeCanvas();
+  const st = useOffice.getState();
+  st.setTeam(JSON.parse(fs.readFileSync(new URL('./fixtures/team.json', import.meta.url), 'utf8')).team, { replace: true });
+  const rr = R.createRenderer(cv, { getState: () => useOffice.getState(), positions, getTheme: () => 'light', getLang: () => 'en' });
+  rr.resize(1280, 900, 1);
+  rr.draw(100);
+  const L = useOffice.getState().layout;
+  const p = positions.manager;
+  const v = overviewView(L, 1280, 900);
+  const [sx, sy] = cellToScreen(v, p.x + 0.5, p.z + 0.5);
+  assert.deepEqual(rr.hit(sx, sy), { agentId: 'manager' });
+  st.patch('manager', { hidden: true });
+  rr.draw(100);
+  assert.equal(rr.hit(sx, sy).agentId, undefined, 'hidden manager cannot be clicked');
+  st.patch('manager', { hidden: false });
+
+  const before = (rr.draw(100), calls.length), a1 = calls.length;
+  calls.length = 0; rr.draw(100); const plain = calls.length;
+  st.setPortal({ until: Date.now() + 60000 });
+  calls.length = 0; rr.draw(100); const withPortal = calls.length;
+  assert.ok(withPortal > plain, `portal swirl draws extra shapes (${withPortal} vs ${plain})`);
+  assert.equal(R.isBusy(useOffice.getState(), Date.now()), true, 'open portal keeps the loop at the busy rate');
+  st.setPortal(null);
+  assert.ok(before >= 0 && a1 >= 0);
   rr.destroy();
 });

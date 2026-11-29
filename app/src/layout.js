@@ -211,7 +211,8 @@ export function buildLayout(team, office = {}) {
     for (let x = xl; x <= xr; x++) { if (!gap(x, zt)) wall(x, zt, opts); if (!gap(x, zb)) wall(x, zb, opts); }
     for (let z = zt + 1; z < zb; z++) { if (!gap(xl, z)) wall(xl, z, opts); if (!gap(xr, z)) wall(xr, z, opts); }
   };
-  const ctxBase = { add, plant, deskAt, desks, lounge, meeting, crisis, decor, catBeds, dogBeds };
+  let portal = null; // Rick'in garajındaki yeşil portal: { roomId, ring, mouth }
+  const ctxBase = { add, plant, deskAt, desks, lounge, meeting, crisis, decor, catBeds, dogBeds, setPortal: (p) => { portal = p; } };
 
   // ---------- tek hücreli odalar ----------
   for (let rr = 0; rr < ROWS; rr++) for (let cc = 0; cc < COLS; cc++) {
@@ -405,7 +406,7 @@ export function buildLayout(team, office = {}) {
   const spawn = [[entranceX[0], H - 3], [entranceX[1], H - 3]];
 
   return {
-    W, H, gridW: GW, cols: COLS, rows: ROWS, toWorld, isFree, walls, wallSegments, rooms, desks, decor, plants, windows, lounge, meeting, crisis, garden, hall,
+    W, H, gridW: GW, cols: COLS, rows: ROWS, toWorld, isFree, walls, wallSegments, rooms, desks, decor, plants, windows, lounge, meeting, crisis, garden, hall, portal,
     inside, center: [CX, CZ], roomOf, roomAt, entrance, spawn, bossStart: [entranceX[0] + 0.5, H - 3], bossRot: Math.PI, grid,
     key: `${rooms.map((r) => r.id).join('|')}#${Object.keys(desks).join('|')}`,
   };
@@ -414,7 +415,7 @@ export function buildLayout(team, office = {}) {
 // ---------- Her odanın kendine has eşyası ----------
 // Hücre içi göreli koordinatlar: dx 0..9 (batı→doğu), dz 0..9 (arka duvar→ön). Kapı çoğunlukla güneyde, dx 4–5.
 function furnish(g, ctx) {
-  const { x0, z0, zt, add, plant, deskAt, crisis, decor, catBeds, dogBeds } = ctx;
+  const { x0, z0, zt, add, plant, deskAt, crisis, decor, catBeds, dogBeds, setPortal } = ctx;
   const P = (dx, dz) => [x0 + dx, z0 + dz];
   const wallItem = (type, dx, extra = {}) => decor.push({ type, cells: [], at: [x0 + dx, zt], room: g.id, ...extra });
   const work = (dx, dz, extra = {}) => deskAt(g.id, P(dx, dz), null, { room: g.id, ...extra });
@@ -687,6 +688,9 @@ function furnish(g, ctx) {
       add('chemTable', [P(0, 5), P(0, 6)], { rot: Math.PI / 2 });
       add('oilDrum', [P(9, 8)]);
       add('standBoard', [P(9, 6)], { chart: true });
+      // yeşil portal: doğu duvarında bir halka; ağzı (mouth) bir hücre önünde
+      add('greenPortal', [P(8, 3), P(8, 4)]);
+      setPortal({ roomId: g.id, ring: [P(8, 3), P(8, 4)], mouth: P(7, 3) });
       break;
     case 'portal':
       // Morty — Portal: mandalanın doğu ucunda, maceraya açılan kapı. Günlük rapor panosu.
