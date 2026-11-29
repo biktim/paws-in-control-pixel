@@ -1,0 +1,75 @@
+import './setup.mjs';
+import test from 'node:test';
+import assert from 'node:assert/strict';
+
+const { useOffice, positions } = await import('../src/store.js');
+const R = await import('../src/pixel/Renderer.js');
+const { overviewView, cellToScreen } = await import('../src/pixel/camera.js');
+
+test('dirFromRot: forward is (sin rot, cos rot); PI heads north', () => {
+  assert.equal(R.dirFromRot(Math.PI), 'n');
+  assert.equal(R.dirFromRot(0), 's');
+  assert.equal(R.dirFromRot(Math.PI / 2), 'e');
+  assert.equal(R.dirFromRot(-Math.PI / 2), 'w');
+  assert.equal(R.dirFromRot(NaN), 's');
+});
+
+test('isBusy: alarms, walking agents and live bubbles', () => {
+  const idle = { alarms: [], agents: { a: { path: [], bubbleUntil: 0 }, b: { path: [], bubbleUntil: 0 } } };
+  assert.equal(R.isBusy(idle, 1000), false);
+  assert.equal(R.isBusy({ ...idle, alarms: [{ id: 1 }] }, 1000), true);
+  assert.equal(R.isBusy({ ...idle, agents: { a: { path: [[1, 1]], bubbleUntil: 0 } } }, 1000), true);
+  assert.equal(R.isBusy({ ...idle, agents: { a: { path: [], bubbleUntil: 2000 } } }, 1000), true);
+  assert.equal(R.isBusy({ ...idle, agents: { a: { path: [], bubbleUntil: 500 } } }, 1000), false);
+});
+
+// ---- smoke test with a recording fake 2D context ------------------------
+function fakeCanvas() {
+  const calls = [];
+  const ctx = new Proxy({}, {
+    get: (t, k) => (k in t ? t[k] : k === 'measureText' ? (s) => ({ width: String(s).length * 4 }) : (...a) => { calls.push([k, ...a]); }),
+    set: (t, k, v) => { t[k] = v; return true; },
+  });
+  const cv = { width: 0, height: 0, getContext: () => ctx, style: {} };
+  return { cv, ctx, calls };
+}
+
+test('renderer draws a frame, resizes, zooms and answers hit tests (fake canvas)', () => {
+  globalThis.ImageData = class { constructor(d, w, h) { this.data = d; this.width = w; this.height = h; } };
+  globalThis.document = { createElement: () => fakeCanvas().cv };
+  const { cv, ctx, calls } = fakeCanvas();
+  const rr = R.createRenderer(cv, { getState: () => useOffice.getState(), positions, getTheme: () => 'light', getLang: () => 'en' });
+  rr.resize(1280, 900, 1);
+  assert.equal(cv.width, 1280);
+  assert.equal(cv.height, 900);
+  useOffice.getState().say('manager', 'Hello from the manager desk!', 5000);
+  rr.draw(100);
+  assert.ok(calls.some((c) => c[0] === 'drawImage'), 'static layer blitted');
+  assert.equal(ctx.imageSmoothingEnabled, false);
+  rr.zoomTo(useOffice.getState().layout.rooms.find((r) => r.id === 'manager').id);
+  rr.draw(100);
+  rr.zoomTo(null);
+  rr.resize(1280, 900, 2);
+  assert.equal(cv.width, 2560);
+  rr.draw(100);
+  // a click on the manager's sprite hits the manager (css px → device px via dpr)
+  const L = useOffice.getState().layout;
+  const p = positions.manager;
+  const v = overviewView(L, 2560, 1800);
+  const [sx, sy] = cellToScreen(v, p.x + 0.5, p.z + 0.5);
+  assert.deepEqual(rr.hit(sx / 2, sy / 2), { agentId: 'manager' });
+  assert.deepEqual(rr.hit(-10, -10), {});
+  rr.destroy();
+});
+
+test('renderer survives an empty or tiny canvas', () => {
+  globalThis.document = { createElement: () => fakeCanvas().cv };
+  const { cv } = fakeCanvas();
+  const rr = R.createRenderer(cv, { getState: () => useOffice.getState(), positions, getTheme: () => 'dark', getLang: () => 'zh' });
+  rr.draw(16);
+  rr.resize(0, 0, 1);
+  rr.draw(16);
+  rr.resize(50, 50, 1);
+  rr.draw(16);
+  rr.destroy();
+});
