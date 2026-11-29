@@ -3,7 +3,6 @@ import { personName } from './crew.js';
 import { tr, LOCALE } from './i18n.js';
 import { buildLayout, kindOf, KIND_COLOR, prettyName } from './layout.js';
 import { findPath } from './pathfinding.js';
-import { computeSky } from './sun.js';
 import { alarmSound } from './sound.js';
 import { rank, maxSev, bump, normalize, serviceSeverity, mergeSettings, loadLocalSettings, saveLocalSettings, atLeast, LEVELS } from './severity.js';
 
@@ -72,9 +71,6 @@ export const useOffice = create((set, get) => ({
   project: '',
   muted: false,
   themeMode: 'auto',
-  timeOffsetH: 0,
-  sky: computeSky(30, 20),
-  sunInfo: null,
   replayInfo: null,
   office: { location: null, cats: null, title: null },
   setOffice: (office) => {
@@ -135,8 +131,7 @@ export const useOffice = create((set, get) => ({
     set({ mode, agents: agentsFor(get().team, L, mode === 'live'), feed: [], services: {}, issues: {}, selected: null });
   },
   setConn: (conn) => set({ conn }),
-  setThemeMode: (themeMode) => set({ themeMode, timeOffsetH: 0 }),
-  setTimeOffset: (timeOffsetH) => set({ timeOffsetH }),
+  setThemeMode: (themeMode) => set({ themeMode }),
   toggleMute: () => set({ muted: !get().muted }),
   select: (id) => set({ selected: get().selected === id ? null : id }),
   setBoss: (boss) => set({ boss, screenOpen: false, nearScreen: null, selected: null }),
@@ -420,4 +415,4 @@ export const useOffice = create((set, get) => ({
 }));
 
 // asta pasayish taymeri
-setInterval(() => useOffice.getState().decayTick(), 5000);
+setInterval(() => useOffice.getState().decayTick(), 5000)?.unref?.(); // unref: lets Node test runs exit (no-op in browsers)
