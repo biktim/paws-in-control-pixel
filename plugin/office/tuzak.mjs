@@ -3,7 +3,7 @@
 // Tuzaklar: ofiste gerçekmiş gibi görünen ama içi tamamen sahte üç dosya (şifre, banka, sunucu erişimi). Her birinin
 // her satırında o tuzağa özel bir iz (AO-TUZAK-…) vardır. Bir karakter bu dosyaya dokunmaya kalkarsa kapı durdurur;
 // bir arama ya da komut içeriğini okursa iz yakalanır. İkisinde de tuzağı kuran kedi "yakaladım" der, turuncu alarm çalar.
-// İz dışarı (internete) çıkmaya kalkarsa kırmızı alarm çalar. Tuzakların yeri ~/.agent-office/tuzaklar.json içindedir
+// İz dışarı (internete) çıkmaya kalkarsa kırmızı alarm çalar. Tuzakların yeri ~/.paws-in-control-pixel/tuzaklar.json içindedir
 // (karakterler bu klasörü okuyamaz).
 //
 // Sızıntı kalkanı: internete çıkan her arama, adres ve ağ komutu gitmeden önce taranır.
@@ -12,7 +12,7 @@ import os from 'node:os';
 import path from 'node:path';
 import crypto from 'node:crypto';
 
-const HOME = process.env.AGENT_OFFICE_HOME || path.join(os.homedir(), '.agent-office');
+const HOME = process.env.PAWS_PIXEL_HOME || path.join(os.homedir(), '.paws-in-control-pixel');
 export const TRAP_FILE = path.join(HOME, 'tuzaklar.json');
 export const TOKEN_RE = /AO-TUZAK-[0-9a-f]{12}/;
 const TOKEN_RE_G = /AO-TUZAK-[0-9a-f]{12}/g;

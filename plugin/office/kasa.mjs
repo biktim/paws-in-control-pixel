@@ -19,7 +19,7 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import { loadConfig, archiveDir } from './common.mjs';
 
-const HOME = process.env.AGENT_OFFICE_HOME || path.join(os.homedir(), '.agent-office');
+const HOME = process.env.PAWS_PIXEL_HOME || path.join(os.homedir(), '.paws-in-control-pixel');
 export const KASA_FILE = path.join(HOME, 'kasa', 'kasa.json');
 const KDF = { N: 1 << 15, r: 8, p: 1, maxmem: 128 * 1024 * 1024 };
 const b64 = (b) => Buffer.from(b).toString('base64');

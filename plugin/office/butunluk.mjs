@@ -3,7 +3,7 @@
 //    hooks.json, commands/*.md) SHA-256 parmak izi her dakika karşılaştırılır. Onaysız bir değişiklik alarm çaldırır:
 //    belgeler için sarı, ofisin kodu için turuncu. Kapının iki kez onayıyla yapılan değişiklik "beklenen" sayılır.
 //  - Lucius'un günlük denetim kaydının zinciri doğrulanır; zincir koparsa ya da kayıt kısalırsa turuncu alarm çalar.
-// Taban (parmak izleri) ~/.agent-office/run/butunluk.json içinde durur; karakterler bu klasörü okuyamaz.
+// Taban (parmak izleri) ~/.paws-in-control-pixel/run/butunluk.json içinde durur; karakterler bu klasörü okuyamaz.
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';

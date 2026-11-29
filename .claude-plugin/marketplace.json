@@ -1,14 +1,14 @@
 {
-  "name": "paws-in-control",
-  "description": "Paws in Control: a local 3D agent office for Claude Code, adapted from GENERAL009/Agent-Office · Claude Code için yerel 3D ajan ofisi",
+  "name": "paws-in-control-pixel",
+  "description": "Paws in Control Pixel: a local 2D pixel-art agent office for Claude Code, a lighter sibling of Paws in Control · Claude Code için yerel 2D pixel ajan ofisi",
   "owner": {
     "name": "Bıktım"
   },
   "plugins": [
     {
-      "name": "paws-in-control",
+      "name": "paws-in-control-pixel",
       "source": "./plugin",
-      "description": "A mandala-shaped 3D office that runs only on your computer: 29 characters, a Mediterranean garden, double approval, 8 security layers, a hidden room, an archive, cats and dogs, .glb export and a Blender script. Agents speak Turkish; docs in English and Turkish."
+      "description": "A mandala-shaped 2D pixel-art office that runs only on your computer, light on CPU and GPU. Agents speak Turkish; docs in English and Turkish."
     }
   ]
 }

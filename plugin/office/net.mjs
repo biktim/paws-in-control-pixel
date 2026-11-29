@@ -1,16 +1,16 @@
 // Sunucuyu bulma ve ona bağlanma.
 // Sunucu her açılışta rastgele bir erişim anahtarı üretir ve bunu yalnızca senin kullanıcı
-// hesabının okuyabildiği bir dosyaya yazar (~/.agent-office/run/server.json, izin 0600).
+// hesabının okuyabildiği bir dosyaya yazar (~/.paws-in-control-pixel/run/server.json, izin 0600).
 // Hook'lar ve komutlar anahtarı oradan okur; anahtarı bilmeyen hiçbir şey ofise bağlanamaz.
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import crypto from 'node:crypto';
 
-export const DEFAULT_PORT = Number(process.env.AGENT_OFFICE_PORT || 4777);
+export const DEFAULT_PORT = Number(process.env.PAWS_PIXEL_PORT || 4797);
 export const PORTS = [DEFAULT_PORT, ...Array.from({ length: 13 }, (_, i) => DEFAULT_PORT + 1 + i)];
 export const HOSTS = ['127.0.0.1', 'localhost', '[::1]'];
-export const HOME_DIR = process.env.AGENT_OFFICE_HOME || path.join(os.homedir(), '.agent-office');
+export const HOME_DIR = process.env.PAWS_PIXEL_HOME || path.join(os.homedir(), '.paws-in-control-pixel');
 export const RUN_DIR = path.join(HOME_DIR, 'run');
 export const STATE_FILE = path.join(RUN_DIR, 'server.json');
 export const LOG_FILE = path.join(RUN_DIR, 'server.log');

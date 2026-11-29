@@ -98,7 +98,7 @@ export function createAlarms({ config, project, broadcast, hooksFile }) {
       const f = path.join(project, '.claude', 'settings.json');
       let s; try { s = JSON.parse(fs.readFileSync(f, 'utf8')); } catch { return 'ofisin .claude/settings.json dosyası yok ya da bozuk'; }
       const deny = (s.permissions?.deny || []).join(' ');
-      if (!/\.agent-office\/run/.test(deny) || !/\.env/.test(deny)) return 'gizli dosya kuralları (deny listesi) eksik';
+      if (!/\.paws-in-control-pixel\/run/.test(deny) || !/\.env/.test(deny)) return 'gizli dosya kuralları (deny listesi) eksik';
       if (/tuzaklar\.json/.test(JSON.stringify(s.permissions?.allow || []))) return 'tuzak listesi okumaya açılmış';
       return null;
     }],

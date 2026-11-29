@@ -1,0 +1,48 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+
+const HERE = path.dirname(fileURLToPath(import.meta.url));
+const ROOT = path.resolve(HERE, '..', '..');
+const readJson = (p) => JSON.parse(fs.readFileSync(path.join(ROOT, p), 'utf8'));
+
+test('plugin.json name is paws-in-control-pixel and version 1.0.0', () => {
+  const p = readJson('plugin/.claude-plugin/plugin.json');
+  assert.equal(p.name, 'paws-in-control-pixel');
+  assert.equal(p.version, '1.0.0');
+});
+
+test('marketplace names plugin paws-in-control-pixel with source ./plugin', () => {
+  const m = readJson('.claude-plugin/marketplace.json');
+  assert.equal(m.name, 'paws-in-control-pixel');
+  assert.equal(m.plugins[0].name, 'paws-in-control-pixel');
+  assert.equal(m.plugins[0].source, './plugin');
+});
+
+test('net.mjs defaults: own port and own home folder', async () => {
+  delete process.env.PAWS_PIXEL_PORT;
+  delete process.env.PAWS_PIXEL_HOME;
+  const net = await import(pathToFileURL(path.join(HERE, 'net.mjs')).href);
+  assert.equal(net.DEFAULT_PORT, 4797);
+  assert.equal(net.PORTS.length, 14);
+  assert.ok(net.HOME_DIR.endsWith('.paws-in-control-pixel'), net.HOME_DIR);
+});
+
+test('no shared names left in the backend', () => {
+  const files = fs.readdirSync(HERE).filter((f) => f.endsWith('.mjs') && !f.endsWith('.test.mjs'));
+  assert.ok(files.length > 10);
+  for (const f of files) {
+    const src = fs.readFileSync(path.join(HERE, f), 'utf8');
+    assert.ok(!/AGENT_OFFICE_(HOME|PORT)/.test(src), `${f} still reads AGENT_OFFICE_HOME/PORT`);
+    assert.ok(!/['"]\.agent-office['"]/.test(src), `${f} still uses the ~/.agent-office folder`);
+  }
+});
+
+test('kasa file lives under the pixel home', async () => {
+  delete process.env.PAWS_PIXEL_HOME;
+  const net = await import(pathToFileURL(path.join(HERE, 'net.mjs')).href);
+  const kasa = await import(pathToFileURL(path.join(HERE, 'kasa.mjs')).href);
+  assert.ok(kasa.KASA_FILE.startsWith(net.HOME_DIR), kasa.KASA_FILE);
+});

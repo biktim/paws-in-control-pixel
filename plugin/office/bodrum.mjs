@@ -17,7 +17,7 @@ import { post } from './common.mjs';
 import { transcriptToMarkdown } from './arsiv-ortak.mjs';
 import { vaultConfigured, vaultDir, writeSealed } from './kasa.mjs';
 
-const HOME = process.env.AGENT_OFFICE_HOME || path.join(os.homedir(), '.agent-office');
+const HOME = process.env.PAWS_PIXEL_HOME || path.join(os.homedir(), '.paws-in-control-pixel');
 const ROOM = path.join(HOME, 'bodrum');
 const CLAUDE_DIR = process.env.CLAUDE_CONFIG_DIR || path.join(os.homedir(), '.claude');
 

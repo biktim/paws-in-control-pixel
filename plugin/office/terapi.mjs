@@ -10,7 +10,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { spawn } from 'node:child_process';
 
-const HOME = process.env.AGENT_OFFICE_HOME || path.join(os.homedir(), '.agent-office');
+const HOME = process.env.PAWS_PIXEL_HOME || path.join(os.homedir(), '.paws-in-control-pixel');
 const ptr = (() => { try { return JSON.parse(fs.readFileSync(path.join(HOME, 'office.json'), 'utf8')); } catch { return null; } })();
 const args = process.argv.slice(2);
 const divan = args.includes('--divan');

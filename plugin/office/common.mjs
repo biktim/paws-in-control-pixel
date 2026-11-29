@@ -35,10 +35,10 @@ export function makeClassifier(config) {
   };
 }
 
-// Ayarlar: önce ~/.agent-office/config.json (her yerde geçerli), sonra <proje>/.agent-office.json.
+// Ayarlar: önce ~/.paws-in-control-pixel/config.json (her yerde geçerli), sonra <proje>/.agent-office.json.
 // Docker izleme varsayılan olarak KAPALI ("docker": true ile açılır).
 const DEFAULTS = { containers: {}, ignoreContainers: [], logs: [], allContainers: false, docker: false };
-export const GLOBAL_CONFIG = path.join(process.env.AGENT_OFFICE_HOME || path.join(os.homedir(), '.agent-office'), 'config.json');
+export const GLOBAL_CONFIG = path.join(process.env.PAWS_PIXEL_HOME || path.join(os.homedir(), '.paws-in-control-pixel'), 'config.json');
 const readJSON = (f) => { try { return JSON.parse(fs.readFileSync(f, 'utf8')); } catch { return null; } };
 export function loadConfig(projectDir) {
   const file = path.join(projectDir, '.agent-office.json');
@@ -54,9 +54,9 @@ export function loadConfig(projectDir) {
 
 // Arşiv klasörü:
 //  - ofis klasöründe: .agent-office.json → archive.dir (göreli yol ofis klasörüne göre; varsayılan ./Arsiv)
-//  - başka projelerde: ofis sunucusunun en son kaydettiği arşiv yeri (~/.agent-office/office.json)
+//  - başka projelerde: ofis sunucusunun en son kaydettiği arşiv yeri (~/.paws-in-control-pixel/office.json)
 //  - hiçbiri yoksa: ~/AgentOfis/Arsiv
-export const OFFICE_POINTER = path.join(process.env.AGENT_OFFICE_HOME || path.join(os.homedir(), '.agent-office'), 'office.json');
+export const OFFICE_POINTER = path.join(process.env.PAWS_PIXEL_HOME || path.join(os.homedir(), '.paws-in-control-pixel'), 'office.json');
 const expand = (p) => p.replace(/^~(?=$|[\\/])/, os.homedir());
 export function archiveDir(config) {
   if (process.env.AGENT_OFFICE_ARCHIVE) return path.resolve(expand(process.env.AGENT_OFFICE_ARCHIVE));
