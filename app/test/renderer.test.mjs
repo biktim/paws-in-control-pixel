@@ -73,3 +73,23 @@ test('renderer survives an empty or tiny canvas', () => {
   rr.draw(16);
   rr.destroy();
 });
+
+test('renderer rebuilds the static layer when the layout object changes but its key does not', () => {
+  const made = [];
+  globalThis.ImageData = class { constructor(d, w, h) { this.data = d; this.width = w; this.height = h; } };
+  globalThis.document = { createElement: () => { const f = fakeCanvas(); made.push(f); return f.cv; } };
+  const { cv } = fakeCanvas();
+  let state = useOffice.getState();
+  const rr = R.createRenderer(cv, { getState: () => state, positions, getTheme: () => 'light', getLang: () => 'en' });
+  rr.resize(1280, 900, 1);
+  rr.draw(100);
+  const total = () => made.reduce((n, f) => n + f.calls.length, 0);
+  rr.draw(100);
+  const before = total();
+  state = { ...state, layout: { ...state.layout, rooms: state.layout.rooms.map((r) => ({ ...r, floor: 'stone' })) } };
+  rr.draw(100);
+  const staticCalls = made.find((f) => f.calls.some((c) => c[0] === 'fillRect'));
+  assert.ok(total() - before > 200, 'static layer was repainted for the new layout object');
+  assert.ok(staticCalls);
+  rr.destroy();
+});

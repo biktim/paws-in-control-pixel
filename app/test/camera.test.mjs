@@ -62,3 +62,13 @@ test('roomIdAt matches layout.roomAt at room centers and is null in the corridor
   assert.equal(C.roomIdAt(L, v, cx, cy), null);
   assert.equal(C.roomIdAt(L, v, -50, -50), null);
 });
+
+test('roomView finds the archive room by kind (Archive button)', async () => {
+  const { buildLayout } = await import('../src/layout.js');
+  const { normTeam, DEFAULT_TEAM } = await import('../src/store.js');
+  const L = buildLayout(normTeam([...DEFAULT_TEAM, { id: 'arsivci' }]), {});
+  const arch = L.rooms.find((r) => r.kind === 'archive');
+  assert.ok(arch);
+  assert.deepEqual(C.roomView(L, 'archive', 1280, 900), C.roomView(L, arch.id, 1280, 900));
+  assert.notDeepEqual(C.roomView(L, 'archive', 1280, 900), C.overviewView(L, 1280, 900));
+});

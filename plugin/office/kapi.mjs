@@ -51,7 +51,7 @@ const SECRET_PATH = [
   /(^|[\\/])\.aws[\\/](credentials|config)$/i,
   /(^|[\\/])\.(netrc|git-credentials|npmrc|pypirc)$/i,
   /(^|[\\/])\.gnupg([\\/]|$)/i,
-  /(^|[\\/])\.paws-in-control-pixel[\\/](run|kasa|bodrum)([\\/]|$)/i, /(^|[\\/])\.paws-in-control-pixel[\\/]tuzaklar\.json$/i,
+  /(^|[\\/])\.(?:paws-in-control-pixel|agent-office)[\\/](run|kasa|bodrum)([\\/]|$)/i, /(^|[\\/])\.(?:paws-in-control-pixel|agent-office)[\\/]tuzaklar\.json$/i,
   /(^|[\\/])\.gorusmeler([\\/]|$)/i,
   /(^|[\\/])\.kasa([\\/]|$)/i, /\.kasa$/i,
   /(^|[\\/])\.claude[\\/]\.credentials\.json$/i,
@@ -63,7 +63,7 @@ const SECRET_PATH = [
 const SECRET_IN_CMD = [
   /(^|[\s"'=/\\])\.env(\.(?!example\b|sample\b|template\b)[\w.-]+)?(\s|$|["'])/i,
   /\.ssh[\\/]/i, /\bid_(rsa|dsa|ecdsa|ed25519)\b/i, /\.(pem|kdbx|p12|pfx)\b/i, /\.aws[\\/]credentials/i,
-  /\.paws-in-control-pixel[\\/](run|kasa|bodrum)/i, /tuzaklar\.json/i, /\.gorusmeler/i, /(^|[\s"'/\\])\.kasa([\s"'/\\]|$)/i, /\.kasa\b/i, /wallet\.dat/i, /\bLogin Data\b/i, /\.git-credentials/i, /\.netrc\b/i,
+  /\.(?:paws-in-control-pixel|agent-office)[\\/](run|kasa|bodrum)/i, /tuzaklar\.json/i, /\.gorusmeler/i, /(^|[\s"'/\\])\.kasa([\s"'/\\]|$)/i, /\.kasa\b/i, /wallet\.dat/i, /\bLogin Data\b/i, /\.git-credentials/i, /\.netrc\b/i,
   /\bsecurity\s+find-(generic|internet)-password\b/i, /\bcmdkey\s+\/list\b/i, /Get-StoredCredential/i,
 ];
 const NETWORK_CMD = [
@@ -99,7 +99,7 @@ const DESTRUCTIVE = [
 const TAMPER_PATH = [
   [/(^|[\\/])\.claude[\\/]settings(\.local)?\.json$/i, 'Tarçın'],
   [/(^|[\\/])hooks[\\/]hooks\.json$/i, 'Duman'], [/(^|[\\/])office[\\/](kapi|hook|common|alarm)\.mjs$/i, 'Duman'],
-  [/(^|[\\/])\.paws-in-control-pixel[\\/]config\.json$/i, 'Duman'], [/(^|[\\/])\.mcp\.json$/i, 'Duman'],
+  [/(^|[\\/])\.(?:paws-in-control-pixel|agent-office)[\\/]config\.json$/i, 'Duman'], [/(^|[\\/])\.mcp\.json$/i, 'Duman'],
   [/(^|[\\/])office[\\/](server|net|kasa)\.mjs$/i, 'Pamuk'],
 ];
 const GUARD_KEYS = /"?(guard|enabled|internetAllowed|approveNetworkCommands|askForNetworkCommands|approveFileDeletes|mcpRead|mcpAllowed|mcpAllowedTools|extraBlockedPaths|everywhere|alarms|escalateMinutes)"?\s*:/;

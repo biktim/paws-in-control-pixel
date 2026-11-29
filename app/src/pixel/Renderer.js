@@ -30,7 +30,7 @@ export function createRenderer(canvas, deps) {
   const makeCanvas = deps.createCanvas ?? (() => document.createElement('canvas'));
   let W = 0, H = 0, dpr = 1;
   let zoomRoom = null;
-  let staticCv = null, staticId = '';
+  let staticCv = null, staticId = '', lastL = null;
   let animals = [], animalsKey = '', alarmCount = 0;
   const sprites = new Map();
   let spritesKey = '';
@@ -71,6 +71,7 @@ export function createRenderer(canvas, deps) {
 
     ctx.imageSmoothingEnabled = false;
     const sid = `${staticKey(L, theme, view.scale)}|${view.ox},${view.oy}|${W}x${H}`;
+    if (L !== lastL) { staticId = ''; animalsKey = null; lastL = L; }
     if (sid !== staticId) { rebuildStatic(L, theme, view); staticId = sid; }
     ctx.drawImage(staticCv, 0, 0);
 

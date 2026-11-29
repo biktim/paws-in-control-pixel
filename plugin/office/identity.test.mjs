@@ -46,3 +46,28 @@ test('kasa file lives under the pixel home', async () => {
   const kasa = await import(pathToFileURL(path.join(HERE, 'kasa.mjs')).href);
   assert.ok(kasa.KASA_FILE.startsWith(net.HOME_DIR), kasa.KASA_FILE);
 });
+
+test('template deny list protects both the pixel and the 3D home (Tarçın check passes)', () => {
+  const s = JSON.parse(fs.readFileSync(path.join(ROOT, 'ofis-sablonu/.claude/settings.json'), 'utf8'));
+  const deny = s.permissions.deny.join(' ');
+  for (const home of ['.paws-in-control-pixel', '.agent-office']) {
+    for (const sub of ['run/**', 'kasa/**', 'bodrum/**', 'tuzaklar.json']) assert.ok(deny.includes(`~/${home}/${sub}`), `${home}/${sub}`);
+  }
+  assert.ok(/\.paws-in-control-pixel\/run/.test(deny) && /\.env/.test(deny));
+});
+
+test('gate denies reading either home (pixel and 3D), side by side', async () => {
+  const { decide, DEFAULT_GUARD } = await import(pathToFileURL(path.join(HERE, 'kapi.mjs')).href);
+  for (const home of ['.paws-in-control-pixel', '.agent-office']) {
+    const r = decide({ tool_name: 'Read', tool_input: { file_path: `/home/u/${home}/run/server.json` }, agent_type: 'it' }, DEFAULT_GUARD, '/tmp/ofis');
+    assert.notEqual(r.decision, 'allow', `${home} run dir must stay closed`);
+    assert.notEqual(r.decision, 'approve', home);
+  }
+});
+
+test('no dev-run bait files are committed', () => {
+  for (const f of ['Belgeler/eski-sifreler.md', 'IT/sunucu-erisim-eski.md', 'Muhasebe/banka-yedek-bilgileri.md']) {
+    assert.ok(!fs.existsSync(path.join(ROOT, f)), `${f} must not be in the repo`);
+  }
+  assert.ok(fs.readFileSync(path.join(ROOT, '.gitignore'), 'utf8').includes('.paws-in-control-pixel/'));
+});

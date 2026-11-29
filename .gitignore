@@ -26,3 +26,9 @@ Thumbs.db
 *.stl
 .superpowers/
 node_modules/
+
+# tuzak yem dosyaları ve çalışma klasörü / bait files and runtime home (never commit)
+.paws-in-control-pixel/
+Belgeler/eski-sifreler.md
+IT/sunucu-erisim-eski.md
+Muhasebe/banka-yedek-bilgileri.md

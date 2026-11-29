@@ -20,7 +20,7 @@ export function overviewView(L, viewW, viewH) {
 const MARGIN = 2;
 export function roomView(L, roomId, viewW, viewH) {
   const overview = overviewView(L, viewW, viewH);
-  const r = L.rooms.find((q) => q.id === roomId);
+  const r = L.rooms.find((q) => q.id === roomId) || L.rooms.find((q) => q.kind === roomId);
   if (!r) return overview;
   const bw = r.x[1] - r.x[0] + 1 + MARGIN * 2, bh = r.z[1] - r.z[0] + 1 + MARGIN * 2;
   const fit = Math.floor(Math.min(num(viewW) / bw, num(viewH) / bh));
