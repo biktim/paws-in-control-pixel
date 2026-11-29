@@ -1,0 +1,28 @@
+# bağımlılıklar ve derleme artıkları
+node_modules/
+app/node_modules/
+__pycache__/
+*.pyc
+*.log
+.DS_Store
+Thumbs.db
+
+# kişisel veriler: bu depoya ASLA girmemeli / personal data: must NEVER be committed
+.env
+.env.*
+*.kasa
+.agent-office/
+**/Arsiv/denetim/
+**/Arsiv/.kasa/
+**/Arsiv/Kutuphane/.gorusmeler/
+**/.claude/settings.local.json
+**/.claude/agent-memory/
+**/.claude/agent-memory-local/
+
+# çıktı dosyaları
+*.glb
+*.blend
+*.blend1
+*.stl
+.superpowers/
+node_modules/

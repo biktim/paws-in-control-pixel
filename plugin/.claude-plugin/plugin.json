@@ -1,0 +1,23 @@
+{
+  "name": "paws-in-control",
+  "displayName": "Paws in Control (local 3D agent office)",
+  "version": "1.0.1",
+  "description": "A mandala-shaped 3D office that runs only on your computer: 29 characters, a Mediterranean garden, double approval, 8 security layers, a hidden room, an archive, cats and dogs, .glb export and a Blender script. Agents speak Turkish; docs in English and Turkish.",
+  "author": {
+    "name": "Bıktım (Paws in Control) · original project: GENERAL009"
+  },
+  "repository": "https://github.com/biktim/paws-in-control",
+  "license": "MIT",
+  "keywords": [
+    "visualization",
+    "3d",
+    "agents",
+    "guardrails",
+    "security",
+    "turkce",
+    "yerel",
+    "guvenlik",
+    "arsiv"
+  ],
+  "icon": "./.claude-plugin/icon.png"
+}

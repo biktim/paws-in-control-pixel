@@ -1,0 +1,128 @@
+# 🐾 Paws in Control
+
+**A 3D office for your Claude Code agents that runs only on your own computer.**
+
+*Dedicated to my cats Voon, Batman and Maya.* 🐾
+
+**Version 1.0.1.** This is the first public release. Fork it, change it, make it yours.
+
+🇹🇷 [Türkçe README](README.tr.md) · 📖 [10 real scenarios](EXAMPLES.md) · 🛠 [Setup guide](docs/en/SETUP.md) · 🔒 [Security](SECURITY.md)
+
+![Paws in Control preview](docs/img/preview.jpg)
+
+Seen from above, the office is a mandala with a yin-yang garden at its heart: the west half belongs to Batman, the east half to Joker. 29 characters each have a room, a job, a teammate and a weakness. There is no hierarchy; peace comes first, and the owner approves every action.
+
+It is a Claude Code plugin. Each character is a subagent; a gate hook checks every tool call before it runs; a local page draws the office in 3D and shows who is doing what, live.
+
+## Why it exists
+
+- **Local only.** The server listens on `127.0.0.1`. The page makes zero external requests. Nothing is uploaded anywhere.
+- **You approve actions.** Deleting, network commands, email changes and character files need two simple sums typed by you. A wrong answer keeps the action as a draft.
+- **Eight security layers** that are code, not promises. See them fire in [EXAMPLES.md](EXAMPLES.md).
+- **It is pleasant to watch.** Characters walk to their desks, meet in the canteen, gather when an alarm sounds. Three cats and two dogs keep an eye on everything.
+
+## The eight layers
+
+| # | Layer | What it does |
+|---|---|---|
+| 1 | 🚪 The door (Dwight) | Checks every tool call: internet for two characters only, secret files closed, destructive commands blocked |
+| 2 | ✋ Double approval | Two addition questions, typed by the owner, before anything is deleted, sent or changed |
+| 3 | 🛡 Leak shield | Outgoing searches are scanned for emails, phone numbers, IBANs, cards, ID numbers and keys |
+| 4 | 🔗 Lucius's chain | A hash-chained audit log; change or delete a line and the chain breaks |
+| 5 | 🖥 Mr. Robot's watch | Character files, rules and the office's own code are fingerprinted every minute |
+| 6 | 🐈 The cats' guardrails | Touching the gate, the secret-file rules or the office lock is a red alarm |
+| 7 | 🪤 The cats' traps | Three bait files with fake contents catch anyone looking where they shouldn't |
+| 8 | 🔒 Sealed meeting log | Who met whom is sealed with the owner's vault key |
+
+## The cast
+
+| | |
+|---|---|
+| ![Overview](docs/img/overview.jpg) | ![Cast](docs/img/cast.jpg) |
+
+Management: Atatürk (principles), John Wick (manager), Leslie Knope (projects), Pam Beesly (inbox drafts), Rupert Giles (archive).
+Security and tech: Batman, Lucius Fox, Mr. Robot, Dwight Schrute, The Watcher, Gilfoyle, Dinesh.
+Specialists: Harvey Specter (legal), Oscar Martinez (accounting), Gordon Gekko (crypto, paper only), Toby (HR), Kelly (social), Dalí (art), Ms. Frizzle (courses), Rick and Morty (R&D).
+Care and cheer: Molly Weasley (listens only), Freud, Buddha, Ted Lasso, Randy Marsh, Scott Pilgrim, Samwise, Joker, the cats Duman, Tarçın and Pamuk, the dogs Max and Duke.
+
+The full table with rooms, teammates and weaknesses is in the [guide site](docs/index.html) (TR/EN switch in the top left).
+
+## Quick start
+
+You need [Claude Code](https://claude.com/claude-code) and Node.js 18+. Nothing is installed from a store; the plugin is read straight from this folder.
+
+```bash
+git clone https://github.com/biktim/paws-in-control.git ~/AgentOfisPaket
+cp -r ~/AgentOfisPaket/ofis-sablonu ~/AgentOfis          # your office folder
+
+claude plugin marketplace add ~/AgentOfisPaket
+claude plugin install paws-in-control@paws-in-control
+
+bash ~/AgentOfis/araclar/kasa.sh kur                     # set the vault password (in your own terminal)
+
+cd ~/AgentOfis && claude
+# then type:  /paws-in-control:office
+```
+
+The office opens in your browser. Switch to **Live** in the right panel. Add `?lang=en` to the address for English labels (the interface is Turkish first).
+
+Windows steps (PowerShell), optional settings and everyday use are in the [setup guide](docs/en/SETUP.md) (Turkish original: [KURULUM.md](KURULUM.md)).
+
+## Things to try
+
+- "Have the crypto agent prepare today's market summary."
+- "Ask the secretary to look at the emails in `Sekreter/gelen`." (three draft replies each, none sent)
+- "Have IT delete the `build` folder." (answer the two sums, or get one wrong and watch it become a draft)
+- The **Alarm test** and **Cat test** buttons show the yellow, orange and red gatherings.
+
+Ten scenarios with real output: [EXAMPLES.md](EXAMPLES.md).
+
+## 3D extras
+
+| | |
+|---|---|
+| ![Garden](docs/img/garden.jpg) | ![Guide](docs/img/guide.jpg) |
+
+- A Mediterranean garden around the office: 640 trees (olive, cypress, stone pine, cherry blossom, palm), benches and lanterns.
+- Every room is furnished for its owner's job, and every character dresses for the part (inspired, never a costume).
+- **📦 Export 3D (.glb)** downloads the whole office as one file that opens in Blender, Unity or Unreal.
+- [`blender/`](blender/README.md) has a script that builds a maquette, the tree set and the cast inside Blender, with `.glb`, `.stl` (3D print) and `.blend` output.
+
+## What's in the repository
+
+| Folder | Contents |
+|---|---|
+| `plugin/` | The Claude Code plugin: hooks, the gate, the local server, commands and the built 3D page (`plugin/ui`) |
+| `ofis-sablonu/` | The office template: 28 agent files, `CLAUDE.md`, the constitution (`ANAYASA.md`), helper scripts |
+| `app/` | Source of the 3D page (React + react-three-fiber). `npm install && npm run build` rebuilds `plugin/ui` |
+| `blender/` | Blender script and its guide |
+| `docs/` | The guide site (works as GitHub Pages: Settings → Pages → `main` / `docs`) |
+
+## Documents in both languages
+
+| Türkçe (original) | English |
+|---|---|
+| [README.tr.md](README.tr.md) | [README.md](README.md) |
+| [KURULUM.md](KURULUM.md) | [docs/en/SETUP.md](docs/en/SETUP.md) |
+| [ORNEKLER.md](ORNEKLER.md) | [EXAMPLES.md](EXAMPLES.md) |
+| [KARAKTERLER.md](KARAKTERLER.md) (TR + EN, v1.0.1) · [characters.json](characters.json) | [KARAKTERLER.md](KARAKTERLER.md#english) |
+| [ofis-sablonu/ANAYASA.md](ofis-sablonu/ANAYASA.md) | [docs/en/CONSTITUTION.md](docs/en/CONSTITUTION.md) |
+| [ofis-sablonu/CLAUDE.md](ofis-sablonu/CLAUDE.md) | [docs/en/CLAUDE.md](docs/en/CLAUDE.md) |
+| [blender/README.md](blender/README.md) | [docs/en/BLENDER.md](docs/en/BLENDER.md) |
+
+The office itself runs on the Turkish files; the English ones are faithful translations for reading.
+
+## Tests
+
+Each release is checked on a clean install: plugin validation, 52 gate cases, 42 alarm-severity cases, vault tests, room reachability for all 29 desks, the ten scenarios in [EXAMPLES.md](EXAMPLES.md) through the real hook, and a headless-browser run that must show 0 external requests and 0 page errors.
+
+## Contributing
+
+Version 1.0.1 is a starting point. Anyone who wants to take it further is welcome: new rooms and skills, more languages, real-Blender testing, better figures. Open an issue or a pull request.
+
+## Credits and notes
+
+- 🐾 This project is dedicated to my cats **Voon, Batman and Maya**.
+- Built on [GENERAL009/Agent-Office](https://github.com/GENERAL009/Agent-Office) (MIT). The original license is in [`LICENSE`](LICENSE).
+- Adaptation, concept and office design: **Bıktım**.
+- This is a fan-made, non-commercial project. Character names belong to their respective owners; the office's figures are original, costume-free designs that are only *inspired by* those characters. No affiliation or endorsement is implied, and no quotes are attributed to real people.

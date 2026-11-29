@@ -1,0 +1,24 @@
+# Bu klasörü bir yere yüklersen kişisel veriler gitmesin
+Arsiv/
+Adaylar/
+Muhasebe/
+Belgeler/
+Sekreter/**
+!Sekreter/**/
+!Sekreter/README.md
+!Sekreter/**/.gitkeep
+Egitim/ilerleme.md
+Bahce/
+Bot/.env
+.env
+.env.*
+*.kasa
+.claude/agent-memory/
+.claude/agent-memory-local/
+.claude/settings.local.json
+Alarm/islenen/
+Notlar/**
+!Notlar/**/
+!Notlar/**/.gitkeep
+!Notlar/**/README.md
+IT/
