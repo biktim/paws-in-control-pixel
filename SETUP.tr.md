@@ -13,7 +13,7 @@ Claude Code için, **yalnızca senin bilgisayarında çalışan**, Türkçe bir 
 | `plugin/` | Claude Code eklentisi: yerel sunucu, kapı nöbetçisi, onay sistemi, şifreli kasa, arşiv, hazır derlenmiş pixel arayüz |
 | `office-template/` | Senin ofis klasörün: 32 karakter agent'ı (+ ana Claude), ayarlar, `CLAUDE.md`, `ANAYASA.md` (Huzur Anayasası), `ArGe/`, `araclar/` (terapi, divan, gizli oda, kasa), `zamanlayici/` (kripto, haftalık toplantı) |
 | `app/` | Pixel arayüzün kaynak kodu (incelemek ya da yeniden derlemek istersen) |
-| `ORNEKLER.md` · `EXAMPLES.md` | Gerçek çıktılarıyla 10 senaryo (Türkçe ve İngilizce) |
+| `EXAMPLES.tr.md` · `EXAMPLES.md` | Gerçek çıktılarıyla 10 senaryo (Türkçe ve İngilizce) |
 | `README.md` · `README.tr.md` · `SECURITY.md` · `docs/` | GitHub için tanıtım, güvenlik notları ve rehber sitesi; `docs/en/` Türkçe belgelerin İngilizce çevirileri |
 
 **Gerekenler:** Claude Code ve Node.js 18 veya üstü. Kurulumda internetten hiçbir paket indirilmez.

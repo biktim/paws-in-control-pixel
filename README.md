@@ -104,7 +104,7 @@ Ten scenarios with real output: [EXAMPLES.md](EXAMPLES.md).
 |---|---|
 | [README.tr.md](README.tr.md) | [README.md](README.md) |
 | [SETUP.tr.md](SETUP.tr.md) | [SETUP.md](SETUP.md) |
-| [ORNEKLER.md](ORNEKLER.md) | [EXAMPLES.md](EXAMPLES.md) |
+| [EXAMPLES.tr.md](EXAMPLES.tr.md) | [EXAMPLES.md](EXAMPLES.md) |
 | [CHARACTERS.md](CHARACTERS.md) (TR + EN) · [characters.json](characters.json) | [CHARACTERS.md](CHARACTERS.md#english) |
 | [office-template/ANAYASA.md](office-template/ANAYASA.md) | [docs/en/CONSTITUTION.md](docs/en/CONSTITUTION.md) |
 | [office-template/CLAUDE.md](office-template/CLAUDE.md) | [docs/en/CLAUDE.md](docs/en/CLAUDE.md) |

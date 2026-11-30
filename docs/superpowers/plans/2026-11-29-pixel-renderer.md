@@ -47,7 +47,7 @@
 $PIXEL/
   .claude-plugin/marketplace.json      (copied, renamed)
   plugin/                              (copied minus ui/; net.mjs, common.mjs, kasa.mjs, plugin.json edited)
-  ofis-sablonu/  docs/en/  characters.json  KARAKTERLER.md  EXAMPLES.md  ORNEKLER.md  KURULUM.md  README*.md  SECURITY.md  LICENSE  .gitignore
+  ofis-sablonu/  docs/en/  characters.json  KARAKTERLER.md  EXAMPLES.md  EXAMPLES.tr.md  KURULUM.md  README*.md  SECURITY.md  LICENSE  .gitignore
   app/
     package.json  vite.config.js  index.html
     src/  (carried unchanged) crew.js layout.js pathfinding.js sim.js live.js routines.js alarms.js severity.js replay.js i18n.js sound.js Modals.jsx styles.css(+pixel rules)
@@ -64,7 +64,7 @@ $PIXEL/
 ### Task 1: Repository scaffold and side-by-side isolation
 
 **Files:**
-- Create: `$PIXEL/` by copying from `$SRC`: `.gitignore LICENSE SECURITY.md README.md README.tr.md KURULUM.md EXAMPLES.md ORNEKLER.md characters.json KARAKTERLER.md .claude-plugin/ ofis-sablonu/ docs/en/ plugin/` (exclude `plugin/ui/`, `.git`, `blender/`, `app/`, `docs/index.html`, `docs/img`)
+- Create: `$PIXEL/` by copying from `$SRC`: `.gitignore LICENSE SECURITY.md README.md README.tr.md KURULUM.md EXAMPLES.md EXAMPLES.tr.md characters.json KARAKTERLER.md .claude-plugin/ ofis-sablonu/ docs/en/ plugin/` (exclude `plugin/ui/`, `.git`, `blender/`, `app/`, `docs/index.html`, `docs/img`)
 - Modify: `plugin/.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json`, `plugin/office/net.mjs` (lines 3, 9–13), `plugin/office/common.mjs` (lines 41, 57, 59), `plugin/office/kasa.mjs` (line 22)
 - Test: `plugin/office/identity.test.mjs`
 

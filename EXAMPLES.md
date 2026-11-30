@@ -1,6 +1,6 @@
 # Paws in Control — 10 scenarios
 
-🇹🇷 Türkçesi: [ORNEKLER.md](ORNEKLER.md)
+🇹🇷 Türkçesi: [EXAMPLES.tr.md](EXAMPLES.tr.md)
 
 Ten things that actually happen in the office. Every result below is **real output**: each scenario was run on a clean install through the office's own gate hook (`plugin/office/kapi.mjs`), the same code Claude Code calls before every tool use. Messages are shown as the office prints them (Turkish), with an English note.
 

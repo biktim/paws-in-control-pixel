@@ -6,7 +6,7 @@
 
 **Sürüm 1.0.0.** [Paws in Control](https://github.com/biktim/paws-in-control)'ün pixel sürümü. Çatalla, değiştir, kendine göre geliştir.
 
-🇬🇧 [English README](README.md) · 📖 [10 gerçek senaryo](ORNEKLER.md) · 🛠 [Kurulum ve kullanım](SETUP.tr.md) · 🔒 [Güvenlik](SECURITY.md)
+🇬🇧 [English README](README.md) · 📖 [10 gerçek senaryo](EXAMPLES.tr.md) · 🛠 [Kurulum ve kullanım](SETUP.tr.md) · 🔒 [Güvenlik](SECURITY.md)
 
 > **Aynı ofis, pixel olarak çizilmiş.** Kadro, on üç güvenlik katmanı ve ofis kuralları 3D orijinaliyle aynı. Tek fark çizim: tek bir canvas üzerinde 2D pixel-art; boştayken saniyede en çok 4, hareketliyken 12 kare çizilir, bu yüzden bilgisayarı çok daha az yorar.
 >
@@ -20,7 +20,7 @@ Bu bir Claude Code eklentisi. Her karakter bir alt agent; bir kapı nöbetçisi 
 
 - **Yalnızca local.** Sunucu `127.0.0.1`'i dinler. Sayfa dışarıya sıfır istek atar. Hiçbir şey hiçbir yere yüklenmez.
 - **Aksiyonları sen onaylarsın.** Silme, ağ komutu, e-posta değişikliği ve karakter dosyaları, senin yazdığın iki kolay toplama ister. Yanlış cevap aksiyonu taslağa düşürür.
-- **On üç güvenlik katmanı** söz değil, çalışan kod. Nasıl devreye girdiklerini [ORNEKLER.md](ORNEKLER.md)'de gör.
+- **On üç güvenlik katmanı** söz değil, çalışan kod. Nasıl devreye girdiklerini [EXAMPLES.tr.md](EXAMPLES.tr.md)'de gör.
 - **İzlemesi keyifli.** Karakterler masalarına yürür, kantinde buluşur, alarm çalınca toplanır. Üç kedi ve iki köpek her şeye göz kulak olur.
 
 ## On üç katman
@@ -79,7 +79,7 @@ Windows adımları (PowerShell), isteğe bağlı ayarlar ve günlük kullanım [
 - "IT `build` klasörünü silsin." (iki toplamayı cevapla; ya da birini yanlış yaz ve taslağa düşmesini izle)
 - **Alarm testi** ve **Kedi testi** düğmeleri sarı, turuncu ve kırmızı toplanmaları gösterir.
 
-Gerçek çıktılarıyla on senaryo: [ORNEKLER.md](ORNEKLER.md).
+Gerçek çıktılarıyla on senaryo: [EXAMPLES.tr.md](EXAMPLES.tr.md).
 
 ## Pixel sürümü notları
 
@@ -104,7 +104,7 @@ Gerçek çıktılarıyla on senaryo: [ORNEKLER.md](ORNEKLER.md).
 |---|---|
 | [README.tr.md](README.tr.md) | [README.md](README.md) |
 | [SETUP.tr.md](SETUP.tr.md) | [SETUP.md](SETUP.md) |
-| [ORNEKLER.md](ORNEKLER.md) | [EXAMPLES.md](EXAMPLES.md) |
+| [EXAMPLES.tr.md](EXAMPLES.tr.md) | [EXAMPLES.md](EXAMPLES.md) |
 | [CHARACTERS.md](CHARACTERS.md) (TR + EN) · [characters.json](characters.json) | [CHARACTERS.md](CHARACTERS.md#english) |
 | [office-template/ANAYASA.md](office-template/ANAYASA.md) | [docs/en/CONSTITUTION.md](docs/en/CONSTITUTION.md) |
 | [office-template/CLAUDE.md](office-template/CLAUDE.md) | [docs/en/CLAUDE.md](docs/en/CLAUDE.md) |
@@ -113,7 +113,7 @@ Ofis Türkçe dosyalarla çalışır; İngilizceler okumak için birebir çeviri
 
 ## Testler
 
-Her sürüm temiz bir kurulumda kontrol edilir: eklenti doğrulaması, 52 kapı senaryosu, 42 alarm seviyesi senaryosu, kasa testleri, 33 masanın hepsine ulaşılabilirlik, [ORNEKLER.md](ORNEKLER.md)'deki on senaryonun gerçek kancadan geçirilmesi ve dışarıya 0 istek, sayfada 0 hata göstermesi gereken pixel sayfada çalışan tarayıcı testi.
+Her sürüm temiz bir kurulumda kontrol edilir: eklenti doğrulaması, 52 kapı senaryosu, 42 alarm seviyesi senaryosu, kasa testleri, 33 masanın hepsine ulaşılabilirlik, [EXAMPLES.tr.md](EXAMPLES.tr.md)'deki on senaryonun gerçek kancadan geçirilmesi ve dışarıya 0 istek, sayfada 0 hata göstermesi gereken pixel sayfada çalışan tarayıcı testi.
 
 ## Katkı
 

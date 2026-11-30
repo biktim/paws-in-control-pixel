@@ -15,7 +15,7 @@ It is an adaptation built on [GENERAL009/Agent-Office](https://github.com/GENERA
 | `plugin/` | The Claude Code plugin: local server, door guard, approval system, encrypted vault, archive, pre-built pixel interface |
 | `office-template/` | Your office folder: 32 character agents (+ the main Claude), settings, `CLAUDE.md`, `ANAYASA.md` (the Peace Constitution), `ArGe/`, `araclar/` (therapy, divan, secret room, vault), `zamanlayici/` (crypto, weekly meeting) |
 | `app/` | Source code of the pixel interface (if you want to inspect or rebuild it) |
-| `ORNEKLER.md` · `EXAMPLES.md` | 10 scenarios with real output (Turkish and English) |
+| `EXAMPLES.tr.md` · `EXAMPLES.md` | 10 scenarios with real output (Turkish and English) |
 | `README.md` · `README.tr.md` · `SECURITY.md` · `docs/` | Introduction for GitHub, security notes and the guide site |
 
 **Requirements:** Claude Code and Node.js 18 or newer. Setup downloads no packages from the internet.
