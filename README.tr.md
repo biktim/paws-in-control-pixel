@@ -6,7 +6,7 @@
 
 **Sürüm 1.0.0.** [Paws in Control](https://github.com/biktim/paws-in-control)'ün pixel sürümü. Çatalla, değiştir, kendine göre geliştir.
 
-🇬🇧 [English README](README.md) · 📖 [10 gerçek senaryo](ORNEKLER.md) · 🛠 [Kurulum ve kullanım](KURULUM.md) · 🔒 [Güvenlik](SECURITY.md)
+🇬🇧 [English README](README.md) · 📖 [10 gerçek senaryo](ORNEKLER.md) · 🛠 [Kurulum ve kullanım](SETUP.tr.md) · 🔒 [Güvenlik](SECURITY.md)
 
 > **Aynı ofis, pixel olarak çizilmiş.** Kadro, on üç güvenlik katmanı ve ofis kuralları 3D orijinaliyle aynı. Tek fark çizim: tek bir canvas üzerinde 2D pixel-art; boştayken saniyede en çok 4, hareketliyken 12 kare çizilir, bu yüzden bilgisayarı çok daha az yorar.
 >
@@ -49,7 +49,7 @@ Analiz ve karar: Dr. House (kök neden), Doctor Strange (ya-olursa simülasyonu,
 Uzmanlar: Harvey Specter (hukuk), Oscar Martinez (muhasebe), Gordon Gekko (kripto, yalnızca kâğıt üzerinde), Toby (İK), Kelly (sosyal medya), Dalí (sanat), Ms. Frizzle (kurslar), Rick ve Morty (Ar-Ge).
 Bakım ve neşe: Molly Weasley (sadece dinler), Freud, Buddha, Ted Lasso, Randy Marsh, Scott Pilgrim, Samwise, Joker, kediler Duman, Tarçın ve Pamuk, köpekler Max ve Duke.
 
-Oda, ekip eşi ve zaaflarıyla tam tablo [KARAKTERLER.md](KARAKTERLER.md)'de.
+Oda, ekip eşi ve zaaflarıyla tam tablo [CHARACTERS.md](CHARACTERS.md)'de.
 
 ## Hızlı başlangıç
 
@@ -57,7 +57,7 @@ Oda, ekip eşi ve zaaflarıyla tam tablo [KARAKTERLER.md](KARAKTERLER.md)'de.
 
 ```bash
 git clone https://github.com/biktim/paws-in-control-pixel.git ~/AgentOfisPaket
-cp -r ~/AgentOfisPaket/ofis-sablonu ~/AgentOfis          # senin ofis klasörün
+cp -r ~/AgentOfisPaket/office-template ~/AgentOfis          # senin ofis klasörün
 
 claude plugin marketplace add ~/AgentOfisPaket
 claude plugin install paws-in-control-pixel@paws-in-control-pixel
@@ -70,7 +70,7 @@ cd ~/AgentOfis && claude
 
 Ofis tarayıcıda açılır (`127.0.0.1:4797`). Sağdaki panelde **Live**'a geç.
 
-Windows adımları (PowerShell), isteğe bağlı ayarlar ve günlük kullanım [KURULUM.md](KURULUM.md)'de.
+Windows adımları (PowerShell), isteğe bağlı ayarlar ve günlük kullanım [SETUP.tr.md](SETUP.tr.md)'de.
 
 ## Denenecekler
 
@@ -94,7 +94,7 @@ Gerçek çıktılarıyla on senaryo: [ORNEKLER.md](ORNEKLER.md).
 | Klasör | İçinde |
 |---|---|
 | `plugin/` | Claude Code eklentisi: kancalar, kapı, yerel sunucu, komutlar ve derlenmiş pixel sayfa (`plugin/ui`) |
-| `ofis-sablonu/` | Ofis şablonu: 29 agent dosyası, `CLAUDE.md`, anayasa (`ANAYASA.md`), yardımcı betikler |
+| `office-template/` | Ofis şablonu: 29 agent dosyası, `CLAUDE.md`, anayasa (`ANAYASA.md`), yardımcı betikler |
 | `app/` | Pixel sayfanın kaynağı (React + Canvas 2D). `npm install && npm run build` ile `plugin/ui` yeniden derlenir |
 | `docs/` | İngilizce belgeler ve performans notları (`docs/PERF.md`) |
 
@@ -103,11 +103,11 @@ Gerçek çıktılarıyla on senaryo: [ORNEKLER.md](ORNEKLER.md).
 | Türkçe (asıl) | English |
 |---|---|
 | [README.tr.md](README.tr.md) | [README.md](README.md) |
-| [KURULUM.md](KURULUM.md) | [docs/en/SETUP.md](docs/en/SETUP.md) |
+| [SETUP.tr.md](SETUP.tr.md) | [SETUP.md](SETUP.md) |
 | [ORNEKLER.md](ORNEKLER.md) | [EXAMPLES.md](EXAMPLES.md) |
-| [KARAKTERLER.md](KARAKTERLER.md) (TR + EN) · [characters.json](characters.json) | [KARAKTERLER.md](KARAKTERLER.md#english) |
-| [ofis-sablonu/ANAYASA.md](ofis-sablonu/ANAYASA.md) | [docs/en/CONSTITUTION.md](docs/en/CONSTITUTION.md) |
-| [ofis-sablonu/CLAUDE.md](ofis-sablonu/CLAUDE.md) | [docs/en/CLAUDE.md](docs/en/CLAUDE.md) |
+| [CHARACTERS.md](CHARACTERS.md) (TR + EN) · [characters.json](characters.json) | [CHARACTERS.md](CHARACTERS.md#english) |
+| [office-template/ANAYASA.md](office-template/ANAYASA.md) | [docs/en/CONSTITUTION.md](docs/en/CONSTITUTION.md) |
+| [office-template/CLAUDE.md](office-template/CLAUDE.md) | [docs/en/CLAUDE.md](docs/en/CLAUDE.md) |
 
 Ofis Türkçe dosyalarla çalışır; İngilizceler okumak için birebir çevirilerdir.
 

@@ -11,7 +11,7 @@ Claude Code için, **yalnızca senin bilgisayarında çalışan**, Türkçe bir 
 | Klasör | Ne işe yarar |
 | --- | --- |
 | `plugin/` | Claude Code eklentisi: yerel sunucu, kapı nöbetçisi, onay sistemi, şifreli kasa, arşiv, hazır derlenmiş pixel arayüz |
-| `ofis-sablonu/` | Senin ofis klasörün: 32 karakter agent'ı (+ ana Claude), ayarlar, `CLAUDE.md`, `ANAYASA.md` (Huzur Anayasası), `ArGe/`, `araclar/` (terapi, divan, gizli oda, kasa), `zamanlayici/` (kripto, haftalık toplantı) |
+| `office-template/` | Senin ofis klasörün: 32 karakter agent'ı (+ ana Claude), ayarlar, `CLAUDE.md`, `ANAYASA.md` (Huzur Anayasası), `ArGe/`, `araclar/` (terapi, divan, gizli oda, kasa), `zamanlayici/` (kripto, haftalık toplantı) |
 | `app/` | Pixel arayüzün kaynak kodu (incelemek ya da yeniden derlemek istersen) |
 | `ORNEKLER.md` · `EXAMPLES.md` | Gerçek çıktılarıyla 10 senaryo (Türkçe ve İngilizce) |
 | `README.md` · `README.tr.md` · `SECURITY.md` · `docs/` | GitHub için tanıtım, güvenlik notları ve rehber sitesi; `docs/en/` Türkçe belgelerin İngilizce çevirileri |
@@ -30,7 +30,7 @@ Claude Code için, **yalnızca senin bilgisayarında çalışan**, Türkçe bir 
 
 **2. Ofis klasörünü oluştur.** (İstersen sonra `.agent-office.json` içindeki `owner` alanına adını yaz; onay mesajlarında görünür.)
 ```powershell
-Copy-Item -Recurse "$HOME\AgentOfisPaket\ofis-sablonu" "$HOME\AgentOfis"
+Copy-Item -Recurse "$HOME\AgentOfisPaket\office-template" "$HOME\AgentOfis"
 ```
 (`.claude` klasörü ve `.agent-office.json` gizli dosyalardır; bu komut onları da kopyalar.)
 

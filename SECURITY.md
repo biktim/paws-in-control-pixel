@@ -13,13 +13,13 @@ Paws in Control is built to run **only on your own computer**. This page says wh
 ## Limits you should know
 
 - The office restricts what **agents inside Claude Code** can do. It is not a sandbox for your operating system, and it does not protect against software running outside Claude Code.
-- Claude Code itself talks to Anthropic's API to work. The office adds no other traffic; `KURULUM.md` shows how to turn off Claude Code's optional telemetry.
+- Claude Code itself talks to Anthropic's API to work. The office adds no other traffic; `SETUP.tr.md` shows how to turn off Claude Code's optional telemetry.
 - The trap files are bait with fake contents. They detect curiosity; they are not encryption.
 - The vault password cannot be recovered. If you forget it, the sealed records stay sealed.
 
 ## Before you publish your own copy
 
-Never commit your working office folder. The repository's `.gitignore` already excludes logs, vault files, drafts and `.env`, but check `git status` before your first push. The template in `ofis-sablonu/` contains no personal data.
+Never commit your working office folder. The repository's `.gitignore` already excludes logs, vault files, drafts and `.env`, but check `git status` before your first push. The template in `office-template/` contains no personal data.
 
 ## Reporting a problem
 

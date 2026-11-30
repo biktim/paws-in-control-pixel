@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Paws in Control — günlük kripto özeti (macOS / Linux)
 # Kripto agent'ı her sabah piyasayı inceler ve Arsiv/kripto/<tarih>.md dosyasına 2 sayfalık özet yazar.
-# cron'a eklemek için KURULUM.md'ye bak.
+# cron'a eklemek için SETUP.tr.md'ye bak.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 tarih="$(date +%Y-%m-%d)"

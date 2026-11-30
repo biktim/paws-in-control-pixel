@@ -166,4 +166,4 @@ Ofisi aç (`/paws-in-control-pixel:office`), **Live**'a geç ve şunları iste:
 - "IT `build` klasörünü silsin." (6 ve 7: toplamaları önce doğru, sonra yanlış cevapla)
 - Paneldeki **Alarm testi** ve **Kedi testi** düğmeleri, gerçekte hiçbir şey olmadan sarı, turuncu ve kırmızı toplanmaları gösterir.
 
-Nasıl üretildi: `plugin/office/kapi.mjs`'e, Claude Code'un gönderdiği olayların aynısı (araç, girdisi ve işlemi yapan karakterle birlikte `PreToolUse`) verildi; `ofis-sablonu/`nun temiz bir kopyası ve çalışan ofis sunucusu kullanıldı. Onay cevapları, normal kullanımdaki gibi gerçek bir tarayıcı oturumundan geldi.
+Nasıl üretildi: `plugin/office/kapi.mjs`'e, Claude Code'un gönderdiği olayların aynısı (araç, girdisi ve işlemi yapan karakterle birlikte `PreToolUse`) verildi; `office-template/`nun temiz bir kopyası ve çalışan ofis sunucusu kullanıldı. Onay cevapları, normal kullanımdaki gibi gerçek bir tarayıcı oturumundan geldi.

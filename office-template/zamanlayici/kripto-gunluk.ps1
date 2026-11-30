@@ -1,6 +1,6 @@
 ﻿# Paws in Control — günlük kripto özeti (Windows)
 # Kripto agent'ı her sabah piyasayı inceler ve Arsiv\kripto\<tarih>.md dosyasına 2 sayfalık özet yazar.
-# Görev Zamanlayıcı'ya eklemek için KURULUM.md'deki tek satırlık komutu kullan.
+# Görev Zamanlayıcı'ya eklemek için SETUP.tr.md'deki tek satırlık komutu kullan.
 $ErrorActionPreference = "Stop"
 $Ofis = Split-Path -Parent $PSScriptRoot
 Set-Location $Ofis

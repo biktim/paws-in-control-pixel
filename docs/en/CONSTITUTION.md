@@ -1,6 +1,6 @@
 # Paws in Control — The Peace Constitution: Animals and People, Living in Peace Within Nature
 
-> English translation of [`ofis-sablonu/ANAYASA.md`](../../ofis-sablonu/ANAYASA.md) (*Huzur Anayasası*). The office itself reads the Turkish file.
+> English translation of [`office-template/ANAYASA.md`](../../office-template/ANAYASA.md) (*Huzur Anayasası*). The office itself reads the Turkish file.
 
 This document is the founding agreement that secures Paws in Control's peace and its zero-toxicity environment; everyone follows it before any work.
 (From the office owner's document "Agent Office — Huzur Anayasası"; if that changes, this file is updated too.)

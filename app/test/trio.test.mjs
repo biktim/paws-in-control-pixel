@@ -6,7 +6,7 @@ import fs from 'node:fs';
 const { useOffice } = await import('../src/store.js');
 const { findPath } = await import('../src/pathfinding.js');
 const { personName, crewFor } = await import('../src/crew.js');
-const cfg = JSON.parse(fs.readFileSync(new URL('../../ofis-sablonu/.agent-office.json', import.meta.url), 'utf8'));
+const cfg = JSON.parse(fs.readFileSync(new URL('../../office-template/.agent-office.json', import.meta.url), 'utf8'));
 const read = (rel) => fs.readFileSync(new URL(`../../${rel}`, import.meta.url), 'utf8');
 
 test('House and Beane get their own rooms; no "Skill wanted" room is left', () => {
@@ -62,11 +62,11 @@ test('the three are named by crew.js and wear no costume', () => {
 
 test('the three agent files are read-only and offline, and listed in both CLAUDE.md files', () => {
   for (const id of ['house', 'strange', 'beane']) {
-    const md = read(`ofis-sablonu/.claude/agents/${id}.md`);
+    const md = read(`office-template/.claude/agents/${id}.md`);
     const tools = /^tools:\s*(.+)$/m.exec(md)[1].split(',').map((s) => s.trim());
     assert.deepEqual(tools.sort(), ['Glob', 'Grep', 'Read'], id);
     assert.ok(md.includes('Ofis kuralları'), `${id}: carries the office rules`);
-    assert.ok(read('ofis-sablonu/CLAUDE.md').includes(`\`${id}\``), `${id} in TR CLAUDE.md`);
+    assert.ok(read('office-template/CLAUDE.md').includes(`\`${id}\``), `${id} in TR CLAUDE.md`);
     assert.ok(read('docs/en/CLAUDE.md').includes(`\`${id}\``), `${id} in EN CLAUDE.md`);
   }
 });

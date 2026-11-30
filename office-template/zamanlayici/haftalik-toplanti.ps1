@@ -1,6 +1,6 @@
 ﻿# Paws in Control — haftalık ekip toplantısı (Windows)
 # Proje yöneticisi Deniz haftanın kayıtlarına bakar ve tutanağı Arsiv\toplantilar\<yıl>-H<hafta>.md dosyasına yazar.
-# Toplantı saatini .agent-office.json → weeklyMeeting ile aynı yap (varsayılan: Cuma 16:00). Görev Zamanlayıcı için KURULUM.md'ye bak.
+# Toplantı saatini .agent-office.json → weeklyMeeting ile aynı yap (varsayılan: Cuma 16:00). Görev Zamanlayıcı için SETUP.tr.md'ye bak.
 $ErrorActionPreference = "Stop"
 $Ofis = Split-Path -Parent $PSScriptRoot
 Set-Location $Ofis

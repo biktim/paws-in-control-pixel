@@ -6,7 +6,7 @@
 
 **Version 1.0.0.** The pixel edition of [Paws in Control](https://github.com/biktim/paws-in-control). Fork it, change it, make it yours.
 
-🇹🇷 [Türkçe README](README.tr.md) · 📖 [10 real scenarios](EXAMPLES.md) · 🛠 [Setup guide](docs/en/SETUP.md) · 🔒 [Security](SECURITY.md)
+🇹🇷 [Türkçe README](README.tr.md) · 📖 [10 real scenarios](EXAMPLES.md) · 🛠 [Setup guide](SETUP.md) · 🔒 [Security](SECURITY.md)
 
 > **Same office, drawn in pixels.** The cast, the thirteen security layers and the office rules are the same as in the 3D original. The only difference is the picture: 2D pixel art on a single canvas, drawn at most 4 frames a second when idle and 12 when busy, so it is much lighter on your computer.
 >
@@ -49,7 +49,7 @@ Insight and decisions: Dr. House (root cause), Doctor Strange (what-if simulatio
 Specialists: Harvey Specter (legal), Oscar Martinez (accounting), Gordon Gekko (crypto, paper only), Toby (HR), Kelly (social), Dalí (art), Ms. Frizzle (courses), Rick and Morty (R&D).
 Care and cheer: Molly Weasley (listens only), Freud, Buddha, Ted Lasso, Randy Marsh, Scott Pilgrim, Samwise, Joker, the cats Duman, Tarçın and Pamuk, the dogs Max and Duke.
 
-The full table with rooms, teammates and weaknesses is in [KARAKTERLER.md](KARAKTERLER.md).
+The full table with rooms, teammates and weaknesses is in [CHARACTERS.md](CHARACTERS.md).
 
 ## Quick start
 
@@ -57,7 +57,7 @@ You need [Claude Code](https://claude.com/claude-code) and Node.js 18+. Nothing 
 
 ```bash
 git clone https://github.com/biktim/paws-in-control-pixel.git ~/AgentOfisPaket
-cp -r ~/AgentOfisPaket/ofis-sablonu ~/AgentOfis          # your office folder
+cp -r ~/AgentOfisPaket/office-template ~/AgentOfis          # your office folder
 
 claude plugin marketplace add ~/AgentOfisPaket
 claude plugin install paws-in-control-pixel@paws-in-control-pixel
@@ -70,7 +70,7 @@ cd ~/AgentOfis && claude
 
 The office opens in your browser (at `127.0.0.1:4797`). Switch to **Live** in the right panel. Add `?lang=en` to the address for English labels (the interface is Turkish first).
 
-Windows steps (PowerShell), optional settings and everyday use are in the [setup guide](docs/en/SETUP.md) (Turkish original: [KURULUM.md](KURULUM.md)).
+Windows steps (PowerShell), optional settings and everyday use are in the [setup guide](SETUP.md) (Turkish original: [SETUP.tr.md](SETUP.tr.md)).
 
 ## Things to try
 
@@ -94,7 +94,7 @@ Ten scenarios with real output: [EXAMPLES.md](EXAMPLES.md).
 | Folder | Contents |
 |---|---|
 | `plugin/` | The Claude Code plugin: hooks, the gate, the local server, commands and the built pixel page (`plugin/ui`) |
-| `ofis-sablonu/` | The office template: 32 agent files, `CLAUDE.md`, the constitution (`ANAYASA.md`), helper scripts |
+| `office-template/` | The office template: 32 agent files, `CLAUDE.md`, the constitution (`ANAYASA.md`), helper scripts |
 | `app/` | Source of the pixel page (React + Canvas 2D). `npm install && npm run build` rebuilds `plugin/ui` |
 | `docs/` | English documents and the performance notes (`docs/PERF.md`) |
 
@@ -103,11 +103,11 @@ Ten scenarios with real output: [EXAMPLES.md](EXAMPLES.md).
 | Türkçe (original) | English |
 |---|---|
 | [README.tr.md](README.tr.md) | [README.md](README.md) |
-| [KURULUM.md](KURULUM.md) | [docs/en/SETUP.md](docs/en/SETUP.md) |
+| [SETUP.tr.md](SETUP.tr.md) | [SETUP.md](SETUP.md) |
 | [ORNEKLER.md](ORNEKLER.md) | [EXAMPLES.md](EXAMPLES.md) |
-| [KARAKTERLER.md](KARAKTERLER.md) (TR + EN) · [characters.json](characters.json) | [KARAKTERLER.md](KARAKTERLER.md#english) |
-| [ofis-sablonu/ANAYASA.md](ofis-sablonu/ANAYASA.md) | [docs/en/CONSTITUTION.md](docs/en/CONSTITUTION.md) |
-| [ofis-sablonu/CLAUDE.md](ofis-sablonu/CLAUDE.md) | [docs/en/CLAUDE.md](docs/en/CLAUDE.md) |
+| [CHARACTERS.md](CHARACTERS.md) (TR + EN) · [characters.json](characters.json) | [CHARACTERS.md](CHARACTERS.md#english) |
+| [office-template/ANAYASA.md](office-template/ANAYASA.md) | [docs/en/CONSTITUTION.md](docs/en/CONSTITUTION.md) |
+| [office-template/CLAUDE.md](office-template/CLAUDE.md) | [docs/en/CLAUDE.md](docs/en/CLAUDE.md) |
 
 The office itself runs on the Turkish files; the English ones are faithful translations for reading.
 

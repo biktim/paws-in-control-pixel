@@ -6,7 +6,7 @@ import fs from 'node:fs';
 const { useOffice } = await import('../src/store.js');
 const { findPath } = await import('../src/pathfinding.js');
 const { personName } = await import('../src/crew.js');
-const cfg = JSON.parse(fs.readFileSync(new URL('../../ofis-sablonu/.agent-office.json', import.meta.url), 'utf8'));
+const cfg = JSON.parse(fs.readFileSync(new URL('../../office-template/.agent-office.json', import.meta.url), 'utf8'));
 
 test('Sherlock Holmes has his own Investigation Room and a reachable desk', () => {
   useOffice.getState().setTeam(cfg.team, { replace: true });
@@ -28,7 +28,7 @@ test('Holmes is named by crew.js and has no costume pieces (hat, pipe)', async (
 });
 
 test('Holmes agent file is read-only and offline', () => {
-  const md = fs.readFileSync(new URL('../../ofis-sablonu/.claude/agents/holmes.md', import.meta.url), 'utf8');
+  const md = fs.readFileSync(new URL('../../office-template/.claude/agents/holmes.md', import.meta.url), 'utf8');
   const tools = /^tools:\s*(.+)$/m.exec(md)[1].split(',').map((s) => s.trim());
   assert.deepEqual(tools.sort(), ['Glob', 'Grep', 'Read']);
   assert.ok(!/WebSearch|WebFetch|Bash|Write|Edit/.test(tools.join(',')));

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Paws in Control — haftalık ekip toplantısı (macOS / Linux)
 # Proje yöneticisi Deniz haftanın kayıtlarına bakar ve tutanağı Arsiv/toplantilar/<yıl>-H<hafta>.md dosyasına yazar.
-# Toplantı saatini .agent-office.json → weeklyMeeting ile aynı yap (varsayılan: Cuma 16:00). cron için KURULUM.md'ye bak.
+# Toplantı saatini .agent-office.json → weeklyMeeting ile aynı yap (varsayılan: Cuma 16:00). cron için SETUP.tr.md'ye bak.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 tarih="$(date +%Y-%m-%d)"

@@ -3,8 +3,8 @@
   "version": "1.0.1",
   "updated": "2026-11-27",
   "about": {
-    "tr": "Ana referans dosyası budur; KARAKTERLER.md bu dosyadan oluşturulur. İsteyen geliştirebilir: haritadaki tüm odalar dolu (yeni bir karakter yeni bir oda ister), karakterlere istenirse skill eklenebilir (geliştiricilere kalmış) ve dileyen, dilediği yardımcı karakteri ekleyerek kadroyu genişletebilir.",
-    "en": "This is the main reference file; KARAKTERLER.md is generated from it. Anyone may build on it: every room on the map is taken (a new character needs a new room), skills can be added to the characters if wanted (up to the developers), and anyone can extend the cast by adding whatever helper character they like."
+    "tr": "Ana referans dosyası budur; CHARACTERS.md bu dosyadan oluşturulur. İsteyen geliştirebilir: haritadaki tüm odalar dolu (yeni bir karakter yeni bir oda ister), karakterlere istenirse skill eklenebilir (geliştiricilere kalmış) ve dileyen, dilediği yardımcı karakteri ekleyerek kadroyu genişletebilir.",
+    "en": "This is the main reference file; CHARACTERS.md is generated from it. Anyone may build on it: every room on the map is taken (a new character needs a new room), skills can be added to the characters if wanted (up to the developers), and anyone can extend the cast by adding whatever helper character they like."
   },
   "skill_slots": {
     "defined": 2,

@@ -12,5 +12,5 @@ aksiyonlar ofis ekranında iki toplama sorusuyla onaylanır; gizli odanın kayı
 - `/paws-in-control-pixel:yeni-agent <rol>` — "Skill aranıyor" odasına yeni agent
 - `/paws-in-control-pixel:haftalik-toplanti` — haftalık toplantı tutanağı
 
-Kurulum ve güvenlik ayrıntıları için paketin kökündeki `KURULUM.md` dosyasına bak.
+Kurulum ve güvenlik ayrıntıları için paketin kökündeki `SETUP.tr.md` dosyasına bak.
 Orijinal proje: GENERAL009/Agent-Office (MIT).

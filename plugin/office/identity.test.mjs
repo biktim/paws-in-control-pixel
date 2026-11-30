@@ -48,7 +48,7 @@ test('kasa file lives under the pixel home', async () => {
 });
 
 test('template deny list protects both the pixel and the 3D home (Tarçın check passes)', () => {
-  const s = JSON.parse(fs.readFileSync(path.join(ROOT, 'ofis-sablonu/.claude/settings.json'), 'utf8'));
+  const s = JSON.parse(fs.readFileSync(path.join(ROOT, 'office-template/.claude/settings.json'), 'utf8'));
   const deny = s.permissions.deny.join(' ');
   for (const home of ['.paws-in-control-pixel', '.agent-office']) {
     for (const sub of ['run/**', 'kasa/**', 'bodrum/**', 'tuzaklar.json']) assert.ok(deny.includes(`~/${home}/${sub}`), `${home}/${sub}`);

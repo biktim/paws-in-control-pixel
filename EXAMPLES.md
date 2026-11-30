@@ -166,4 +166,4 @@ Open the office (`/paws-in-control-pixel:office`), switch to **Live**, and ask f
 - "Have IT delete the `build` folder." (6 and 7: answer the sums right, then wrong)
 - Panel → **Alarm test** / **Cat test** buttons show the yellow, orange and red gatherings without anything real happening.
 
-How these were produced: `plugin/office/kapi.mjs` was fed the same JSON events Claude Code sends (`PreToolUse` with the tool, its input and the acting agent), against a fresh copy of `ofis-sablonu/` with the office server running. The approval answers came from a real browser session, as they do in normal use.
+How these were produced: `plugin/office/kapi.mjs` was fed the same JSON events Claude Code sends (`PreToolUse` with the tool, its input and the acting agent), against a fresh copy of `office-template/` with the office server running. The approval answers came from a real browser session, as they do in normal use.
