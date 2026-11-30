@@ -4,7 +4,7 @@
 
 A Turkish-first 2D pixel-art agent office for Claude Code that **runs only on your own computer**.
 
-> **Pixel edition (v1.0.0).** The 2D pixel-art sibling of Paws in Control: the same cast, the same eight security layers, the same office rules. The only difference is that it is drawn as 2D pixel art, so it is much lighter on your computer (at most 4 frames a second when idle, 12 when busy).
+> **Pixel edition (v1.0.0).** The 2D pixel-art sibling of Paws in Control: the same cast, the same thirteen security layers, the same office rules. The only difference is that it is drawn as 2D pixel art, so it is much lighter on your computer (at most 4 frames a second when idle, 12 when busy).
 > It can be installed **side by side** with the original (3D) plugin: its own port `4797`, its own folder `~/.paws-in-control-pixel`, its own environment variables `PAWS_PIXEL_PORT` and `PAWS_PIXEL_HOME`. In one office folder, run only one of the two plugins **at a time**.
 It is an adaptation built on [GENERAL009/Agent-Office](https://github.com/GENERAL009/Agent-Office) (MIT), reworked from the ground up for security.
 
