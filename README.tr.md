@@ -12,7 +12,7 @@
 >
 > **Yan yana.** Kendi portu (`4797`), kendi klasörü (`~/.paws-in-control-pixel`) ve kendi değişkenleri (`PAWS_PIXEL_HOME`, `PAWS_PIXEL_PORT`) var; iki eklenti birlikte kurulabilir. Bir ofis klasöründe **aynı anda yalnızca biri** çalıştırılır.
 
-Yukarıdan bakınca ofis bir mandala, kalbinde bir yin-yang bahçesi: batı yarısı Batman'in, doğu yarısı Joker'in. 30 karakterin her birinin bir odası, bir işi, bir ekip eşi ve bir zaafı var. Hiyerarşi yok; önce huzur gelir ve her aksiyonu ofis sahibi onaylar.
+Yukarıdan bakınca ofis bir mandala, kalbinde bir yin-yang bahçesi: batı yarısı Batman'in, doğu yarısı Joker'in. 33 karakterin her birinin bir odası, bir işi, bir ekip eşi ve bir zaafı var. Hiyerarşi yok; önce huzur gelir ve her aksiyonu ofis sahibi onaylar.
 
 Bu bir Claude Code eklentisi. Her karakter bir alt agent; bir kapı nöbetçisi her araç çağrısını çalışmadan önce kontrol eder; yerel bir sayfa ofisi pixel-art olarak çizer ve kimin ne yaptığını canlı gösterir.
 
@@ -44,7 +44,8 @@ Bu bir Claude Code eklentisi. Her karakter bir alt agent; bir kapı nöbetçisi 
 ## Kadro
 
 Yönetim: Atatürk (ilkeler), John Wick (yönetici), Leslie Knope (proje), Pam Beesly (e-posta taslakları), Rupert Giles (arşiv).
-Güvenlik ve teknik: Batman, Lucius Fox, Mr. Robot, Dwight Schrute, The Watcher, Gilfoyle, Dinesh.
+Güvenlik ve teknik: Batman, Lucius Fox, Mr. Robot, Dwight Schrute, The Watcher, Gilfoyle, Dinesh, Sherlock Holmes (raporları doğrular).
+Analiz ve karar: Dr. House (kök neden), Doctor Strange (ya-olursa simülasyonu, masası yönetici odasında), Billy Beane (seçenekler ve deneyler). Yalnızca rapor ve taslak yazarlar.
 Uzmanlar: Harvey Specter (hukuk), Oscar Martinez (muhasebe), Gordon Gekko (kripto, yalnızca kâğıt üzerinde), Toby (İK), Kelly (sosyal medya), Dalí (sanat), Ms. Frizzle (kurslar), Rick ve Morty (Ar-Ge).
 Bakım ve neşe: Molly Weasley (sadece dinler), Freud, Buddha, Ted Lasso, Randy Marsh, Scott Pilgrim, Samwise, Joker, kediler Duman, Tarçın ve Pamuk, köpekler Max ve Duke.
 
@@ -112,7 +113,7 @@ Ofis Türkçe dosyalarla çalışır; İngilizceler okumak için birebir çeviri
 
 ## Testler
 
-Her sürüm temiz bir kurulumda kontrol edilir: eklenti doğrulaması, 52 kapı senaryosu, 42 alarm seviyesi senaryosu, kasa testleri, 30 masanın hepsine ulaşılabilirlik, [ORNEKLER.md](ORNEKLER.md)'deki on senaryonun gerçek kancadan geçirilmesi ve dışarıya 0 istek, sayfada 0 hata göstermesi gereken pixel sayfada çalışan tarayıcı testi.
+Her sürüm temiz bir kurulumda kontrol edilir: eklenti doğrulaması, 52 kapı senaryosu, 42 alarm seviyesi senaryosu, kasa testleri, 33 masanın hepsine ulaşılabilirlik, [ORNEKLER.md](ORNEKLER.md)'deki on senaryonun gerçek kancadan geçirilmesi ve dışarıya 0 istek, sayfada 0 hata göstermesi gereken pixel sayfada çalışan tarayıcı testi.
 
 ## Katkı
 

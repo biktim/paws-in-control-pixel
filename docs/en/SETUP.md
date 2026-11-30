@@ -13,7 +13,7 @@ It is an adaptation built on [GENERAL009/Agent-Office](https://github.com/GENERA
 | Folder | What it's for |
 | --- | --- |
 | `plugin/` | The Claude Code plugin: local server, door guard, approval system, encrypted vault, archive, pre-built pixel interface |
-| `ofis-sablonu/` | Your office folder: 28 character agents (+ the main Claude), settings, `CLAUDE.md`, `ANAYASA.md` (the Peace Constitution), `ArGe/`, `araclar/` (therapy, divan, secret room, vault), `zamanlayici/` (crypto, weekly meeting) |
+| `ofis-sablonu/` | Your office folder: 32 character agents (+ the main Claude), settings, `CLAUDE.md`, `ANAYASA.md` (the Peace Constitution), `ArGe/`, `araclar/` (therapy, divan, secret room, vault), `zamanlayici/` (crypto, weekly meeting) |
 | `app/` | Source code of the pixel interface (if you want to inspect or rebuild it) |
 | `ORNEKLER.md` · `EXAMPLES.md` | 10 scenarios with real output (Turkish and English) |
 | `README.md` · `README.tr.md` · `SECURITY.md` · `docs/` | Introduction for GitHub, security notes and the guide site |
@@ -99,7 +99,7 @@ Around the yin-yang garden runs a hedge ring. Each room's floor and furniture ar
 | 7 | 🌿 **Balcony** · Door (Dwight Schrute) · **Lobby** (Pam Beesly) · 🛋 **Divan Room** (Sigmund Freud) · ⚽ **Morale Room** (Ted Lasso) |
 | south tip | **Entrance hall** (main gate) |
 
-- **29 characters, each with their own room; no hierarchy.** Titles are only roles. The ★ key roles (the cats, Max, Duke, Atatürk,
+- **33 characters, each with their own room; no hierarchy.** Titles are only roles. The ★ key roles (the cats, Max, Duke, Atatürk,
   John Wick, Joker, Batman, Lucius, Mr. Robot, Buddha, Giles) are not ranks; they exist only for approval and coordination when needed.
 - **The Peace Constitution** lives in the office as `ANAYASA.md`; in a disagreement it is the first source to open. Its essence: peace first, respect at the core.
 - **Chief Protectors:** the three cats (Duman, Tarçın, Pamuk) are the office's guardrails and trap setters; the dogs **Max and Duke** walk around John
@@ -120,7 +120,7 @@ Around the yin-yang garden runs a hedge ring. Each room's floor and furniture ar
 - **One question, one room:** John Wick does not spread a question across the whole team; he gives it to the single best-suited character.
 - **The characters** are inspired by series, films, books, art, history and the spiritual world; they do not repeat lines or quotes, and they do not present themselves as the real
   person. The figures in the office are plain, costume-free employees; the dogs are plain, generic dogs too.
-- **Skill-wanted rooms:** 3 empty rooms (northwest, northeast, west). As new skills arrive you fill them with `/paws-in-control-pixel:yeni-agent <role>`;
+- **Skill-wanted rooms:** no empty rooms right now; all 33 characters have a room (Holmes and the Causal Trio filled the last three). `/paws-in-control-pixel:yeni-agent <role>` looks for a free cell first and stops if there is none;
   while the character file is being written, you are asked for double approval on screen.
 - **Getting around:** the **Entrance / Overview / Archive / ☯ Mandala** buttons, clicking a room label, and `B` for boss mode.
   The **🛡 Security layers** section in the panel shows the live status of the thirteen layers.

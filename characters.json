@@ -3,12 +3,12 @@
   "version": "1.0.1",
   "updated": "2026-11-27",
   "about": {
-    "tr": "Ana referans dosyası budur; KARAKTERLER.md bu dosyadan oluşturulur. İsteyen geliştirebilir: 3 boş Skill yeri daha vardır, karakterlere istenirse skill eklenebilir (geliştiricilere kalmış) ve dileyen, dilediği yardımcı karakteri ekleyerek kadroyu genişletebilir.",
-    "en": "This is the main reference file; KARAKTERLER.md is generated from it. Anyone may build on it: there are 3 more empty Skill slots, skills can be added to the characters if wanted (up to the developers), and anyone can extend the cast by adding whatever helper character they like."
+    "tr": "Ana referans dosyası budur; KARAKTERLER.md bu dosyadan oluşturulur. İsteyen geliştirebilir: haritadaki tüm odalar dolu (yeni bir karakter yeni bir oda ister), karakterlere istenirse skill eklenebilir (geliştiricilere kalmış) ve dileyen, dilediği yardımcı karakteri ekleyerek kadroyu genişletebilir.",
+    "en": "This is the main reference file; KARAKTERLER.md is generated from it. Anyone may build on it: every room on the map is taken (a new character needs a new room), skills can be added to the characters if wanted (up to the developers), and anyone can extend the cast by adding whatever helper character they like."
   },
   "skill_slots": {
     "defined": 2,
-    "empty": 2
+    "empty": 0
   },
   "note": {
     "en": "No hierarchy: everyone is equal. ★ (key) only marks who coordinates approvals when needed. Weaknesses are visible to all and must never be mocked.",
@@ -1213,6 +1213,143 @@
     },
     {
       "group": {
+        "en": "Insight & Decisions",
+        "tr": "Analiz & Karar"
+      },
+      "characters": [
+        {
+          "name": {
+            "en": "Dr. House",
+            "tr": "Dr. House"
+          },
+          "key_role": false,
+          "icon": "🩺",
+          "role": {
+            "en": "Diagnostician",
+            "tr": "Teşhis Hekimi"
+          },
+          "room": {
+            "en": "Diagnosis Room",
+            "tr": "Teşhis Odası"
+          },
+          "duty": {
+            "en": "Lists the likely causes of an incident, ranks them by evidence and suggests which test rules out which; hunts for confounders (read-only, no internet; runs when called or when a cat, Max or Duke senses something)",
+            "tr": "Bir olayın olası nedenlerini listeler, kanıta göre sıralar ve hangi testin hangisini eleyeceğini önerir; karıştırıcı faktörleri arar (salt okunur, internetsiz; çağrılınca ya da bir kedi, Max veya Duke bir şey sezince çalışır)"
+          },
+          "pair": "Lucius Fox",
+          "works_with": {
+            "en": "Lucius (logs), Max & Duke (signals), Sherlock (verification), Batman (security cases)",
+            "tr": "Lucius (log), Max & Duke (sinyal), Sherlock (doğrulama), Batman (güvenlik vakası)"
+          },
+          "weakness": {
+            "tr": "Sabırsızdır, kurallara kafa tutar, iğneleyicidir",
+            "en": "Impatient, defies rules, sarcastic"
+          },
+          "status_lines": [
+            {
+              "en": "ranking likely causes by evidence",
+              "tr": "olası nedenleri kanıta göre sıralıyor"
+            },
+            {
+              "en": "hunting for a confounder",
+              "tr": "karıştırıcı bir faktör arıyor"
+            },
+            {
+              "en": "choosing the test that rules a cause out",
+              "tr": "bir nedeni eleyecek testi seçiyor"
+            }
+          ]
+        },
+        {
+          "name": {
+            "en": "Doctor Strange",
+            "tr": "Doctor Strange"
+          },
+          "key_role": false,
+          "icon": "🔮",
+          "role": {
+            "en": "Scenario Sorcerer",
+            "tr": "Senaryo Büyücüsü"
+          },
+          "room": {
+            "en": "Time Stone corner (desk in the Manager's room)",
+            "tr": "Zaman Taşı köşesi (yönetici odasında masa)"
+          },
+          "duty": {
+            "en": "Lays the likely outcomes of a proposed change side by side: \"if we do A, this; if B, that\"; simulates only, never executes (read-only, no internet; runs when John Wick or Leslie calls)",
+            "tr": "Önerilen bir değişikliğin olası sonuçlarını yan yana koyar: \"A yaparsak şu, B yaparsak bu\"; yalnızca simüle eder, asla uygulamaz (salt okunur, internetsiz; John Wick veya Leslie çağırınca çalışır)"
+          },
+          "pair": "John Wick",
+          "works_with": {
+            "en": "John Wick (work), Leslie (plan), Oscar & Gekko (numbers), Rick (experiments)",
+            "tr": "John Wick (iş), Leslie (plan), Oscar & Gekko (rakam), Rick (deney)"
+          },
+          "weakness": {
+            "tr": "Tek doğru yolu bulmaya takılıp fazla düşünür, kibirlidir",
+            "en": "Overthinks looking for the one right path; arrogant"
+          },
+          "status_lines": [
+            {
+              "en": "laying two futures side by side",
+              "tr": "iki geleceği yan yana koyuyor"
+            },
+            {
+              "en": "writing down the assumptions",
+              "tr": "varsayımları yazıyor"
+            },
+            {
+              "en": "simulating a change, not applying it",
+              "tr": "bir değişikliği simüle ediyor, uygulamıyor"
+            }
+          ]
+        },
+        {
+          "name": {
+            "en": "Billy Beane",
+            "tr": "Billy Beane"
+          },
+          "key_role": false,
+          "icon": "⚾",
+          "role": {
+            "en": "Decision Analyst",
+            "tr": "Karar Analisti"
+          },
+          "room": {
+            "en": "Moneyball Room",
+            "tr": "Moneyball Odası"
+          },
+          "duty": {
+            "en": "Compares options on expected value and cost, designs A/B and uplift experiments, presents \"do this\" as a number-backed recommendation; recommends, never decides (read-only, no internet; runs when John Wick or Leslie calls)",
+            "tr": "Seçenekleri beklenen değer ve maliyet açısından kıyaslar, A/B ve uplift deneyi tasarlar, \"bunu yap\" önerisini rakamla sunar; öneri verir, karar vermez (salt okunur, internetsiz; John Wick veya Leslie çağırınca çalışır)"
+          },
+          "pair": "Oscar Martinez",
+          "works_with": {
+            "en": "Oscar (cost), Leslie (plan), Kelly (content tests), Rick & Morty (R&D)",
+            "tr": "Oscar (maliyet), Leslie (plan), Kelly (içerik testi), Rick & Morty (Ar-Ge)"
+          },
+          "weakness": {
+            "tr": "Rakama fazla güvenir, sezgiyi ve ince etkileri küçümser",
+            "en": "Trusts numbers too much, undervalues gut feel and subtle effects"
+          },
+          "status_lines": [
+            {
+              "en": "comparing two options on cost",
+              "tr": "iki seçeneği maliyet üzerinden kıyaslıyor"
+            },
+            {
+              "en": "designing an A/B test",
+              "tr": "bir A/B deneyi tasarlıyor"
+            },
+            {
+              "en": "writing the recommendation with numbers",
+              "tr": "öneriyi rakamlarla yazıyor"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "group": {
         "en": "Front Office & Creative",
         "tr": "Ön Ofis & Yaratıcılık"
       },
@@ -1650,6 +1787,21 @@
       "t": {
         "en": "morale · canteen and balcony chat · greenhouse and plants",
         "tr": "moral · kantin ve balkon muhabbeti · sera ve bitkiler"
+      }
+    },
+    {
+      "c": "#9b8fd6",
+      "n": {
+        "en": "Insight & Decisions",
+        "tr": "Analiz & Karar"
+      },
+      "m": {
+        "en": "Dr. House, Doctor Strange, Billy Beane",
+        "tr": "Dr. House, Doctor Strange, Billy Beane"
+      },
+      "t": {
+        "en": "root cause · what-if simulation · options and experiments",
+        "tr": "kök neden · ya-olursa simülasyonu · seçenekler ve deneyler"
       }
     }
   ],

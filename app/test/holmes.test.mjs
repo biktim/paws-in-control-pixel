@@ -34,9 +34,9 @@ test('Holmes agent file is read-only and offline', () => {
   assert.ok(!/WebSearch|WebFetch|Bash|Write|Edit/.test(tools.join(',')));
 });
 
-test('characters.json lists Holmes and one fewer empty skill slot', () => {
+test('characters.json lists Holmes; every skill slot is now filled', () => {
   const c = JSON.parse(fs.readFileSync(new URL('../../characters.json', import.meta.url), 'utf8'));
   const all = c.groups.flatMap((g) => g.characters);
   assert.ok(all.some((x) => x.name.en === 'Sherlock Holmes' && x.pair === 'Dinesh'));
-  assert.equal(c.skill_slots.empty, 2);
+  assert.equal(c.skill_slots.empty, 0);
 });

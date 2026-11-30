@@ -11,7 +11,7 @@ Claude Code için, **yalnızca senin bilgisayarında çalışan**, Türkçe bir 
 | Klasör | Ne işe yarar |
 | --- | --- |
 | `plugin/` | Claude Code eklentisi: yerel sunucu, kapı nöbetçisi, onay sistemi, şifreli kasa, arşiv, hazır derlenmiş pixel arayüz |
-| `ofis-sablonu/` | Senin ofis klasörün: 28 karakter agent'ı (+ ana Claude), ayarlar, `CLAUDE.md`, `ANAYASA.md` (Huzur Anayasası), `ArGe/`, `araclar/` (terapi, divan, gizli oda, kasa), `zamanlayici/` (kripto, haftalık toplantı) |
+| `ofis-sablonu/` | Senin ofis klasörün: 32 karakter agent'ı (+ ana Claude), ayarlar, `CLAUDE.md`, `ANAYASA.md` (Huzur Anayasası), `ArGe/`, `araclar/` (terapi, divan, gizli oda, kasa), `zamanlayici/` (kripto, haftalık toplantı) |
 | `app/` | Pixel arayüzün kaynak kodu (incelemek ya da yeniden derlemek istersen) |
 | `ORNEKLER.md` · `EXAMPLES.md` | Gerçek çıktılarıyla 10 senaryo (Türkçe ve İngilizce) |
 | `README.md` · `README.tr.md` · `SECURITY.md` · `docs/` | GitHub için tanıtım, güvenlik notları ve rehber sitesi; `docs/en/` Türkçe belgelerin İngilizce çevirileri |
@@ -97,7 +97,7 @@ Ofisin ortasında **yin-yang bahçesi** ve etrafında çit halkası var. Her oda
 | 7 | 🌿 **Balkon** · Kapı (Dwight Schrute) · **Lobi** (Pam Beesly) · 🛋 **Divan Odası** (Sigmund Freud) · ⚽ **Moral Odası** (Ted Lasso) |
 | güney ucu | **Giriş holü** (ana kapı) |
 
-- **29 karakter, herkesin kendi odası; hiyerarşi yok.** Ünvanlar yalnızca roldür. ★ anahtar roller (kediler, Max, Duke, Atatürk,
+- **33 karakter, herkesin kendi odası; hiyerarşi yok.** Ünvanlar yalnızca roldür. ★ anahtar roller (kediler, Max, Duke, Atatürk,
   John Wick, Joker, Batman, Lucius, Mr. Robot, Buddha, Giles) rütbe değil, yalnızca gerektiğinde onay ve koordinasyon içindir.
 - **Huzur Anayasası** ofiste `ANAYASA.md` olarak durur; bir anlaşmazlıkta ilk açılacak kaynak odur. Özü: önce huzur, temelde saygı.
 - **Baş Koruyucular:** üç kedi (Duman, Tarçın, Pamuk) ofisin korkulukları ve tuzak kurucularıdır; köpekler **Max ile Duke** John
@@ -118,8 +118,8 @@ Ofisin ortasında **yin-yang bahçesi** ve etrafında çit halkası var. Her oda
 - **Tek soru, tek oda:** John Wick bir soruyu bütün ekibe dağıtmaz, en uygun tek karaktere verir.
 - **Karakterler** dizi, film, kitap, sanat, tarih ve manevi dünyadan esinlenir; replik ya da alıntı tekrarlamaz, kendilerini gerçek
   o kişi olarak tanıtmazlar. Ofisteki figürler kostümsüz, sade çalışanlardır; köpekler de sade, genel köpeklerdir.
-- **Skill aranıyor odaları:** 3 boş oda (kuzeybatı, kuzeydoğu, batı). Yeni skill geldikçe `/paws-in-control-pixel:yeni-agent <rol>` ile
-  doldurursun; karakter dosyası yazılırken ekranda iki kez onay sorulur.
+- **Skill aranıyor odaları:** şu an boş oda yok; 33 karakterin hepsi bir odada oturuyor (Holmes ile Nedensel Üçlü son üç odayı doldurdu). Yeni bir role yer açmak için
+  `/paws-in-control-pixel:yeni-agent <rol>` komutu önce boş hücre arar, yoksa söyler ve durur; karakter dosyası yazılırken ekranda iki kez onay sorulur.
 - **Gezinme:** **Giriş / Genel bakış / Arşiv / ☯ Mandala** düğmeleri, oda etiketine tıklama, `B` ile patron modu.
   Paneldeki **🛡 Güvenlik katmanları** bölümü on üç katmanın anlık durumunu gösterir.
 

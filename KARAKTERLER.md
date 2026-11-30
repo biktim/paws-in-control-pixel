@@ -1,8 +1,8 @@
 # Paws in Control — Karakterler / Characters (v1.0.1)
 
-> 🇹🇷 **Sürüm 1.0.1** · Bu dosya ana referans dosyasından (`characters.json`) oluşturulmuştur. İsteyen geliştirebilir: **2 boş Skill yeri daha** vardır, karakterlere istenirse skill eklenebilir (geliştiricilere kalmış) ve dileyen, dilediği yardımcı karakteri ekleyerek kadroyu genişletebilir.
+> 🇹🇷 **Sürüm 1.0.1** · Bu dosya ana referans dosyasından (`characters.json`) oluşturulmuştur. İsteyen geliştirebilir: haritadaki tüm odalar doludur (yeni bir karakter yeni bir oda ister), karakterlere istenirse skill eklenebilir (geliştiricilere kalmış) ve dileyen, dilediği yardımcı karakteri ekleyerek kadroyu genişletebilir.
 >
-> 🇬🇧 **Version 1.0.1** · This file is generated from the main reference file (`characters.json`). Anyone may build on it: there are **3 more empty Skill slots**, skills can be added to the characters if wanted (up to the developers), and anyone can extend the cast by adding whatever helper character they like.
+> 🇬🇧 **Version 1.0.1** · This file is generated from the main reference file (`characters.json`). Anyone may build on it: every room on the map is taken (a new character needs a new room), skills can be added to the characters if wanted (up to the developers), and anyone can extend the cast by adding whatever helper character they like.
 
 **🌐 Dil / Language:** [🇹🇷 Türkçe](#türkçe) · [🇬🇧 English](#english)
 
@@ -72,6 +72,16 @@ Makine tarafından okunabilir sürüm / Machine-readable version: `characters.js
 | ⚗️ **Rick Sanchez** | Ar-Ge | Garaj / Portal | Gelişme fikirleri getirir, günlük rapor sunar | Morty (saha), Dinesh (araştırma), Leslie (planlama), Gilfoyle (altyapı) | Dâhidir ama umursamaz, disipline gelmez |
 | 🎒 **Morty Smith** | Ar-Ge | Garaj / Portal | Bulguları toplar, raporu anlaşılır yazar | Rick (saha), Giles (rapor arşivi), Leslie (planlama), Ted (moral) | Tedirgin ve kararsızdır, Rick'e fazla bağlıdır |
 
+### Analiz & Karar
+
+| Karakter | Rol | Oda | Görevi | Birlikte çalıştığı | Zaafı |
+|---|---|---|---|---|---|
+| 🩺 **Dr. House** | Teşhis Hekimi | Teşhis Odası | Bir olayın olası nedenlerini kanıta göre sıralar, hangi testin hangisini eleyeceğini önerir; karıştırıcı faktörleri arar (salt okunur, internetsiz) | Lucius (log), Max & Duke (sinyal), Sherlock (doğrulama), Batman | Sabırsız, kurallara kafa tutar, iğneleyici |
+| 🔮 **Doctor Strange** | Senaryo Büyücüsü | Zaman Taşı köşesi (yönetici odasında) | Önerilen bir değişikliğin sonuçlarını yan yana koyar ("A yaparsak şu, B yaparsak bu"); yalnızca simüle eder, uygulamaz (salt okunur, internetsiz) | John Wick (iş), Leslie (plan), Oscar & Gekko (rakam), Rick (deney) | Tek doğru yolu bulmaya takılıp fazla düşünür, kibirli |
+| ⚾ **Billy Beane** | Karar Analisti | Moneyball Odası | Seçenekleri beklenen değer ve maliyetle kıyaslar, A/B ve uplift deneyi tasarlar, rakamla öneri sunar; karar vermez (salt okunur, internetsiz) | Oscar (maliyet), Leslie (plan), Kelly (içerik testi), Rick & Morty (Ar-Ge) | Rakama fazla güvenir, sezgiyi ve ince etkileri küçümser |
+
+> Akış: kediler / Max & Duke uyarır → House nedeni arar → Strange "şöyle düzeltirsek ne olur" diye simüle eder → Beane en iyi seçeneği rakamlarla önerir → Sherlock doğrular → Lucius kaydeder → son sözü ofis sahibi söyler (çift onay). Üçü de yalnızca rapor ve taslak üretir.
+
 ### Ön Ofis & Yaratıcılık
 
 | Karakter | Rol | Oda | Görevi | Birlikte çalıştığı | Zaafı |
@@ -107,6 +117,8 @@ Makine tarafından okunabilir sürüm / Machine-readable version: `characters.js
   _e-posta triyajı · içerik takvimi · görsel ve müzik · taze fikirler_
 - **Ortam & Neşe** — Max ★, Duke ★, Ofis Kedileri ★, Ted Lasso, Randy Marsh, Samwise, Joker ★  
   _moral · kantin ve balkon muhabbeti · sera ve bitkiler_
+- **Analiz & Karar** — Dr. House, Doctor Strange, Billy Beane  
+  _kök neden · ya-olursa simülasyonu · seçenekler ve deneyler_
 
 ### Ortak alanlar
 
@@ -172,9 +184,20 @@ Makine tarafından okunabilir sürüm / Machine-readable version: `characters.js
 |---|---|---|---|---|---|
 | 🖥️ **Gilfoyle** | Head of IT · Least Privilege | Head of IT | Hardens the system; skill: Least Privilege — gives every MCP server its own identity and only the tools it needs (IA-9/AC-6) — **Skill:** `least-privilege` (IA-9 / AC-6) | Dwight (gateway rules), Lucius (security & logs), Harvey (vetting), Dinesh (research), Mr. Robot (systems) | Seems cold; says little |
 | 💻 **Dinesh** | Junior IT | Head of IT (2nd desk) | Technical research from the web | Gilfoyle (the call), Rick & Morty (R&D), Gekko (data), Scott (testing) | Eager to prove himself; hasty |
+| 🔍 **Sherlock Holmes** | Inspector / Verifier | Investigation Room | Checks important reports against sources and local files; marks unproven claims "unverified" (read-only, no internet) | Dinesh (sources), John Wick & Leslie (call him), Harvey, Lucius | Arrogant; can't stop at "good enough"; gets bored without a case |
 | 🎮 **Scott Pilgrim** | Gamer | Game room | Games, performance, troubleshooting | Gilfoyle & Dinesh (performance), Rick (experiments), Max & Duke (breaks) | Loses track of time while gaming |
 | ⚗️ **Rick Sanchez** | R&D | Garage / Portal | Brings improvement ideas, daily report | Morty (the field), Dinesh (research), Leslie (planning), Gilfoyle (infrastructure) | A genius but careless; resists discipline |
 | 🎒 **Morty Smith** | R&D | Garage / Portal | Gathers findings, writes the report | Rick (the field), Giles (report archive), Leslie (planning), Ted (morale) | Anxious and indecisive; too dependent on Rick |
+
+### Insight & Decisions
+
+| Character | Role | Room | Duty | Works with | Weakness |
+|---|---|---|---|---|---|
+| 🩺 **Dr. House** | Diagnostician | Diagnosis Room | Ranks the likely causes of an incident by evidence and suggests which test rules out which; hunts for confounders (read-only, no internet) | Lucius (logs), Max & Duke (signals), Sherlock (verification), Batman | Impatient, defies rules, sarcastic |
+| 🔮 **Doctor Strange** | Scenario Sorcerer | Time Stone corner (desk in the Manager's room) | Lays the outcomes of a proposed change side by side ("if A, this; if B, that"); simulates only, never executes (read-only, no internet) | John Wick (work), Leslie (plan), Oscar & Gekko (numbers), Rick (experiments) | Overthinks looking for the one right path; arrogant |
+| ⚾ **Billy Beane** | Decision Analyst | Moneyball Room | Compares options on expected value and cost, designs A/B and uplift experiments, presents number-backed recommendations; never decides (read-only, no internet) | Oscar (cost), Leslie (plan), Kelly (content tests), Rick & Morty (R&D) | Trusts numbers too much, undervalues gut feel and subtle effects |
+
+> Flow: cats / Max & Duke alert → House finds the cause → Strange simulates "what if we fix it this way" → Beane recommends the best option with numbers → Sherlock verifies → Lucius logs → the owner has the final say (double approval). All three only produce reports and drafts.
 
 ### Front Office & Creative
 
@@ -211,6 +234,8 @@ Makine tarafından okunabilir sürüm / Machine-readable version: `characters.js
   _inbox triage · content calendar · visuals and music · fresh ideas_
 - **Vibe & Joy** — Max ★, Duke ★, Office Cats ★, Ted Lasso, Randy Marsh, Samwise, Joker ★  
   _morale · canteen and balcony chat · greenhouse and plants_
+- **Insight & Decisions** — Dr. House, Doctor Strange, Billy Beane  
+  _root cause · what-if simulation · options and experiments_
 
 ### Common areas
 

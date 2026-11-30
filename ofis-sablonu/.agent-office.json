@@ -112,6 +112,51 @@
       "zaaf": "Kibirli; \"yeterince iyi\"de duramaz, vakasız kalınca sıkılır"
     },
     {
+      "id": "house",
+      "name": "Teşhis Hekimi",
+      "person": "Dr. House",
+      "kind": "diagnostic",
+      "cell": [
+        5,
+        0
+      ],
+      "roomName": "Teşhis Odası",
+      "pair": [
+        "denetim",
+        "guvenlik"
+      ],
+      "zaaf": "Sabırsızdır, kurallara kafa tutar, iğneleyicidir"
+    },
+    {
+      "id": "strange",
+      "name": "Senaryo Büyücüsü",
+      "person": "Doctor Strange",
+      "kind": "timestone",
+      "desk": "manager",
+      "roomName": "Zaman Taşı Odası (yönetici odasında)",
+      "pair": [
+        "proje",
+        "arge"
+      ],
+      "zaaf": "Tek doğru yolu bulmaya takılıp fazla düşünür, kibirlidir"
+    },
+    {
+      "id": "beane",
+      "name": "Karar Analisti",
+      "person": "Billy Beane",
+      "kind": "moneyball",
+      "cell": [
+        0,
+        5
+      ],
+      "roomName": "Moneyball Odası",
+      "pair": [
+        "muhasebe",
+        "proje"
+      ],
+      "zaaf": "Rakama fazla güvenir, sezgiyi ve ince etkileri küçümser"
+    },
+    {
       "id": "it",
       "name": "Head of IT · Least Privilege",
       "person": "Gilfoyle",
